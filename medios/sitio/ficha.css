@@ -141,6 +141,14 @@ footer .base p{max-width:none}
 #acceso h2{font-size:clamp(40px,5vw,72px)}
 #acceso .lee{margin:18px 0 20px}
 #acceso .panel div{display:grid;justify-items:start;gap:6px}
+/* Las respuestas son botones: lleno para entrar, con contorno para la negativa */
+#acceso .accion{min-height:60px;min-width:min(100%,330px);padding:0 26px;justify-content:space-between;gap:28px;border:1.5px solid var(--blanco);transition:background-color .25s ease,color .25s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+#acceso .accion span{padding:0;background:none}#acceso .accion+.accion{margin-top:6px}
+#acceso :is(#si,#corregir){background:var(--blanco);color:var(--tinta)}
+#acceso .accion:focus-visible{outline:2px solid var(--blanco);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){#acceso #no:hover{background:rgba(255,255,255,.14)}#acceso :is(#si,#corregir):hover{background:#E9E2F4}#acceso .accion:hover svg{transform:translateX(7px)}}
+@media (max-width:699px){#acceso .accion{width:100%}}
+@media (orientation:landscape) and (max-height:559px){#acceso .panel{padding-top:16px!important;padding-bottom:16px!important}#acceso .logo{width:120px;margin-bottom:14px}#acceso h2{font-size:34px}#acceso .lee{margin:8px 0 12px;font-size:16px;line-height:1.4}#acceso .accion{min-height:48px;min-width:min(100%,300px);width:auto}#acceso .accion+.accion{margin-top:2px}}
 @media (orientation:landscape){
   #acceso .toast{left:auto;right:0;width:50%;height:100%}
   #acceso::before{background:linear-gradient(90deg,var(--tinta) 50%,rgba(28,26,52,.15) 78%)}
