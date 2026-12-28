@@ -320,6 +320,12 @@ html:not(.cine) .vino-d{display:none}
 .cine{--barra:calc(100lvh - 100svh)}
 .cine .acto .heroe{position:sticky;top:calc(100lvh - var(--hh,100lvh));min-height:100lvh}
 .cine #copa{margin-top:calc(-1*var(--hh,100lvh));height:calc(var(--hh,100lvh) + var(--rec,190)*1svh);pointer-events:none}
+/* Del vino a las notas: la sección siguiente espera quieta detrás (--vac es ese tramo de scroll) y el nivel del vino baja hasta descubrirla */
+.cine .acto{z-index:5}
+.cine .reposo{position:relative;z-index:4;margin-top:calc(-100lvh - var(--vac,0)*1svh);background:var(--calido)}.cine .reposo::after{content:"";display:block;height:calc(var(--vac,0)*1svh)}
+.cine .reposo #servir{position:sticky;top:0}
+.heroe.vacia{background:none;pointer-events:none}.vacia>:not(.vino-d,.tomas),.vacia .mando{visibility:hidden}
+@media (orientation:portrait){.vacia .producto{visibility:hidden}}
 @media (orientation:landscape){.cine .heroe{padding-bottom:calc(clamp(20px,3.4svh,56px) + var(--barra))}.cine .puesto{bottom:calc(var(--piso) + var(--barra))}.cine .pared{--mesa:calc(var(--piso) + .035*var(--alt) + var(--barra))}.cine .mando{bottom:calc(clamp(8px,2svh,30px) + var(--barra))}}
 .cine .nota{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4svh,46px);padding:84px 0 40px var(--m);width:67vw;visibility:hidden}
 
