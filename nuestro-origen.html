@@ -85,16 +85,18 @@ header .azul{opacity:0}
 header.sube{transform:translateY(-100%)}
 header.claro{background:var(--calido);color:var(--tinta)}
 header.claro .azul{opacity:1}header.claro .blanco{opacity:0}
+header.en-pie:not(.claro):not(.tinta){background:var(--tinta)}
 header:has(:focus-visible){transform:none}
 .util{display:flex;align-items:center;gap:clamp(8px,2vw,32px)}
 /* Selector de idioma: cápsula oscura con el idioma activo sobre un óvalo malva. Cada opción conserva 44 px de zona táctil */
-.idiomas{--capsula:rgba(38,36,40,.74);display:inline-flex;align-items:center;height:40px;padding:0 4px;border:1px solid rgba(255,255,255,.34);border-radius:20px;background:var(--capsula);color:var(--blanco);font:500 16px/1 var(--titulares);letter-spacing:.03em;transition:background-color .3s}
+/* Sobre foto o video: azul de marca translúcido. Sobre fondo claro: solo el borde. El idioma activo va siempre relleno con el color contrario */
+.idiomas{--capsula:rgba(28,26,52,.58);--filo:rgba(255,255,255,.5);--letra:var(--blanco);--activo:var(--blanco);--sobre:var(--tinta);--pasa:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:inline-flex;align-items:center;height:40px;padding:0 4px;border:1px solid var(--filo);border-radius:20px;background:var(--capsula);color:var(--letra);font:500 16px/1 var(--titulares);letter-spacing:.03em;transition:background-color .3s,color .3s,border-color .3s}
 .idiomas button{position:relative;isolation:isolate;width:44px;height:44px;margin:-3px 0;text-align:center;font-variant-ligatures:none}
 .idiomas button::before{content:"";position:absolute;z-index:-1;inset:6px 0;border-radius:16px;transition:background-color .2s}
-.idiomas [aria-current]::before{background:#6D5560}
+.idiomas [aria-current]{color:var(--sobre)}.idiomas [aria-current]::before{background:var(--activo)}
 .idiomas button:focus-visible{outline-offset:-5px;border-radius:20px}
-header.claro .idiomas,#menu .idiomas{--capsula:#343238;border-color:transparent}
-@media (hover:hover) and (pointer:fine){.idiomas button:not([aria-current]):hover::before{background:rgba(255,255,255,.12)}}
+header.claro .idiomas,header.tinta .idiomas,#menu .idiomas{--capsula:transparent;--filo:rgba(28,26,52,.5);--letra:var(--tinta);--activo:var(--tinta);--sobre:var(--blanco);--pasa:rgba(28,26,52,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (hover:hover) and (pointer:fine){.idiomas button:not([aria-current]):hover::before{background:var(--pasa)}}
 /* Botón de menú: tres líneas */
 .abre{width:44px;height:44px;display:flex;align-items:center;justify-content:flex-end}
 .abre b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -145,7 +147,7 @@ footer nav{display:grid;grid-template-columns:auto auto;justify-content:start;ga
 .redes :is(a,button){width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.42);border-radius:50%;color:var(--blanco);transition:background-color .2s,color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
 .redes svg{width:20px;height:20px;fill:currentColor}.redes :is(a,button):active{transform:scale(.94)}.redes :focus-visible{outline:2px solid var(--blanco);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.redes :is(a,button):hover{background:var(--blanco);color:var(--tinta)}}
-footer .idiomas{--capsula:transparent;border-color:rgba(255,255,255,.42)}footer .idiomas [aria-current]{color:var(--tinta)}footer .idiomas [aria-current]::before{background:var(--blanco)}
+footer .idiomas{--capsula:transparent;--filo:rgba(255,255,255,.42);-webkit-backdrop-filter:none;backdrop-filter:none}
 footer nav a{font-size:var(--cta);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 78%/0 1px no-repeat;transition:background-size .4s}
 footer nav a:active,footer nav a:focus-visible{background-size:100% 1px}
 footer .base{border-top:1px solid rgba(255,255,255,.28);margin-top:clamp(32px,5vw,72px);padding-top:24px;display:grid;gap:6px;font-size:14px;line-height:1.5}
@@ -241,7 +243,6 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 main{background:var(--calido);overflow-x:clip}
 #menu [aria-current=page]{background-size:100% 1px}
 header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanco{opacity:0}
-header.tinta .idiomas{--capsula:#343238;border-color:transparent}
 .toma{position:absolute;inset:0;overflow:hidden}
 .toma>*,.cam>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .toma video{opacity:0;transition:opacity .6s ease-out}.toma video.lista{opacity:1}
@@ -737,6 +738,7 @@ $$('.idiomas').forEach(g => {
   g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
   g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
 });
+addEventListener('scroll', () => cab.classList.toggle('en-pie', $('main').getBoundingClientRect().bottom < 50), { passive: true }); // sobre el pie, la cabecera lleva fondo para no encimarse con sus enlaces
 $$('.sabores a,.formatos a').forEach(a => { if (a.pathname === location.pathname && !a.search) a.setAttribute('aria-current', 'page'); });
 $$('[data-red]').forEach(b => b.onclick = () => { if (CONFIG.previsualizarDestinos) muestra(b.dataset.red, 'Perfil pendiente', b); }); // redes sin dirección todavía (fuente/legal/empresa.json)
 

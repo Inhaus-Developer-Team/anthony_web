@@ -5,7 +5,6 @@
 main{background:var(--calido);overflow-x:clip}
 #menu ul [aria-current]{background-size:100% 1px}
 header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanco{opacity:0}
-header.tinta .idiomas{--capsula:#343238;border-color:transparent}
 .izq{transform:scaleX(-1)}.accion:active svg.izq{transform:scaleX(-1) translateX(7px)}
 @media (hover:hover) and (pointer:fine){.accion:hover svg.izq{animation:pasa-i .6s var(--curva)}}
 @keyframes pasa-i{45%{transform:scaleX(-1) translateX(16px);opacity:0}46%{transform:scaleX(-1) translateX(-14px);opacity:0}}
@@ -229,7 +228,7 @@ html:not(.llega) .entra .envase{animation:posa .95s .25s var(--sale) both}
 @keyframes cae-luz{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes posa{from{opacity:0;transform:translateY(-6%) rotate(-1.6deg)}}
 @media (prefers-reduced-motion:reduce){canvas{display:none}}
-@media (orientation:landscape){header.tinta.sobre .abre{color:var(--blanco)}}
+@media (orientation:landscape){header.tinta.sobre .abre{color:var(--blanco)}header.tinta.sobre .idiomas{--capsula:rgba(28,26,52,.58);--filo:rgba(255,255,255,.5);--letra:var(--blanco);--activo:var(--blanco);--sobre:var(--tinta);--pasa:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 @media (orientation:landscape) and (max-width:899px){.mando{right:6px}.mando span{min-width:3.6em}}
 /* Teléfonos pequeños en horizontal */
 @media (orientation:landscape) and (max-width:699px){.ruta-m [aria-current] span,.mando span{display:none}.mando{right:0}.cabeza-o{grid-template-columns:minmax(0,1fr);gap:10px}.cabeza-o .lee{max-width:27em}.texto-o{--h3:25px;padding-left:14px;padding-right:10px}.ficha-o{font-size:14px}}
