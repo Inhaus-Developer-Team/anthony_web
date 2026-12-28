@@ -85,13 +85,14 @@ main{background:var(--calido);overflow-x:clip}
 .filtros .raya{position:absolute;left:0;bottom:-2px;width:100px;height:3px;background:var(--tinta);transform-origin:0 0;transition:transform .42s var(--va)}
 @media (max-width:480px){.filtros{gap:0;justify-content:space-between}.filtros button{font-size:clamp(16px,4.4vw,18px)}}
 
-/* 02.03 Colección: un muro de color continuo, sin tarjetas sueltas. Todos los envases comparten la línea de la mesa */
-.malla{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--B:clamp(330px,min(60svh,37vw),980px);--aire:clamp(40px,7.5svh,96px);--lata:.62;--mini:.58}
-.malla[data-k=latas]{--lata:.74}
-.vino{position:relative;display:grid;grid-template-rows:subgrid;grid-row:span 6;overflow:hidden;color:var(--tinta);background:var(--fondo);isolation:isolate;transition:background-color .3s ease}
+/* 02.03 Colección: tarjetas cortas con lo esencial. El envase, el nombre, las presentaciones y el enlace; lo demás vive en cada ficha */
+.malla{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--hueco:clamp(12px,1.4vw,28px);gap:var(--hueco);padding:clamp(20px,2.4vw,44px) var(--m) clamp(48px,8svh,110px);--B:clamp(270px,min(45svh,26vw),720px);--aire:clamp(26px,4svh,56px);--lata:.62;--mini:.58}
+.malla[data-k=latas]{--lata:.8}
+.malla[data-k=celebration]{padding:0}
+.vino{position:relative;display:flex;flex-direction:column;overflow:hidden;color:var(--tinta);--f:color-mix(in srgb,var(--fondo) 64%,var(--calido));--l:color-mix(in srgb,var(--luz) 64%,var(--calido));background:var(--f);isolation:isolate;transition:background-color .3s ease}
 .vino[hidden]{display:none}
 .sitio-v{position:relative;flex:none;height:calc(var(--B) + var(--aire))}
-.pies{position:absolute;left:0;right:0;bottom:0;height:var(--B);display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--B)*.035)}
+.pies{position:absolute;left:0;right:0;bottom:0;height:var(--B);display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--B)*.05)}
 .pies>span{position:relative;flex:none;height:calc(var(--B)*var(--h,1));aspect-ratio:var(--a);display:none}
 .pies .alza{position:absolute;inset:0;z-index:1;transition:transform .5s var(--sale);transform-origin:50% 92%}
 .pies img{width:100%;height:100%;object-fit:contain}
@@ -99,37 +100,38 @@ main{background:var(--calido);overflow-x:clip}
 .vino.par .p-b,.vino.par .p-l{display:block}.vino.par .p-m{display:block}.p-l{--h:var(--lata)}.p-m{--h:var(--mini);order:-1}
 /* La franja de luz de la portada continúa detrás de cada vino y se dobla al llegar a la mesa */
 .haz{position:absolute;z-index:-1;inset:0;pointer-events:none}
-.haz::before,.haz::after{content:"";position:absolute;background:var(--luz);left:calc(50% - .27*var(--B));width:calc(.54*var(--B))}
+.haz::before,.haz::after{content:"";position:absolute;background:var(--l);left:calc(50% - .33*var(--B));width:calc(.66*var(--B))}
 .haz::before{top:-40px;height:calc(var(--B) + var(--aire) - .035*var(--B) + 40px);transform-origin:50% 100%;transform:skewX(-13deg)}
 .haz::after{top:calc(var(--B) + var(--aire) - .035*var(--B) - 1px);bottom:-40px;transform-origin:50% 0;transform:skewX(34deg);opacity:.75}
 .haz i{position:absolute;inset:calc(var(--B) + var(--aire) - .035*var(--B)) 0 0;background:rgba(255,255,255,.26)}
-.vino.par .haz::before,.vino.par .haz::after{left:calc(50% - .33*var(--B));width:calc(.66*var(--B))}
-.dato{--px:clamp(24px,2.5vw,60px);--h3:clamp(34px,min(3.12vw,6.8svh),84px);display:grid;grid-row:2/-1;grid-template-rows:subgrid;justify-items:start;padding:clamp(26px,4svh,52px) var(--px) clamp(24px,3.6svh,48px)}
-.dato h3{display:contents;font-weight:300}
-.dato h3 small{font-size:calc(var(--h3)*.44);font-weight:400;line-height:1.1;margin-bottom:.16em}
-.dato h3 span{font-size:var(--h3);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
-.dato .cata{margin-top:.8em;font-size:clamp(17px,1.28vw,30px);line-height:1.45;min-height:2.9em;max-width:23em}
-.dato .ficha{margin-top:.75em;min-height:4.35em;font-size:clamp(16px,1.02vw,24px);line-height:1.45;font-weight:500;max-width:none}
-.dato .ficha span{display:block}
-.dato .accion{align-self:end;padding-top:14px}
+/* Nombre arriba; debajo, el enlace a la izquierda y las presentaciones a la derecha, en la misma línea */
+.dato{--px:clamp(20px,1.75vw,44px);--h3:clamp(32px,min(2.9vw,6.2svh),76px);flex:1;display:grid;grid-template:auto 1fr/1fr auto;align-items:end;gap:clamp(10px,1.8svh,24px) 16px;padding:clamp(20px,3svh,40px) var(--px) clamp(20px,2.6svh,36px)}
+.dato h3{grid-column:1/-1;font-weight:300}
+.dato h3 small{display:block;font-size:calc(var(--h3)*.44);font-weight:400;line-height:1.1;margin-bottom:.16em}
+.dato h3 span{display:block;font-size:var(--h3);line-height:.98;letter-spacing:-.01em}
+.dato .ficha{grid-area:2/2;font-size:clamp(15px,1.06vw,24px);line-height:1.4;font-weight:500;text-align:right;max-width:none}
+.dato .ficha span{display:block;white-space:nowrap}
+.dato .cata,.dato .ficha .vol{display:none}
+.dato .accion{grid-area:2/1;justify-self:start;white-space:nowrap}
+.dato .ficha,.dato .accion{align-self:last baseline}
 .dato .accion svg{color:color-mix(in srgb,var(--acento) 72%,var(--tinta))}
-/* Cuando un vino ocupa la fila entera (la décima botella) el texto sigue en la primera columna y el color la completa */
-.vino.fila-entera{grid-column:1/-1;grid-template-columns:subgrid}
-.vino.fila-entera .sitio-v{grid-area:1/2/-1/-1;align-self:end;height:calc(var(--B) + var(--aire) + var(--pie))}
-.vino.fila-entera{--pie:clamp(40px,7svh,90px)}
+.vino.solo .cata,.vino.solo .ficha .vol{display:block}.vino.solo .ficha{text-align:left;margin-top:.75em}.vino.solo h3{margin-bottom:.1em}.vino.solo .cata{margin-top:.8em;line-height:1.45;max-width:23em}
+.vino.solo{--f:var(--fondo);--l:var(--luz)}
+/* Cuando un vino queda solo en la última fila, su tarjeta la completa: texto a la izquierda y envase a la derecha */
+.vino.fila-entera{grid-column:1/-1;flex-direction:row-reverse;--pie:clamp(24px,4svh,56px)}
+.vino.fila-entera .sitio-v{width:66.667%;height:calc(var(--B) + var(--aire) + var(--pie))}
 .vino.fila-entera .pies{bottom:var(--pie)}
-.vino.fila-entera .dato{grid-area:1/1/-1/2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.vino.fila-entera .dato .accion{align-self:flex-start;margin-top:10px}
+.vino.fila-entera .dato{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(12px,2.2svh,28px)}
+.vino.fila-entera .dato .ficha{text-align:left}
+.vino.solo .dato>*,.vino.fila-entera .dato>*{align-self:flex-start}
 .vino.fila-entera .haz{--pl:calc(var(--pie) + .035*var(--B))}
 .vino.fila-entera .haz::before{left:calc(66.667% - .42*var(--B));width:calc(.84*var(--B));top:-40px;height:auto;bottom:var(--pl)}
 .vino.fila-entera .haz::after{left:calc(66.667% - .42*var(--B));width:calc(.84*var(--B));top:auto;bottom:-20px;height:calc(var(--pl) + 21px)}
 .vino.fila-entera .haz i{inset:auto 0 0;height:var(--pl)}
-  .vino.solo .cata,.vino.solo .ficha,.vino.fila-entera .cata,.vino.fila-entera .ficha{min-height:0}
-@supports not (grid-template-rows:subgrid){.vino:not(.solo){grid-row:auto;display:flex;flex-direction:column}.vino:not(.solo) .dato{flex:1;display:flex;flex-direction:column;align-items:flex-start}.vino:not(.solo) .dato .accion{margin-top:auto;align-self:flex-start}}
 .vino>a{position:absolute;inset:0;z-index:3}
 .vino>a:focus-visible{outline:3px solid var(--tinta);outline-offset:-9px}
 @media (hover:hover) and (pointer:fine){
-  .vino:hover{background:var(--fuerte)}
+  .vino:hover{background:var(--fondo)}
   .vino:hover .alza{transform:translateY(-1.6%) rotate(-1.4deg) scale(1.04)}
   .vino:hover .p-l .alza,.vino:hover .p-m .alza{transform:translateY(-1.4%) rotate(1.6deg) scale(1.03)}
   .vino:hover .accion span{animation:traza .7s var(--curva)}.vino:hover .accion svg{animation:pasa .6s var(--curva)}
@@ -138,7 +140,7 @@ main{background:var(--calido);overflow-x:clip}
 .vino:has(>a:active) .accion span{background-size:62% 1px;transition-duration:.12s}
 
 /* Celebration a solas: una escena de gran formato con sus dos presentaciones */
-.vino.solo{--B:clamp(400px,min(80svh,46vw),1300px);min-height:min(100svh - var(--barra),1500px);grid-column:1/-1;grid-row:auto;grid-template:auto/46fr 54fr;align-items:end}
+.vino.solo{--B:clamp(400px,min(80svh,46vw),1300px);min-height:min(100svh - var(--barra),1500px);display:grid;grid-column:1/-1;grid-row:auto;grid-template:auto/46fr 54fr;align-items:end}
 .vino.solo .sitio-v{grid-area:1/2;height:100%;min-height:calc(var(--B) + 40px)}
 .vino.solo .pies{bottom:clamp(46px,8svh,110px)}
 .vino.solo .dato{grid-area:1/1;align-self:center;padding-left:var(--m);display:flex;flex-direction:column;align-items:flex-start}
@@ -149,10 +151,11 @@ main{background:var(--calido);overflow-x:clip}
 .vino.solo .haz::before{left:calc(73% - .44*var(--B));width:calc(.88*var(--B));top:-60px;height:auto;bottom:var(--pl)}
 .vino.solo .haz::after{left:calc(73% - .44*var(--B));width:calc(.88*var(--B));top:auto;bottom:-20px;height:calc(var(--pl) + 21px)}
 .vino.solo .haz i{inset:auto 0 0;height:var(--pl)}
+@media (min-width:900px) and (max-width:1199px) and (orientation:landscape){.dato{--px:16px;column-gap:8px}.dato .ficha{font-size:14px}.dato .accion{gap:8px}}
 /* Tableta y móvil */
 @media (orientation:portrait),(max-width:899px){
-  .malla{grid-template-columns:repeat(2,minmax(0,1fr));--B:clamp(300px,min(48svh,62vw),760px)}
-  .dato{--h3:clamp(34px,5.2vw,58px);--px:clamp(24px,4.6vw,56px)}.dato .cata{font-size:clamp(16px,2.3vw,22px)}.dato .ficha{font-size:clamp(16px,2vw,19px)}
+  .malla{grid-template-columns:repeat(2,minmax(0,1fr));--B:clamp(260px,min(36svh,46vw),620px)}
+  .dato{--h3:clamp(32px,4.8vw,54px);--px:clamp(18px,2.8vw,34px)}.dato .ficha{font-size:clamp(15px,1.9vw,19px)}
   .vino.solo{--B:min(64svh,84vw);display:flex;flex-direction:column;align-items:stretch;min-height:0}
   .vino.solo .sitio-v{height:calc(var(--B) + 56px);min-height:0}.vino.solo .pies{bottom:0}
   .vino.solo .haz{--pl:0px}.vino.solo .haz::before{left:calc(50% - .42*var(--B));width:calc(.84*var(--B));height:calc(var(--B) + 116px - .035*var(--B));bottom:auto}
@@ -160,29 +163,30 @@ main{background:var(--calido);overflow-x:clip}
   .vino.solo .haz i{inset:calc(var(--B) + 56px - .035*var(--B)) 0 0;height:auto}
   .vino.solo .dato{align-self:auto;padding:34px var(--m) 38px}.vino.solo .dato{--h3:clamp(48px,14.4vw,120px)}
 }
-/* Móvil: envase a un lado y texto al otro, alternando, para que cada vino quepa entero en una mirada */
+/* Móvil: envase a un lado y texto al otro, alternando; caben casi tres vinos en cada pantalla */
 @media (max-width:699px) and (orientation:portrait){
-  .malla{grid-template-columns:minmax(0,1fr);--B:clamp(290px,min(47svh,94vw),430px);--aire:44px;--lata:.58}.malla[data-k=latas]{--lata:.78}
-  .dato .cata,.dato .ficha{min-height:0}
-  .vino:not(.solo){grid-row:auto;display:flex;flex-direction:row;min-height:calc(var(--B) + 44px + 34px)}
-  .vino:not(.solo){--z:45%}.vino.par:not(.solo){--z:53%}.vino:not(.solo) .sitio-v{flex:none;width:var(--z);height:auto}
+  .malla{grid-template-columns:minmax(0,1fr);--hueco:12px;--B:clamp(212px,min(29svh,62vw),290px);--lata:.6}.malla[data-k=latas]{--lata:.86}
+  .vino:not(.solo){--z:44%;--pie:20px;flex-direction:row;min-height:calc(var(--B) + 42px)}
+  .vino:not(.solo) .sitio-v{width:var(--z);height:auto}
   .vino:not(.solo).der .sitio-v{order:2}
-  .vino:not(.solo) .pies{bottom:34px}
-  .vino:not(.solo) .haz{--pl:calc(34px + .035*var(--B))}
-  .vino:not(.solo) .haz::before{left:calc(var(--z)/2 - .25*var(--B));width:calc(.5*var(--B));top:-40px;height:auto;bottom:var(--pl)}
-  .vino:not(.solo) .haz::after{left:calc(var(--z)/2 - .25*var(--B));width:calc(.5*var(--B));top:auto;height:calc(var(--pl) + 21px);bottom:-20px}
-  .vino:not(.solo).der .haz::before,.vino:not(.solo).der .haz::after{left:calc(100% - var(--z)/2 - .25*var(--B))}
+  .vino:not(.solo) .pies{bottom:var(--pie);gap:7px}
+  .vino:not(.solo) .haz{--pl:calc(var(--pie) + .035*var(--B))}
+  .vino:not(.solo) .haz::before{left:calc(var(--z)/2 - .28*var(--B));width:calc(.56*var(--B));top:-40px;height:auto;bottom:var(--pl)}
+  .vino:not(.solo) .haz::after{left:calc(var(--z)/2 - .28*var(--B));width:calc(.56*var(--B));top:auto;height:calc(var(--pl) + 21px);bottom:-20px}
+  .vino:not(.solo).der .haz::before,.vino:not(.solo).der .haz::after{left:calc(100% - var(--z)/2 - .28*var(--B))}
   .vino:not(.solo) .haz i{inset:auto 0 0;height:var(--pl)}
-  .vino:not(.solo) .dato{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px var(--m) 40px 6px}
-  .vino:not(.solo).der .dato{padding:28px 6px 40px var(--m)}
-  .vino:not(.solo) .dato .accion{align-self:flex-start;margin-top:4px}
-  .vino:not(.solo) .dato{--h3:clamp(28px,9.8vw,44px)}.vino:not(.solo) .dato h3 small{font-size:calc(var(--h3)*.5)}
-  .vino.par:not(.solo) .pies{gap:4px}.vino.par.der:not(.solo) .p-l{order:-1}
+  .vino:not(.solo) .dato{--h3:clamp(28px,9.2vw,42px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:20px 14px 20px 8px}
+  .vino:not(.solo).der .dato{padding:20px 4px 20px 18px}
+  .vino:not(.solo) .dato h3 small{font-size:calc(var(--h3)*.5)}
+  .vino:not(.solo) .dato>*{align-self:flex-start}
+  .vino:not(.solo) .dato .ficha{text-align:left;font-size:clamp(14.5px,4vw,17px)}
+  .vino.par.der:not(.solo) .p-l{order:-1}
 }
-@media (orientation:landscape) and (max-height:559px){.malla{--B:max(300px,74svh);--aire:28px}.vino.solo{--B:max(300px,84svh);min-height:0}.vino.solo .sitio-v{min-height:calc(var(--B) + 60px)}.vino.solo .pies{bottom:20px}.vino.solo .haz{--pl:calc(20px + .035*var(--B))}.vino:not(.solo) .dato{--h3:34px}}
+@media (orientation:landscape) and (max-height:559px){.malla{--B:max(220px,58svh);--aire:22px}.vino.solo{--B:max(300px,84svh);min-height:0}.vino.solo .sitio-v{min-height:calc(var(--B) + 60px)}.vino.solo .pies{bottom:20px}.vino.solo .haz{--pl:calc(20px + .035*var(--B))}.vino:not(.solo) .dato{--h3:32px}}
+@media (orientation:landscape) and (max-width:899px){.vino:not(.solo) .dato{column-gap:8px}}
 
 /* 02.04 La mesa sigue puesta: una sola escena a todo el ancho; el texto vive en el jardín, lejos de los rostros */
-.doble{position:relative;grid-column:1/-1;height:min(100svh,51vw);min-height:360px;overflow:hidden;background:#1d1c12;color:var(--blanco);isolation:isolate}
+.doble{position:relative;grid-column:1/-1;margin:clamp(14px,2vw,36px) calc(-1*var(--m));height:min(100svh,51vw);min-height:360px;overflow:hidden;background:#1d1c12;color:var(--blanco);isolation:isolate}
 .escena{position:absolute;inset:0;overflow:hidden}
 .escena img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:0 24%}
 .escena .alta{display:none}
@@ -326,7 +330,7 @@ const pieza = (c, k, alt) => k ? `<span class="${c} som-pie" style="--a:${prop(k
 const tarjeta = p => `<article class="vino" id="v-${p.id}" data-id="${p.id}">
   <div class="haz" aria-hidden="true"><i></i></div>
   <div class="sitio-v"><div class="pies">${pieza('p-b', p.fotos.botella, `Botella de Anthony ${p.nombre}`)}${pieza('p-l', p.fotos.lata, `Lata de Anthony ${p.nombre}`)}${pieza('p-m', p.fotos.mini, `Anthony ${p.nombre} de 187,5 ml`)}</div></div>
-  <div class="dato"><h3><small>Anthony </small><span>${p.nombre}</span></h3><p class="cata">${p.descripcion}</p><p class="ficha">${formatos(p)}<span>${p.alcohol} % vol.</span></p><span class="accion" aria-hidden="true"><span>Ver vino</span>${flecha}</span></div>
+  <div class="dato"><h3><small>Anthony </small><span>${p.nombre}</span></h3><p class="cata">${p.descripcion}</p><p class="ficha">${formatos(p)}<span class="vol">${p.alcohol} % vol.</span></p><span class="accion" aria-hidden="true"><span>Ver vino</span>${flecha}</span></div>
   <a href="${p.ficha}" data-ficha="${p.id}" aria-label="Ver Anthony ${p.nombre}"></a>
 </article>`;
 const MESA = `<section class="doble" id="mesa" aria-labelledby="t3"><div class="escena">${['ancha', 'alta'].map(k => img('mesa-' + k, 'Dos amigas conversan con copas de vino al caer la tarde').replace('<img', `<img class="${k}"`)).join('')}</div><div class="velo" aria-hidden="true"></div>
@@ -371,11 +375,6 @@ function coloca(k) { // qué vinos se ven y con qué envase; las columnas las de
   mesa.style.order = k === 'todos' ? 6 : 50;
 }
 const RENGLON = / (der|fila-entera)/g;
-function fijaRenglones() { // durante la animación las tarjetas flotan: conservan los renglones que tenían en la retícula
-  if (angosta.matches) return; const y = malla.getBoundingClientRect().top, t = getComputedStyle(malla).gridTemplateRows.split(' ').map(parseFloat), pos = []; t.reduce((a, h, i) => (pos[i] = a, a + h), 0);
-  cartas.filter(c => !c.hidden && !c.classList.contains('solo') && !c.classList.contains('fila-entera')).map(c => { const d = c.getBoundingClientRect().top - y, i = pos.findIndex(p => Math.abs(p - d) < 1.5); return [c, i]; })
-    .forEach(([c, i]) => { if (i >= 0 && t[i + 5]) c.style.gridTemplateRows = t.slice(i, i + 6).map(h => h + 'px').join(' '); });
-}
 const cima = () => Math.round(scrollY + malla.getBoundingClientRect().top - barra.offsetHeight);
 const alInicio = () => { scrollTo({ top: cima(), behavior: 'instant' }); y0 = Math.max(0, scrollY); if (y0 > 90) cab.classList.add('sube'); }; // un cambio de filtro no despliega la cabecera sobre los vinos
 function aplica(k, { anima = true, url: u = true } = {}) {
@@ -398,13 +397,12 @@ function aplica(k, { anima = true, url: u = true } = {}) {
   if (lejos) alInicio();
   const eraSolo = antes === 'celebration', siguen = lista(k).map(p => p.id), eran = lista(antes).map(p => p.id), viejo = getComputedStyle(malla).getPropertyValue('--lata');
   const cruza = c => eraSolo || k === 'celebration' || eran.indexOf(c.dataset.id) !== siguen.indexOf(c.dataset.id) || (ancha.matches && c.classList.contains('fila-entera')); // si cambia de celda no vuela por encima de las demás: cada celda se renueva en su sitio
-  fijaRenglones();
   const caja = malla.getBoundingClientRect(), idos = vivos.filter(c => !siguen.includes(c.dataset.id) || cruza(c)).map(c => { // copia de lo que se va: se queda debajo hasta que la luz nueva la cubre
     const r = c.getBoundingClientRect(), g = c.cloneNode(true); if (r.top > innerHeight || r.bottom < 0) return null; g.removeAttribute('id'); g.classList.add('fantasma'); g.setAttribute('aria-hidden', 'true'); g.inert = true;
-    g.style.cssText = `--lata:${viejo};grid-template-rows:${c.style.gridTemplateRows || 'none'};position:absolute;z-index:0;left:${r.left - caja.left}px;top:${r.top - caja.top}px;width:${r.width}px;height:${r.height}px;min-height:0`; return g; }).filter(Boolean);
+    g.style.cssText = `--lata:${viejo};position:absolute;z-index:0;left:${r.left - caja.left}px;top:${r.top - caja.top}px;width:${r.width}px;height:${r.height}px;min-height:0`; return g; }).filter(Boolean);
   const estado = Flip.getState([...vivos.filter(c => siguen.includes(c.dataset.id) && !cruza(c)), mesa]), alto = malla.offsetHeight, envase = new Map(vivos.map(c => [c, c.className.replace(RENGLON, '')]));
   const copia = new Map(vivos.map(c => [c, c.querySelector('.pies').cloneNode(true)]));
-  gsap.set([malla, ...objetivo], { clearProps: 'all' }); coloca(k); fijaRenglones();
+  gsap.set([malla, ...objetivo], { clearProps: 'all' }); coloca(k);
   const nuevo = malla.offsetHeight, cambia = cartas.filter(c => !c.hidden && envase.has(c) && !cruza(c) && envase.get(c) !== c.className.replace(RENGLON, ''));
   const sale = cambia.filter(c => !c.classList.contains('solo') && !envase.get(c).includes('solo')).map(c => { // el envase anterior se despide mientras entra el nuevo
     const g = copia.get(c), antes = envase.get(c); g.className = 'pies fantasma'; g.removeAttribute('style'); [['p-b', !/ (lata)/.test(antes)], ['p-l', / lata| par/.test(antes)], ['p-m', / par/.test(antes)]].forEach(([q, ve]) => { const x = g.querySelector('.' + q); if (x) { x.style.display = ve ? 'block' : 'none'; if (q === 'p-l') x.style.setProperty('--h', viejo); } });
