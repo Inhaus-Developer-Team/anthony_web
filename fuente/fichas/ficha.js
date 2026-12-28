@@ -83,9 +83,7 @@ if (T.length > 1) {
 /* ───────── Relacionados ───────── */
 {{VIAJE}}
 const tres = $('#tres');
-tres.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const p = OTROS.find(o => o.slug === a.dataset.v); viaja(a, e, { carta: a, img: a.querySelector('img'), formato: p.inicial, p }); });
-{ const [a, b] = $$('#pasa button'), paso = () => tres.children[1].offsetLeft - tres.children[0].offsetLeft, mira = () => { a.disabled = tres.scrollLeft < 8; b.disabled = tres.scrollLeft > tres.scrollWidth - tres.clientWidth - 8; };
-  a.onclick = () => tres.scrollBy({ left: -paso(), behavior: suave() }); b.onclick = () => tres.scrollBy({ left: paso(), behavior: suave() }); tres.addEventListener('scroll', mira, { passive: true }); mira(); }
+tres.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const p = OTROS.find(o => o.slug === a.dataset.v); viaja(a, e, { carta: a, img: a.querySelector('[data-i]'), formato: p.inicial, p }); });
 
 /* ───────── Cabecera ───────── */
 function mueve() {
