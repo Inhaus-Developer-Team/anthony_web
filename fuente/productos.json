@@ -19,6 +19,7 @@
    "fotos": {"botella": "b-mora", "lata": "l-mora"},
    "color": {"principal": "#7A62B5", "fondo": "#DACDEF", "luz": "#EBE3F8", "fuerte": "#CAB8E8", "contraste": "#1C1A34", "vino": "#3A0A1E", "sobreVino": "#FFFFFF"},
    "cata": {"texto": "De color rojo rubí, combina el aroma a mora fresca con un toque cítrico. Tiene un dulzor equilibrado y una burbuja fina y persistente.", "claves": ["rojo rubí", "mora fresca", "toque cítrico", "burbuja fina y persistente"]},
+   "catalogo": {"notas": ["Anthony Mora se distingue por su intenso color rojo rubí y su atractivo aroma a mora fresca, armoniosamente combinado con sutiles notas cítricas que aportan frescura y vivacidad.", "En boca, revela un perfil dulce y equilibrado, con acentuados sabores a mora, una burbuja fina y persistente, y una sensación final refrescante y placentera."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "mora-frio", "alt": "Una copa de Anthony recién servida"},
    "galeria": [
@@ -66,6 +67,7 @@
    "fotos": {"botella": "b-fresa", "lata": "l-fresa"},
    "color": {"principal": "#B82A41", "fondo": "#F6C8CB", "luz": "#FCDFDF", "fuerte": "#F1AFB5", "contraste": "#1C1A34", "vino": "#5A0610", "sobreVino": "#FFFFFF"},
    "cata": {"texto": "De color rojo brillante, huele a fresa fresca. En boca se mezclan las notas dulces y cítricas con una burbuja delicada.", "claves": ["rojo brillante", "fresa fresca", "notas dulces y cítricas", "burbuja delicada"]},
+   "catalogo": {"notas": ["Anthony Fresa se presenta con un atractivo color rojo brillante y un fresco aroma a fresa, logrando una armoniosa fusión entre notas cítricas y dulces.", "En boca, destaca su auténtico sabor a fresa, complementado por una burbuja fina y delicada."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "fresa-frio", "alt": "Gotas de condensación sobre una botella fría de Anthony"},
    "galeria": [
@@ -91,6 +93,7 @@
    "fotos": {"botella": "b-frambuesa", "lata": "l-frambuesa"},
    "color": {"principal": "#93476D", "fondo": "#E5C9D9", "luz": "#F2DFE9", "fuerte": "#D8AFC5", "contraste": "#1C1A34", "vino": "#3D0618", "sobreVino": "#FFFFFF"},
    "cata": {"texto": "Su aroma recuerda a la frambuesa madura. Las notas cítricas y las burbujas finas equilibran un final suavemente dulce.", "claves": ["frambuesa madura", "notas cítricas", "burbujas finas", "final suavemente dulce"]},
+   "catalogo": {"notas": ["Anthony Frambuesa deslumbra con un elegante color rojo de intensidad media y un delicado aroma que combina notas de frambuesa madura, sutiles matices cítricos y un toque de dulzura natural.", "En boca, ofrece un perfil fresco y equilibrado, con acentos cítricos, burbujas finas y un final suavemente dulce."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "frambuesa-frio", "alt": "La espuma rosada de Anthony Frambuesa resbala por la etiqueta"},
    "galeria": [
@@ -115,6 +118,7 @@
    "fotos": {"botella": "b-sangria", "lata": "l-sangria"},
    "color": {"principal": "#96222F", "fondo": "#EBB3B0", "luz": "#F5CECA", "fuerte": "#E09A99", "contraste": "#1C1A34", "vino": "#4A0410", "sobreVino": "#FFFFFF"},
    "cata": {"texto": "Su aroma combina cítricos y frutos del bosque. En boca destacan la naranja y la fresa, con un dulzor que equilibra la acidez.", "claves": ["cítricos y frutos del bosque", "la naranja y la fresa", "equilibra la acidez"]},
+   "catalogo": {"notas": ["Anthony Sangría tiene un color rojo de intensidad media, acompañado de un agradable aroma dulce con matices cítricos y de frutos del bosque.", "Su sabor es fresco con notas de naranja y fresa, un dulzor agradable y buena acidez."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "sangria-frio", "alt": "Una copa de Anthony servida al aire libre"},
    "galeria": [
@@ -140,6 +144,7 @@
    "fotos": {"botella": "b-durazno", "lata": "l-durazno"},
    "color": {"principal": "#A94A1C", "fondo": "#FACFB1", "luz": "#FEE4D2", "fuerte": "#F6B98F", "contraste": "#1C1A34", "vino": "#FA7A35", "sobreVino": "#1C1A34"},
    "cata": {"texto": "De color naranja suave y aroma intenso a durazno. Su acidez equilibra las notas dulces de la fruta fresca.", "claves": ["naranja suave", "aroma intenso a durazno", "notas dulces de la fruta fresca"]},
+   "catalogo": {"notas": ["Anthony Durazno tiene una apariencia clara, con un delicado color naranja, acompañado de un agradable e intenso aroma frutal, con matices de durazno.", "Su sabor es dulce, con buena acidez y toques agradables de durazno fresco."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "durazno-frio", "alt": "Burbujas y gotas frías en primer plano"},
    "galeria": [],
@@ -157,11 +162,12 @@
    "alcohol": 5,
    "presentaciones": [
     {"formato": "botella", "ml": 750, "ok": true, "imagen": "manzana-botella-750"},
-    {"formato": "botella", "ml": 1500, "ok": false}
+    {"formato": "botella", "ml": 1500, "ok": true, "imagen": null}
    ],
    "fotos": {"botella": "b-manzana"},
    "color": {"principal": "#4C6B2A", "fondo": "#D6E2B9", "luz": "#E9F0D6", "fuerte": "#C4D59B", "contraste": "#1C1A34", "vino": "#D3DC92", "sobreVino": "#1C1A34"},
    "cata": {"texto": "De color verde claro, tiene un aroma a manzana verde con matices cítricos. En boca resalta la fruta, con un toque dulce.", "claves": ["verde claro", "manzana verde", "matices cítricos", "toque dulce"]},
+   "catalogo": {"notas": ["Anthony Manzana tiene un color verde claro, con destellos brillantes, acompañado de un agradable aroma a manzana verde fresca y matices cítricos.", "Su sabor es fresco, con notas dulces y un intenso sabor a manzana verde."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "manzana-frio", "alt": "Burbujas finas y gotas frías en primer plano"},
    "galeria": [],
@@ -184,6 +190,7 @@
    "fotos": {"botella": "b-blanco"},
    "color": {"principal": "#7C6A33", "fondo": "#EEE6CB", "luz": "#F9F5E7", "fuerte": "#E3D8B0", "contraste": "#1C1A34", "vino": "#E9DFA6", "sobreVino": "#1C1A34", "tinte": true},
    "cata": {"texto": "De color amarillo pajizo, combina burbujas finas con notas cítricas y un dulzor sutil.", "claves": ["amarillo pajizo", "burbujas finas", "notas cítricas", "dulzor sutil"]},
+   "catalogo": {"notas": ["Anthony Blanco tiene un color amarillo pajizo, con destellos brillantes, propios de sus burbujas finas y agradables.", "Su sabor es dulce, con notas cítricas, una sutil sensación dulce y muy refrescante."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "blanco-frio", "alt": "Gotas de condensación sobre el vidrio verde de una botella fría"},
    "galeria": [],
@@ -206,6 +213,7 @@
    "fotos": {"botella": "b-rose"},
    "color": {"principal": "#A6455C", "fondo": "#F7D6DB", "luz": "#FDEAEC", "fuerte": "#F2C0C8", "contraste": "#1C1A34", "vino": "#F2989A", "sobreVino": "#1C1A34"},
    "cata": {"texto": "De color rosa pálido, tiene un aroma frutal intenso. En boca se reconocen las notas frescas y dulces del moscatel.", "claves": ["rosa pálido", "aroma frutal intenso", "notas frescas y dulces del moscatel"]},
+   "catalogo": {"notas": ["Anthony Rosé tiene un color rosa pálido con destellos brillantes, acompañado de un agradable aroma fresco, afrutado e intenso, que recuerda a notas del moscato.", "Su sabor es dulce, destacando las notas frescas a moscatel."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "rose-frio", "alt": "Una botella de Anthony Rosé cubierta de gotas frías"},
    "galeria": [
@@ -230,6 +238,7 @@
    "fotos": {"botella": "b-mango", "lata": "l-mango"},
    "color": {"principal": "#8F5A00", "fondo": "#FBDD98", "luz": "#FFEEC4", "fuerte": "#F7CC6C", "contraste": "#1C1A34", "vino": "#F3DC8E", "sobreVino": "#1C1A34", "tinte": true},
    "cata": {"texto": "De color amarillo suave, tiene un aroma intenso a mango maduro. Sus burbujas finas acompañan un final dulce y tropical.", "claves": ["amarillo suave", "mango maduro", "burbujas finas", "final dulce y tropical"]},
+   "catalogo": {"notas": ["Anthony Mango deslumbra con un brillante color amarillo suave que evoca frescura y carácter tropical. En nariz, ofrece notas intensas de mango maduro con un delicado matiz dulce.", "En boca es dulce y refrescante, con burbujas finas y un final suave que realza su perfil frutal."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "mango-frio", "alt": "Una botella de Anthony Mango sobre la mesa, con luz de tarde"},
    "galeria": [],
@@ -252,6 +261,7 @@
    "fotos": {"botella": "b-fruit-punch", "lata": "l-fruit-punch"},
    "color": {"principal": "#B03560", "fondo": "#F8C3D2", "luz": "#FDDDE6", "fuerte": "#F1A6BD", "contraste": "#1C1A34", "vino": "#F08088", "sobreVino": "#1C1A34"},
    "cata": {"texto": "De color rosado vibrante, combina aromas tropicales y frutos rojos. En boca se siente la fruta con un toque cítrico.", "claves": ["rosado vibrante", "aromas tropicales y frutos rojos", "toque cítrico"]},
+   "catalogo": {"notas": ["Anthony Fruit Punch deslumbra con un vibrante color rosado y un delicado aroma con notas de frutas tropicales con sutiles acentos de frutos rojos.", "Su sabor es fresco, con notas cítricas y un intenso sabor tropical."], "recomendacion": ["Disfrútalo bien frío."]},
    "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": {"imagen": "fruit-punch-frio", "alt": "Gotas de condensación sobre el vidrio rosado de una botella fría"},
    "galeria": [],
@@ -275,6 +285,7 @@
    "fotos": {"botella": "b-celebration", "mini": "b-celebration-mini"},
    "color": {"principal": "#8A704C", "fondo": "#D9E3E9", "luz": "#F0F5F7", "fuerte": "#C6D5DE", "contraste": "#1C1A34", "vino": "#D9C08A", "sobreVino": "#1C1A34"},
    "cata": {"texto": "De color pajizo con reflejos brillantes, presenta burbujas finas y persistentes. Su dulzor equilibrado deja un final fresco con un toque cítrico.", "claves": ["reflejos brillantes", "burbujas finas y persistentes", "final fresco", "toque cítrico"]},
+   "catalogo": {"notas": ["Anthony Celebration se caracteriza por su delicado color pajizo con reflejos brillantes, realzados por burbujas finas y persistentes que aportan elegancia visual.", "En boca, presenta un sabor dulce y equilibrado, con sutiles matices cítricos y una sensación refrescante que lo convierte en la elección perfecta para celebrar cualquier ocasión."], "recomendacion": ["Disfrútalo bien frío.", "Tu mejor opción para acompañar cada una de tus celebraciones y momentos especiales."]},
    "servicio": {"rango": "10–12", "texto": "Sírvelo entre 10 y 12 °C."},
    "sensorial": {"imagen": "celebration-frio", "alt": "Detalle de las ondas doradas en la botella de Anthony Celebration"},
    "galeria": [

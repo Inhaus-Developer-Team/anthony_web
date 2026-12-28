@@ -37,7 +37,6 @@ function elige(k, { anima = true, url = true } = {}) {
   const f = F.find(x => x.clave === k); if (!f) return; const antes = envase(formato), ahora = envase(k), dir = F.findIndex(x => x.clave === formato) < F.indexOf(f) ? 1 : -1, igual = k === formato; formato = k;
   $$('.opciones button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === k)); marca();
   $('#donde').href = `../contacto.html?motivo=donde-encontrar&producto=${P.slug}&formato=${k}`;
-  if ($('#s-formato')) $('#s-formato').textContent = f.texto;
   if (url) { try { const u = new URL(location.href); u.searchParams.set('formato', k); history.replaceState(history.state, '', u); } catch {} }
   if (igual) return; if (anima) ve(0);
   if (P.conjunto) { antes.classList.remove('elegida'); ahora.classList.add('elegida'); return; }
@@ -141,9 +140,9 @@ mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:land
     alVer(sube('#copa'), '#copa h2', 'top 88%'); gsap.fromTo({ k: 0 }, { k: 0 }, { k: 1, ease: 'none', scrollTrigger: { trigger: '.cata', start: 'top 82%', end: 'bottom 62%', scrub: true }, onUpdate() { enciende(this.targets()[0].k); } }); enciende(0);
     quitar.push(() => { b.quita(); raiz.style.removeProperty('--k'); copa.style.removeProperty('--r'); enciende(1); });
   }
-  if ($('#servir')) { /* El frío: la cifra aparece tras el vaho y se vuelve nítida */
-    alVer(sube('#servir').fromTo('.grados', { filter: 'blur(22px)', opacity: 0, scale: 1.04 }, { filter: 'blur(0px)', opacity: 1, scale: 1, transformOrigin: '0 60%', duration: 1.15, ease: 'power3.out', clearProps: 'filter' }, .1).fromTo('.frio>.lee,.datos', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, stagger: .08, ease: 'power2.out' }, .4), '.frio', 'top 72%');
-    gsap.fromTo('#servir figure img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '#servir figure', start: 'top bottom', end: 'bottom top', scrub: true } });
+  { /* El frío: la cifra aparece tras el vaho y se vuelve nítida */
+    alVer(sube('#servir').fromTo($$('.grados'), { filter: 'blur(22px)', opacity: 0, scale: 1.04 }, { filter: 'blur(0px)', opacity: 1, scale: 1, transformOrigin: '0 60%', duration: 1.15, ease: 'power3.out', clearProps: 'filter' }, .1).fromTo('.alc,.notas,#servir h3,.reco,.sello,.tec dl>div', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'power2.out' }, .15), '.frio', 'top 72%');
+    $$('.pz').forEach(z => { const k = z.classList.contains('pz-b') ? 7 : 12; gsap.fromTo(z, { y: () => innerHeight * k / 100 }, { y: () => -innerHeight * k / 260, ease: 'none', scrollTrigger: { trigger: '.detalle', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }); }); // la lata y la botella avanzan a distinto ritmo, como dos planos
   }
   alVer(gsap.timeline({ paused: true }).fromTo('#momento .lin>i', { yPercent: 112 }, { yPercent: 0, stagger: .1, duration: .95, ease: 'power4.out' }, 0).fromTo('.verso h2,.verso .lee', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .7, stagger: .12, ease: 'power2.out' }, .25), '#momento', amplia ? 'top 55%' : 'top 40%');
   gsap.fromTo('.escena', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#momento', start: 'top bottom', end: 'top top', scrub: true } });

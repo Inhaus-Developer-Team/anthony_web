@@ -36,6 +36,7 @@ def alto(a,h): return a.resize((round(a.width*h/a.height),h),Z)
 def envase(t):
     src,k,h,lo,liq=t;a=recorta(blanco() if src=="blanco" else Image.open(src),lo)
     alto(a,min(h,a.height)).save(O+k+".webp",quality=88,method=5);alto(a,900).save(O+k+"-s.webp",quality=86,method=5)
+    if not k.endswith("-1500"): alto(a,min(2300 if "botella-750" in k else 1800,a.height)).save(O+k+"-d.webp",quality=84,method=5) # plano detalle
     pid=re.sub(r"-(botella|lata)-.*","",k);w,H_=a.size;b=Image.new("RGBA",a.size,(236,232,226,255));b.alpha_composite(a);b=b.convert("RGB")
     if k.endswith(("botella-750","light-lata-250")): # detalle de la etiqueta, a tamaño real del original
         y0,y1=(.62,.93) if "lata" not in k else (.44,.93)
