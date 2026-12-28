@@ -19,7 +19,7 @@ const CONFIG = {
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
 const { p: P, otros: OTROS } = JSON.parse($('#datos').textContent);
-const SITIO = {"logo-blanco": "Anthony_LogotipoPositivo.svg", "logo-azul": "Anthony_LogotipoNegativo.svg", "rose-botella": "rose-botella.webp", "acceso": "acceso.jpg", "portada-respaldo": "portada-respaldo.jpg", "menu-vinos": "menu-vinos.jpg", "cierre-mesa": "cierre-mesa.jpg"}, pon = i => { if (!i.getAttribute('src')) i.src = RAIZ + 'medios/sitio/' + SITIO[i.dataset.r]; };
+const SITIO = {"logo-blanco": "Anthony_LogotipoPositivo.svg", "logo-azul": "Anthony_LogotipoNegativo.svg", "rose-botella": "rose-botella.webp", "acceso": "acceso.jpg", "menu-inicio": "menu-inicio.jpg", "menu-vinos": "menu-vinos.jpg", "menu-contacto": "menu-contacto.jpg"}, pon = i => { if (!i.getAttribute('src')) i.src = RAIZ + 'medios/sitio/' + SITIO[i.dataset.r]; };
 const quieto = matchMedia('(prefers-reduced-motion:reduce)'), fino = matchMedia('(hover:hover) and (pointer:fine)');
 gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
 const cab = $('header'), heroe = $('#inicio'), copa = $('#copa'); let y0 = scrollY, cuadro = 0, cine = null;

@@ -38,7 +38,7 @@ cab=tramo('<a class="salto','<main id=').replace('href="#inicio" aria-label="Ant
 pie=tramo("<footer>",'<dialog id="ensayo"').replace('href="#inicio"','data-destino="inicio"')
 W=H+"/recursos-vinos/";r2={}
 for f in sorted(glob.glob(W+"*.*")): r2[os.path.splitext(os.path.basename(f))[0]]=f
-for k in ("acceso","portada-respaldo","menu-vinos","cierre-mesa","rose-botella"): r2[k]=glob.glob(R+k+".*")[0]
+for k in ("acceso","menu-inicio","menu-vinos","menu-contacto","rose-botella"): r2[k]=glob.glob(R+k+".*")[0]
 def s2(k,f): e=os.path.splitext(f)[1];return f'<script type="text/plain" id="r-{k}" data-t="{T[e]}" data-d="%dx%d">{b(f)}</script>'%Image.open(f).size
 rec="\n".join(s2(k,f) for k,f in r2.items())+"\n"+s("logo-blanco")+"\n"+s("logo-azul")
 v=lee("vinos.html").replace("{{PRODUCTOS}}","[\n  "+",\n  ".join(json.dumps(para_js(p),ensure_ascii=False) for p in VINOS)+"\n]").replace("{{PUESTO}}",lee("fichas/puesto.css")).replace("{{VIAJE}}",lee("fichas/viaje.js"))
@@ -51,7 +51,7 @@ open(S+"nuestros-vinos.html","w",encoding="utf-8").write(v);print("nuestros-vino
 vf=open(H+"/vinos.html",encoding="utf-8").read();i=vf.index("/* ───────── Destinos");comun=vf[i:vf.index("/* ───────── Hacia la ficha")]+vf[vf.index("/* ───────── Menú"):vf.index("/* ───────── Movimiento")]
 comun=cambia(comun,"$$('#menu [data-destino=vinos],footer [data-destino=vinos]')","$$('#menu [data-destino=origen],footer [data-destino=origen]')")
 G=H+"/recursos-origen/";r3={os.path.splitext(os.path.basename(f))[0]:f for f in sorted(glob.glob(G+"*.*"))}
-for k in ("acceso","portada-respaldo","menu-vinos"): r3[k]=glob.glob(R+k+".*")[0]
+for k in ("acceso","menu-inicio","menu-vinos","menu-contacto"): r3[k]=glob.glob(R+k+".*")[0]
 for k in re.findall(r'data-r="([\w-]+)"',cab+est+tramo("<svg hidden>",'<div id="sitio">')+pie): r3.setdefault(k,None)
 def s3(k,f):
     if f is None: return s(k) if k in r else s2(k,r2[k])
@@ -66,7 +66,7 @@ open(S+"nuestro-origen.html","w",encoding="utf-8").write(o);print("nuestro-orige
 # --- Contacto: misma cabecera, menú, acceso y pie; una fotografía y el formulario, sin librerías de animación
 comun4=cambia(comun,"$$('#menu [data-destino=origen],footer [data-destino=origen]')","$$('#menu [data-destino=contacto],footer [data-destino=contacto]')")
 r4={"conversacion":H+"/recursos-contacto/conversacion.webp"}
-for k in ("acceso","portada-respaldo","menu-vinos"): r4[k]=glob.glob(R+k+".*")[0]
+for k in ("acceso","menu-inicio","menu-vinos","menu-contacto"): r4[k]=glob.glob(R+k+".*")[0]
 for k in re.findall(r'data-r="([\w-]+)"',cab+est+tramo("<svg hidden>",'<div id="sitio">')+pie): r4.setdefault(k,None)
 rec=[s2(k,f) if f else s(k) if k in r else s2(k,r2[k]) for k,f in r4.items() if k not in("logo-blanco","logo-azul")]+[s("logo-blanco"),s("logo-azul")]
 prod="{\n    "+",\n    ".join(f"'{p['slug']}': "+json.dumps({"nombre":p["nombre"],"formatos":[CLAVE(x) for x in FORM(p)]},ensure_ascii=False) for p in VINOS)+"\n  }"

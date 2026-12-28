@@ -38,6 +38,7 @@ python3 fuente/construir.py
 - `fichas/`: plantilla, estilos y comportamiento de las 12 fichas, y la transición desde la colección
 - `origen.html`: Nuestro origen
 - `contacto.html`: Contacto (conexión del formulario en `CONFIG.formulario`)
+- `recursos_fotos.py`: prepara las fotos de Home, menú, acceso y Nuestros vinos desde `Assets/Fotografía/`
 - `recursos_fichas.py`: prepara las imágenes de `medios/vinos/` desde los originales de `Assets/`
 - `marca/`: logotipos y tipografías
 
