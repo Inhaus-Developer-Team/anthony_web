@@ -19,9 +19,9 @@ header.tinta .idiomas{--capsula:#343238;border-color:transparent}
 .heroe{position:relative;min-height:max(100svh,600px);color:var(--tinta);overflow:hidden;display:grid;grid-template:auto 1fr auto auto 1fr/minmax(0,1fr);padding:clamp(88px,10.4svh,150px) 0 clamp(20px,3.4svh,56px);background:var(--fondo)}
 .heroe>:is(.ruta-m,h1,.dato-h){position:relative;z-index:2;margin:0 0 0 var(--m);width:43vw}
 .ruta-m{grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(18px,2vw,40px)}
-.ruta-m .accion{font-size:clamp(15px,1.02vw,23px)}
-.ruta-m ol{display:flex;align-items:center;list-style:none;padding:0;font-size:clamp(14px,.92vw,21px)}
-.ruta-m li{white-space:nowrap}.ruta-m li+li::before{content:"/";margin:0 .6em;opacity:.6}
+.ruta-m ol{display:flex;align-items:center;list-style:none;padding:0;font-size:clamp(16px,1.08vw,24px)}
+.ruta-m li{white-space:nowrap}.ruta-m li+li::before{content:"/";margin:0 .6em;opacity:.55;font-weight:400}
+.ruta-m li a{color:color-mix(in srgb,var(--tinta) 78%,transparent)}.ruta-m [aria-current]{font-weight:600}
 .ruta-m li a{display:inline-block;padding:12px 0;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 11px)/0 1px no-repeat;transition:background-size .3s var(--sale)}
 @media (hover:hover) and (pointer:fine){.ruta-m li a:hover{background-size:100% 1px}}
 .heroe h1{grid-row:3;--ch:clamp(24px,min(2.5vw,4.6svh),64px);--t:min(44vw/var(--em),(25svh - var(--lin)*1.5svh)/(.36 + .64*var(--lin)));font-size:var(--t);line-height:.96;letter-spacing:-.01em;text-wrap:nowrap}
@@ -159,7 +159,7 @@ footer{position:relative;z-index:4}
 @media (orientation:portrait),(max-width:699px){
   .heroe{min-height:0;grid-template:52px var(--tit) calc(var(--alt) + 8px) auto auto/minmax(0,1fr);padding:calc(72px + env(safe-area-inset-top,0px)) 0 calc(38px + var(--k,0px))}
   .heroe>:is(.ruta-m,h1,.dato-h){width:auto;margin:0 var(--m)}
-  .ruta-m nav{display:none}.ruta-m .accion{font-size:16px}
+  .ruta-m ol{font-size:16px}.ruta-m [aria-current] span{display:none}
   .heroe h1{grid-row:2;--t:inherit;--ch:inherit}
   .dato-h{grid-row:5;padding-top:4px}
   .dato-h .lee{max-width:min(27em,100%);font-size:clamp(17px,2.5vw,22px);line-height:1.5}
@@ -198,7 +198,7 @@ footer{position:relative;z-index:4}
 @media (max-width:430px){.opciones button>span>em{display:block}.opciones{justify-content:space-between}}
 .opciones em{font-style:normal}
 @media (orientation:landscape) and (max-height:559px){
-  .heroe{min-height:400px;padding-top:68px;padding-bottom:calc(20px + var(--k,72px))!important}.ruta-m nav{display:none}.heroe h1{--t:min(36vw/var(--em),20svh)}
+  .heroe{min-height:400px;padding-top:68px;padding-bottom:calc(20px + var(--k,72px))!important}.heroe h1{--t:min(36vw/var(--em),20svh)}
   .formato h2{font-size:20px}.dato-h .lee{font-size:16px;line-height:1.4}.formato{margin-top:8px}.opciones button{min-height:44px;font-size:15px}.opciones{gap:16px}.dato-h .boton{min-height:48px;margin-top:12px}
   .cata{font-size:clamp(28px,4.6vw,44px)}.grados{font-size:min(14vw,40svh)}.verso h3{font-size:min(6.4vw,17svh)}[data-l^=arriba] .verso{top:70px}
   .tres{--B:max(230px,72svh)}
