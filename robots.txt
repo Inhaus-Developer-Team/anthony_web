@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inhaus-developer-team.github.io/anthony_web/sitemap.xml

@@ -19,7 +19,20 @@ def d(k): # medidas de cada imagen, para reservar su sitio antes de que cargue
 s=lambda k:f'<script type="text/plain" id="r-{k}" data-t="{r[k][0]}"{d(k)}>{r[k][1]}</script>'
 h=open(H+"/plantilla.html",encoding="utf-8").read()
 h=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(p for p in (H+"/marca/"+m[1],) if os.path.exists(p))),h).replace("{{VENDOR}}","\n".join(open(H+f"/vendor/{n}.min.js",encoding="utf-8").read() for n in ("gsap","ScrollTrigger","Flip"))).replace("{{RECURSOS}}","\n".join(s(k) for k in r if not k.startswith("video-"))).replace("{{VIDEOS}}","\n".join(s(k) for k in r if k.startswith("video-")))
-S=H+"/../";os.makedirs(S,exist_ok=True)
+S=H+"/../";os.makedirs(S+"medios/sitio",exist_ok=True)
+import seo
+U=DATOS["sitio"].rstrip("/")+"/";USADOS={}
+def frase(p): # «En botella de 750 y 1.500 ml y en lata de 250 ml.»
+    n=lambda v:(f"{v:,.0f}".replace(",",".") if v==int(v) else str(v).replace(".",","));o=[]
+    for f in ("botella","lata"):
+        m=[n(x["ml"]) for x in p["presentaciones"] if x["ok"] and x["formato"]==f]
+        if m: o.append(f"en {f} de "+" y ".join(m)+" ml")
+    t=" y ".join(o);return t[0].upper()+t[1:]+"."
+def publica(f,t,extra=()): # cada página pasa por aquí: metadatos, enlaces reales y recursos aparte
+    d=seo.PAGINAS[f];t=re.sub(r"<title>.*?</title>",f"<title>{d['titulo']}</title>",t,count=1);t=re.sub(r'<meta name="description"[^>]*>\n?',"",t)
+    t=seo.enlaces(seo.aligera(t,f,S+"medios/sitio/",USADOS),aqui=f).replace("</title>","</title>\n"+seo.cabeza(U,f,d,extra),1)
+    t=t.replace("<style>",'<link rel="preload" as="font" type="font/ttf" href="medios/sitio/MontecatiniPro-NormaleLight.ttf" crossorigin>\n<style>',1)
+    open(S+f,"w",encoding="utf-8").write(t);print(f,round(len(t)/1e3),"KB")
 # --- Home aprobado, solo con la navegación conectada
 def cambia(t,a,b):
     assert t.count(a)==1,(t.count(a),a);return t.replace(a,b)
@@ -28,7 +41,7 @@ for k,t in (("botellas","titulo: 'Nuestros vinos', detalle: 'Filtro Botellas'"),
     c=cambia(c,"{ "+t+", url: '' }","{ "+t+(", url: 'vinos/celebration.html' }" if k=="celebration" else f", url: 'nuestros-vinos.html?formato={k}#coleccion' }}"))
 c=cambia(c,'<a class="ruta" data-destino="vinos">','<a class="ruta" data-destino="coleccion">')
 c=cambia(c,"origen:   { titulo: 'Nuestro origen', url: '' }","origen:   { titulo: 'Nuestro origen', url: 'nuestro-origen.html' }")
-open(S+"index.html","w",encoding="utf-8").write(c);print("index.html",round(len(c)/1e6,2),"MB")
+publica("index.html",c)
 # --- Nuestros vinos: hereda del Home estilos, cabecera, menú, acceso y pie
 p=open(H+"/plantilla.html",encoding="utf-8").read()
 def tramo(a,b): i=p.index(a);return p[i:p.index(b,i)]
@@ -45,7 +58,8 @@ v=lee("vinos.html").replace("{{PRODUCTOS}}","[\n  "+",\n  ".join(json.dumps(para
 for a,x in (("CSS_COMUN",css),("ACCESO",tramo("<svg hidden>",'<div id="sitio">')),("CABECERA",cab),("PIE",pie),("ESTUDIO",est)): v=v.replace("{{"+a+"}}",x)
 v=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(q for q in (H+"/marca/"+m[1],) if os.path.exists(q))),v)
 v=v.replace("{{VENDOR}}","\n".join(open(H+f"/vendor/{n}.min.js",encoding="utf-8").read() for n in ("gsap","ScrollTrigger","Flip"))).replace("{{RECURSOS}}",rec)
-open(S+"nuestros-vinos.html","w",encoding="utf-8").write(v);print("nuestros-vinos.html",round(len(v)/1e6,2),"MB")
+v=cambia(v,'<div class="malla" id="malla"></div>','<div class="malla" id="malla">'+seo.lista(VINOS,frase)+"</div>")
+publica("nuestros-vinos.html",v,[{"@type":"ItemList","name":"Vinos de Anthony","numberOfItems":len(VINOS),"itemListElement":[{"@type":"ListItem","position":i+1,"name":"Anthony "+p["nombre"],"url":U+f'vinos/{p["slug"]}.html'} for i,p in enumerate(VINOS)]}])
 
 # --- Nuestro origen: misma cabecera, menú, acceso, pie y comportamiento que Nuestros vinos
 vf=open(H+"/vinos.html",encoding="utf-8").read();i=vf.index("/* ───────── Destinos");comun=vf[i:vf.index("/* ───────── Hacia la ficha")]+vf[vf.index("/* ───────── Menú"):vf.index("/* ───────── Movimiento")]
@@ -61,7 +75,7 @@ o=open(H+"/origen.html",encoding="utf-8").read()
 for a,x in (("CSS_COMUN",css),("ACCESO",tramo("<svg hidden>",'<div id="sitio">')),("CABECERA",cab),("PIE",pie),("JS_COMUN",comun)): o=o.replace("{{"+a+"}}",x)
 o=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(q for q in (H+"/marca/"+m[1],) if os.path.exists(q))),o)
 o=o.replace("{{VENDOR}}","\n".join(open(H+f"/vendor/{n}.min.js",encoding="utf-8").read() for n in ("gsap","ScrollTrigger"))).replace("{{RECURSOS}}","\n".join(rec))
-open(S+"nuestro-origen.html","w",encoding="utf-8").write(o);print("nuestro-origen.html",round(len(o)/1e6,2),"MB")
+publica("nuestro-origen.html",o)
 
 # --- Contacto: misma cabecera, menú, acceso y pie; una fotografía y el formulario, sin librerías de animación
 comun4=cambia(comun,"$$('#menu [data-destino=origen],footer [data-destino=origen]')","$$('#menu [data-destino=contacto],footer [data-destino=contacto]')")
@@ -73,12 +87,13 @@ prod="{\n    "+",\n    ".join(f"'{p['slug']}': "+json.dumps({"nombre":p["nombre"
 k=open(H+"/contacto.html",encoding="utf-8").read()
 for a,x in (("CSS_COMUN",css),("ACCESO",tramo("<svg hidden>",'<div id="sitio">')),("CABECERA",cab),("PIE",pie),("JS_COMUN",comun4),("PRODUCTOS",prod)): k=k.replace("{{"+a+"}}",x)
 k=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(q for q in (H+"/marca/"+m[1],) if os.path.exists(q))),k).replace("{{RECURSOS}}","\n".join(rec))
-open(S+"contacto.html","w",encoding="utf-8").write(k);print("contacto.html",round(len(k)/1e6,2),"MB")
+publica("contacto.html",k)
 
 
 # --- Fichas: una plantilla y doce páginas. Los archivos pesados van aparte (medios/) y se comparten entre todas
 M=S+"medios/sitio/";os.makedirs(M,exist_ok=True);os.makedirs(S+"vinos",exist_ok=True);os.makedirs(S+"medios/social",exist_ok=True)
 for f in glob.glob(L+"*"): shutil.copyfile(f,M+os.path.basename(f))
+shutil.copyfile(L+"favicon.ico",S+"favicon.ico")
 for n in ("gsap","ScrollTrigger"): shutil.copyfile(H+f"/vendor/{n}.min.js",M+n+".min.js")
 acc=tramo("<svg hidden>",'<div id="sitio">');img={}
 for k in dict.fromkeys(re.findall(r'data-r="([\w-]+)"',cab+est+acc+pie)):
@@ -135,9 +150,12 @@ for p in VINOS:
         re_+=f'<a class="otro" href="{q["slug"]}.html" data-v="{q["slug"]}" aria-label="Ver Anthony {esc(q["nombre"])}" style="--c1:{q["color"]["fondo"]};--c2:{q["color"]["luz"]}"><div class="pone"><span class="envase" style="--a:{a_[0]/a_[1]:.4f};--h:{al}">'+fig(y["imagen"]+"-s",f'{txt(y)} de Anthony {q["nombre"]}',' loading="lazy"')+f'</span></div><div class="texto-o"><h3><small>Anthony </small>{esc(q["nombre"])}</h3><span class="accion" aria-hidden="true"><span>Ver vino</span>{FL.format("")}</span></div></a>'
     datos={"p":{"slug":p["slug"],"nombre":p["nombre"],"color":c,"conjunto":p.get("conjunto",False),"inicial":n0,"formatos":[{"clave":CLAVE(x),"texto":txt(x),"usa":CLAVE(x if x["imagen"] else base)} for x in F_]},"otros":ot}
     cl=" ".join(x for x in ("conjunto" if p.get("conjunto") else "","sola" if len(F_)==1 and F_[0]["formato"]=="lata" else "","tinte" if c.get("tinte") else "") if x)
-    u=DATOS["sitio"].rstrip("/")+"/" if DATOS["sitio"] else "";z=lee("fichas/ficha.html")
-    for a,x in (("ACCESO",acc),("CABECERA",cab.replace("<header>",'<header class="tinta">')),("PIE",pie),("NOMBRE",nom),("DESCRIPCION",esc(p["descripcion"])),("SLUG",p["slug"]),("SITIO",u or "../"),("CANONICA",f'\n<meta property="og:url" content="{u}vinos/{p["slug"]}.html"><link rel="canonical" href="{u}vinos/{p["slug"]}.html">' if u else ""),("IMAGEN",base["imagen"]),("FONDO",c["fondo"]),("LUZ",c["luz"]),("FUERTE",c["fuerte"]),("PRINCIPAL",c["principal"]),("VINO",c["vino"]),("SOBRE",c["sobreVino"]),("EM",str(em(p["titulo"]))),("LIN",str(len(p["titulo"]))),("CLASES",cl),("TITULO","".join(f"<span><i>{esc(l)} </i></span>" for l in p["titulo"])),("ENVASES",env),("FOTOS",fo),("LIQUIDO",liq if p["cata"] else ""),("ALCOHOL",f'<p class="grad">{p["alcohol"]} % vol.</p>' if p["alcohol"] else ""),("SELECTOR",sel),("CONTACTO",f'../contacto.html?motivo=donde-encontrar&amp;producto={p["slug"]}&amp;formato={n0}'),("COPA",cop),("SERVIR",ser),("MOMENTO",mo),("RELACIONADOS",re_),("DATOS",json.dumps(datos,ensure_ascii=False).replace("<","\\u003c"))): z=z.replace("{{"+a+"}}",x)
-    assert "{{" not in z,re.findall(r"\{\{\w+",z);open(S+f'vinos/{p["slug"]}.html',"w",encoding="utf-8").write(z);social(p)
+    u=U;z=lee("fichas/ficha.html");tf=" y ".join(x for x in ("botella","lata") if any(y["formato"]==x for y in F_))
+    ds={"titulo":f'Anthony {p["nombre"]} | Vino frizzante en {tf}',"descripcion":p["descripcion"]+" "+(f'{p["alcohol"]} % vol. ' if p["alcohol"] else "")+frase(p),"social":p["slug"],"alt":f'{txt(base)} de {tit}',"tipo":"ItemPage","nombre":tit,"miga":[("Nuestros vinos",u+"nuestros-vinos.html")]}
+    if p["categoria"]=="celebration": ds["titulo"]=f'{tit} | Botellas de 187,5 y 750 ml'
+    for a,x in (("ACCESO",acc),("CABECERA",cab.replace("<header>",'<header class="tinta">')),("PIE",pie),("NOMBRE",nom),("DESCRIPCION",esc(p["descripcion"])),("SLUG",p["slug"]),("TITULO_SEO",esc(ds["titulo"])),("SEO",seo.cabeza(u,f'vinos/{p["slug"]}.html',ds)),("IMAGEN",base["imagen"]),("FONDO",c["fondo"]),("LUZ",c["luz"]),("FUERTE",c["fuerte"]),("PRINCIPAL",c["principal"]),("VINO",c["vino"]),("SOBRE",c["sobreVino"]),("EM",str(em(p["titulo"]))),("LIN",str(len(p["titulo"]))),("CLASES",cl),("TITULO","".join(f"<span><i>{esc(l)} </i></span>" for l in p["titulo"])),("ENVASES",env),("FOTOS",fo),("LIQUIDO",liq if p["cata"] else ""),("ALCOHOL",f'<p class="grad">{p["alcohol"]} % vol.</p>' if p["alcohol"] else ""),("SELECTOR",sel),("CONTACTO",f'../contacto.html?motivo=donde-encontrar&amp;producto={p["slug"]}&amp;formato={n0}'),("COPA",cop),("SERVIR",ser),("MOMENTO",mo),("RELACIONADOS",re_),("DATOS",json.dumps(datos,ensure_ascii=False).replace("<","\\u003c"))): z=z.replace("{{"+a+"}}",x)
+    z=seo.enlaces(z,"../");assert "{{" not in z,re.findall(r"\{\{\w+",z);open(S+f'vinos/{p["slug"]}.html',"w",encoding="utf-8").write(z);social(p)
 print("vinos/",len(VINOS),"fichas")
 # vino.html?producto=mora&formato=lata-250 también funciona: lleva a la página del vino
 open(S+"vino.html","w",encoding="utf-8").write('<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>Anthony Vino Frizzante</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><script>\nconst VINOS = '+json.dumps({**{p["id"]:p["slug"] for p in VINOS},**{p["slug"]:p["slug"] for p in VINOS}})+";\nconst q = new URLSearchParams(location.search), v = VINOS[q.get('producto')], f = q.get('formato');\nlocation.replace(v ? `vinos/${v}.html${f ? '?formato=' + encodeURIComponent(f) : ''}` : 'nuestros-vinos.html');\n</script></head><body><a href=\"nuestros-vinos.html\">Nuestros vinos</a></body></html>\n")
+seo.mapa(S,U,list(seo.PAGINAS)+[f'vinos/{p["slug"]}.html' for p in VINOS]);print("sitemap.xml y robots.txt")

@@ -31,6 +31,12 @@ python3 fuente/construir.py
 
 `Assets/` guarda los originales de botellas, latas, fotografías, iconos y logotipo. La web no los carga: usa las versiones optimizadas de `medios/` y `fuente/`.
 
+## SEO
+
+Los títulos, descripciones, imágenes para compartir y datos estructurados salen de `fuente/seo.py` (páginas) y `fuente/productos.json` (fichas). Al construir se generan también `sitemap.xml` y `robots.txt`.
+
+Si cambia el dominio, basta con actualizar `sitio` en `fuente/productos.json` y volver a construir.
+
 ## Qué hay en `fuente/`
 
 - `plantilla.html`: Inicio, cabecera, menú, acceso y pie
@@ -38,6 +44,7 @@ python3 fuente/construir.py
 - `fichas/`: plantilla, estilos y comportamiento de las 12 fichas, y la transición desde la colección
 - `origen.html`: Nuestro origen
 - `contacto.html`: Contacto (conexión del formulario en `CONFIG.formulario`)
+- `seo.py`: metadatos, datos estructurados, enlaces y mapa del sitio
 - `recursos_fotos.py`: prepara las fotos de Home, menú, acceso y Nuestros vinos desde `Assets/Fotografía/`
 - `recursos_fichas.py`: prepara las imágenes de `medios/vinos/` desde los originales de `Assets/`
 - `marca/`: logotipos y tipografías
