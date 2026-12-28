@@ -9,7 +9,7 @@
 <meta name="theme-color" content="{{FONDO}}">
 <link rel="preload" as="image" href="../medios/vinos/{{IMAGEN}}.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/ttf" href="../medios/sitio/MontecatiniPro-NormaleLight.ttf" crossorigin>
-<link rel="stylesheet" href="../medios/sitio/ficha.css">
+<link rel="stylesheet" href="../medios/sitio/ficha.css?v={{VERSION}}">
 <style>:root{--fondo:{{FONDO}};--luz:{{LUZ}};--fuerte:{{FUERTE}};--acento:{{PRINCIPAL}};--vino:{{VINO}};--sobre:{{SOBRE}};--em:{{EM}};--lin:{{LIN}}}html{background:{{FONDO}}}</style>
 <script>try{if(sessionStorage.getItem('anthony-vuelo')==='{{SLUG}}')document.documentElement.classList.add('llega');sessionStorage.removeItem('anthony-vuelo')}catch(e){}</script>
 </head>
@@ -49,6 +49,6 @@
 {{PIE}}
 <script type="application/json" id="datos">{{DATOS}}</script>
 <script src="../medios/sitio/gsap.min.js"></script><script src="../medios/sitio/ScrollTrigger.min.js"></script>
-<script src="../medios/sitio/ficha.js"></script>
+<script src="../medios/sitio/ficha.js?v={{VERSION}}"></script>
 </body>
 </html>
