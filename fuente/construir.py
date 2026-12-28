@@ -135,8 +135,9 @@ for p in VINOS:
     for g in p["galeria"]:
         fo+=f'<figure class="toma" data-alt="{esc(g["alt"])}" data-b="1" data-c="{claro(g["imagen"],0)}">'+fig(g["imagen"],g["alt"],f' loading="lazy" style="object-position:{g["foco"]}"')+"</figure>\n";nt+=1
     fo+=f'<div class="mando" role="group" aria-label="Galería"><button aria-label="Foto anterior">{FL.format(chr(32)+"class="+chr(34)+"izq"+chr(34))}</button><span aria-hidden="true"><b style="font-weight:500">01</b> / {nt:02d}</span><button aria-label="Foto siguiente">{FL.format("")}</button></div><p class="oculto" id="voz" role="status"></p>'.replace('<b style="font-weight:500">01</b>','01')
-    if len(F_)>1: sel='<div class="formato"><h2 id="t2">Elige tu presentación</h2><div class="opciones" role="group" aria-labelledby="t2">'+"".join(f'<button data-f="{CLAVE(x)}" aria-pressed="{"true" if CLAVE(x)==n0 else "false"}"><span><em>{NOM[x["formato"]]} </em>{num(x["ml"])} ml</span></button>' for x in F_)+'<i class="raya" aria-hidden="true"></i></div></div>'
-    else: sel=f'<div class="formato"><h2>Presentación</h2><p>{txt(F_[0])}</p></div>'
+    pre=lambda x:f'<small>{NOM[x["formato"]]} </small><b>{num(x["ml"])}<em> ml</em></b>'
+    if len(F_)>1: sel='<div class="formato"><h2 id="t2">Presentaciones</h2><div class="opciones" role="group" aria-labelledby="t2">'+"".join(f'<button data-f="{CLAVE(x)}" aria-pressed="{"true" if CLAVE(x)==n0 else "false"}">{pre(x)}<i aria-hidden="true"></i></button>' for x in F_)+'</div></div>'
+    else: sel=f'<div class="formato"><h2>Presentación</h2><p class="unica">{pre(F_[0])}</p></div>'
     liq=f'<img class="liquido" src="../medios/vinos/{p["id"]}-vino.webp" alt="" decoding="async" loading="lazy">';cop=ser=""
     if p["cata"]:
         t=esc(p["cata"]["texto"])

@@ -93,11 +93,9 @@ acceso.addEventListener('keydown', e => cicla(acceso, e));
 /* ───────── Presentaciones ───────── */
 const F = P.formatos, deUrl = () => new URLSearchParams(location.search).get('formato'), envase = k => $(`#producto .envase[data-f="${F.find(f => f.clave === k).usa}"]`);
 let formato = P.inicial, cambio = null;
-function marca() { const b = $(`.opciones [data-f="${formato}"]`), r = $('.raya'); if (b && r) r.style.transform = `translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth / 100})`; }
 function elige(k, { anima = true, url = true } = {}) {
   const f = F.find(x => x.clave === k); if (!f) return; const antes = envase(formato), ahora = envase(k), dir = F.findIndex(x => x.clave === formato) < F.indexOf(f) ? 1 : -1, igual = k === formato; formato = k;
-  $$('.opciones button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === k)); marca();
-  $('#donde').href = `../contacto.html?motivo=donde-encontrar&producto=${P.slug}&formato=${k}`;
+  $$('.opciones button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === k));
   if (url) { try { const u = new URL(location.href); u.searchParams.set('formato', k); history.replaceState(history.state, '', u); } catch {} }
   if (igual) return; if (anima) ve(0);
   if (P.conjunto) { antes.classList.remove('elegida'); ahora.classList.add('elegida'); return; }
@@ -109,9 +107,10 @@ function elige(k, { anima = true, url = true } = {}) {
     .to(antes, { x: () => -dir * innerWidth * .11, scale: .9, rotation: -dir * 3, opacity: 0, duration: .42, ease: 'power2.in' }, 0)
     .fromTo(ahora, { x: () => dir * innerWidth * .13, scale: .9, rotation: dir * 4, opacity: 0 }, { x: 0, scale: 1, rotation: 0, opacity: 1, duration: .78, ease: 'power3.out' }, .2);
 }
-$('.opciones')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b) elige(b.dataset.f); });
+const toca = k => cine?.lleva ? cine.lleva(k) : elige(k); // con la portada fija, tocar una presentación lleva a su punto del recorrido
+$('.opciones')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b) toca(b.dataset.f); });
 $('.opciones')?.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const b = $$('.opciones button'), t = b[b.indexOf(document.activeElement) + d]; if (t) { e.preventDefault(); e.stopPropagation(); t.focus({ preventScroll: true }); } });
-if (P.conjunto) $('#producto').addEventListener('click', e => { const v = e.target.closest('.envase'); if (v) elige(v.dataset.f); });
+if (P.conjunto) $('#producto').addEventListener('click', e => { const v = e.target.closest('.envase'); if (v) toca(v.dataset.f); });
 
 /* ───────── Galería ───────── */
 const tomas = $('#tomas'), T = [null, ...$$('.toma')], mando = $('.mando'); let foto = 0;
@@ -131,7 +130,7 @@ if (T.length > 1) {
   const [atras, sigue] = $$('.mando button'); atras.onclick = () => ve(foto - 1, -1); sigue.onclick = () => ve(foto + 1, 1);
   mando.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); ve(foto + d, d); } });
   let x0 = null, y1 = 0; // deslizar en horizontal cambia la foto; en vertical, la página se mueve con normalidad
-  const zona = e => !e.target.closest('a,button') && (innerWidth < innerHeight ? e.clientY + scrollY < T[1].offsetTop + T[1].offsetHeight && e.clientY + scrollY > T[1].offsetTop : e.clientX > innerWidth * .54);
+  const zona = e => !e.target.closest('a,button') && (y => innerWidth < innerHeight ? y < T[1].offsetTop + T[1].offsetHeight && y > T[1].offsetTop : e.clientX > innerWidth * .54)(e.clientY - heroe.getBoundingClientRect().top);
   heroe.addEventListener('pointerdown', e => { x0 = zona(e) ? e.clientX : null; y1 = e.clientY; }); heroe.addEventListener('pointercancel', () => x0 = null);
   heroe.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 44 && Math.abs(d) > Math.abs(e.clientY - y1) * 1.4) ve(foto + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
   heroe.style.touchAction = 'pan-y pinch-zoom'; heroe.addEventListener('dragstart', e => e.preventDefault());
@@ -175,7 +174,7 @@ function mueve() {
   cab.classList.toggle('claro', !arriba && !en && !fin && !(cine && r.bottom > 50)); cab.classList.toggle('tinta', !fin && (arriba || (cine && !en && r.bottom > 50) || (en && !oscuro))); if (foto && y > innerHeight * .06 && cine) ve(0, -1);
 }
 const pide = () => { if (!cuadro) cuadro = requestAnimationFrame(mueve); };
-addEventListener('scroll', pide, { passive: true }); addEventListener('resize', () => { marca(); pide(); });
+addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide);
 
 /* ───────── En la copa: palabras y burbujas ───────── */
 let palabras = [];
@@ -194,31 +193,30 @@ function burbujas(caja) { // pocas, finas y lentas; solo se mueven mientras se v
 }
 
 /* ───────── Movimiento ───────── */
+const pedido = deUrl(); if (F.some(f => f.clave === pedido)) elige(pedido, { anima: false, url: false });
 const mm = gsap.matchMedia();
-mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:landscape) and (prefers-reduced-motion:no-preference)', resto: '(prefers-reduced-motion:no-preference)' }, ctx => {
-  const { amplia } = ctx.conditions, quitar = [];
+mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:landscape) and (prefers-reduced-motion:no-preference)', vertical: '(orientation:portrait) and (prefers-reduced-motion:no-preference)', resto: '(prefers-reduced-motion:no-preference)' }, ctx => {
+  const { amplia, vertical } = ctx.conditions, quitar = [];
   const alVer = (tl, trigger, start) => { ScrollTrigger.create({ trigger, start, onEnter: e => e.start < scrollY - innerHeight * .3 ? tl.play().progress(1) : tl.play(), onLeaveBack: () => tl.reverse() }); return tl; };
   const sube = t => gsap.timeline({ paused: true }).fromTo(t + ' .lin>i', { yPercent: 112 }, { yPercent: 0, stagger: .1, duration: .95, ease: 'power4.out' });
-  if (copa && amplia) {
-    /* La cámara se acerca a la botella, el vino se abre en círculo desde ella y la nota de cata se lee palabra a palabra */
-    raiz.classList.add('cine'); const disco = $('#disco'), nota = $('.nota'), b = burbujas(disco), centro = () => ({ x: innerWidth * .71, y: innerHeight * .56 }); cine = { abierto: false };
-    const s = { r: 0 }, abre = () => { const c = centro(), R = Math.hypot(Math.max(c.x, innerWidth - c.x), Math.max(c.y, innerHeight - c.y)) + 4; disco.style.clipPath = `circle(${(s.r * R).toFixed(1)}px at ${c.x}px ${c.y}px)`; disco.style.visibility = s.r > .002 ? 'visible' : 'hidden'; const a = s.r > .86; if (a !== cine.abierto) { cine.abierto = a; pide(); } };
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#acto', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true, onToggle: e => b.anda(e.isActive), onRefresh: abre } });
-    tl.to(s, { r: 1, duration: 36, ease: 'power1.inOut', onUpdate: abre }, 1)
-      .fromTo('#producto', { x: 0, scale: 1, rotation: 0, transformOrigin: '71% 88%' }, { x: () => innerWidth * .115, scale: 1.06, rotation: 3.5, duration: 40, ease: 'power1.inOut' }, 0)
-      .fromTo(nota, { autoAlpha: 0 }, { autoAlpha: 1, duration: 5 }, 27)
-      .fromTo('#copa .lin>i', { yPercent: 112 }, { yPercent: 0, duration: 9, ease: 'power2.out' }, 28)
-      .fromTo('.cata', { y: 40 }, { y: 0, duration: 14, ease: 'power2.out' }, 27)
-      .fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: 50, onUpdate() { enciende(this.targets()[0].k); } }, 32)
-      .fromTo('#disco .liquido', { scale: 1.16 }, { scale: 1, duration: 100 }, 0).to({}, { duration: 1 }, 99);
-    enciende(0); quitar.push(() => { b.quita(); raiz.classList.remove('cine'); cine = null; disco.removeAttribute('style'); enciende(1); });
-  } else if (copa) {
-    const b = burbujas($('.fondo-v')); raiz.style.setProperty('--k', '72px');
-    ScrollTrigger.create({ trigger: copa, start: 'top bottom', end: 'bottom top', onToggle: e => b.anda(e.isActive) });
-    ScrollTrigger.create({ trigger: copa, start: 'top 60%', end: 'top 4%', onUpdate: e => copa.style.setProperty('--r', (72 * (1 - e.progress)).toFixed(1) + 'px') });
-    gsap.fromTo('.fondo-v .liquido', { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: copa, start: 'top bottom', end: 'bottom top', scrub: true } });
-    alVer(sube('#copa'), '#copa h2', 'top 88%'); gsap.fromTo({ k: 0 }, { k: 0 }, { k: 1, ease: 'none', scrollTrigger: { trigger: '.cata', start: 'top 82%', end: 'bottom 62%', scrub: true }, onUpdate() { enciende(this.targets()[0].k); } }); enciende(0);
-    quitar.push(() => { b.quita(); raiz.style.removeProperty('--k'); copa.style.removeProperty('--r'); enciende(1); });
+  if (copa) {
+    /* La portada se fija: primero se recorren las presentaciones, una por tramo de scroll; luego el vino se abre en círculo desde la botella y la nota de cata se lee palabra a palabra. Igual en computador, tableta y móvil */
+    raiz.classList.add('cine'); const disco = $('#disco'), nota = $('.nota'), puesto = $('.puesto'), b = burbujas(disco), centro = () => ({ x: puesto.offsetLeft, y: puesto.offsetTop + puesto.offsetHeight * .53 });
+    const orden = [formato, ...F.map(f => f.clave).filter(k => k !== formato)], n = F.length > 1 ? F.length : 0, TRAMO = 42, CIERRE = vertical ? 160 : 190, o = 100 * n * TRAMO / CIERRE; // tramos en svh; o es el mismo recorrido en unidades de la línea de tiempo
+    const mide = () => raiz.style.setProperty('--hh', heroe.offsetHeight + 'px'), botones = orden.map(k => $(`.opciones [data-f="${k}"]`)); raiz.style.setProperty('--rec', n * TRAMO + CIERRE); mide(); ScrollTrigger.addEventListener('refreshInit', mide);
+    const s = { r: 0 }; let st = null; cine = { abierto: false };
+    const abre = () => { const c = centro(), W = heroe.offsetWidth, H = heroe.offsetHeight, R = Math.hypot(Math.max(c.x, W - c.x), Math.max(c.y, H - c.y)) + 4, ve_ = s.r > .002; disco.style.clipPath = `circle(${(s.r * R).toFixed(1)}px at ${c.x}px ${c.y}px)`; disco.style.visibility = ve_ ? 'visible' : 'hidden'; b.anda(ve_ && !!st?.isActive); const a = s.r > .86; if (a !== cine.abierto) { cine.abierto = a; pide(); } };
+    const recorre = t => { if (!n) return; const u = Math.max(0, Math.min(n - .001, t / o * n)), i = Math.floor(u); if (orden[i] !== formato) elige(orden[i], { url: false }); botones.forEach((x, j) => x.style.setProperty('--p', j < i ? 1 : j > i ? 0 : Math.max(.14, Math.min(1, (u - i) * 1.15)).toFixed(3))); };
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#acto', start: () => `top+=${Math.max(0, heroe.offsetHeight - innerHeight)} top`, end: 'bottom bottom', scrub: true, invalidateOnRefresh: true, onUpdate: e => recorre(e.progress * (o + 100)), onToggle: e => { st = e; abre(); }, onRefresh: e => { st = e; abre(); recorre(e.progress * (o + 100)); } } });
+    tl.to(s, { r: 1, duration: 36, ease: 'power1.inOut', onUpdate: abre }, o + 1)
+      .fromTo('#producto', { x: 0, scale: 1, rotation: 0, transformOrigin: () => `${puesto.offsetLeft}px ${puesto.offsetTop + puesto.offsetHeight * (vertical ? .53 : .97)}px` }, { x: () => vertical ? 0 : innerWidth * .115, scale: vertical ? 1.3 : 1.06, rotation: vertical ? 5 : 3.5, duration: 40, ease: 'power1.inOut' }, o)
+      .fromTo(nota, { autoAlpha: 0 }, { autoAlpha: 1, duration: 5 }, o + 27)
+      .fromTo('#copa .lin>i', { yPercent: 112 }, { yPercent: 0, duration: 9, ease: 'power2.out' }, o + 28)
+      .fromTo('.cata', { y: 40 }, { y: 0, duration: 14, ease: 'power2.out' }, o + 27)
+      .fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: 50, onUpdate() { enciende(this.targets()[0].k); } }, o + 32)
+      .fromTo('#disco .liquido', { scale: 1.16 }, { scale: 1, duration: 100 }, o).to({}, { duration: 1 }, o + 99);
+    st = tl.scrollTrigger; if (n) cine.lleva = k => scrollTo({ top: st.start + (st.end - st.start) * (orden.indexOf(k) + .4) / n * o / (o + 100), behavior: suave() });
+    enciende(0); quitar.push(() => { ScrollTrigger.removeEventListener('refreshInit', mide); b.quita(); raiz.classList.remove('cine'); ['--hh', '--rec'].forEach(v => raiz.style.removeProperty(v)); botones.forEach(x => x?.style.removeProperty('--p')); cine = null; disco.removeAttribute('style'); enciende(1); });
   }
   { /* El frío: la cifra aparece tras el vaho y se vuelve nítida */
     alVer(sube('#servir').fromTo($$('.grados'), { filter: 'blur(22px)', opacity: 0, scale: 1.04 }, { filter: 'blur(0px)', opacity: 1, scale: 1, transformOrigin: '0 60%', duration: 1.15, ease: 'power3.out', clearProps: 'filter' }, .1).fromTo('.alc,.notas,#servir h3,.reco,.sello', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'power2.out' }, .15), '.frio', 'top 72%');
@@ -230,14 +228,14 @@ mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:land
   alVer(sube('.cabeza-o'), '.cabeza-o', 'top 86%');
   if (fino.matches && amplia) { // la botella responde al cursor con un gesto mínimo y la luz la acompaña
     const c = $('.cursor'), qx = gsap.quickTo(c, 'x', { duration: 1, ease: 'power3' }), qr = gsap.quickTo(c, 'rotation', { duration: 1.1, ease: 'power3' }), luz = { g: 0 }, m = e => { const k = e.clientX / innerWidth - .5; qx(k * -16); qr(k * 1.6); gsap.to(luz, { g: k * 5, duration: 1.2, ease: 'power3', overwrite: true, onUpdate: () => heroe.style.setProperty('--giro', luz.g.toFixed(2) + 'deg') }); };
-    gsap.set(c, { transformOrigin: '71% 88%' }); heroe.addEventListener('pointermove', m); quitar.push(() => { heroe.removeEventListener('pointermove', m); heroe.style.removeProperty('--giro'); });
+    gsap.set(c, { transformOrigin: () => `${$('.puesto').offsetLeft}px 88%` }); heroe.addEventListener('pointermove', m); quitar.push(() => { heroe.removeEventListener('pointermove', m); heroe.style.removeProperty('--giro'); });
   }
   return () => quitar.forEach(f => f());
 });
 
 /* ───────── Arranque ───────── */
-const pedido = deUrl(); if (F.some(f => f.clave === pedido)) elige(pedido, { anima: false, url: false }); marca();
-document.fonts?.ready.then(() => { marca(); ScrollTrigger.refresh(); });
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
+addEventListener('load', () => $$('#producto img').forEach(i => i.loading = 'eager')); // las demás presentaciones, listas antes de que el scroll las pida
 if (recuerda()) entra(false); else pregunta();
 mueve();
 }

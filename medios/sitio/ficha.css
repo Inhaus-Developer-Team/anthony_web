@@ -215,15 +215,15 @@ footer .base p{max-width:none}
 .pared .cae{top:calc(100% - var(--mesa));height:calc(var(--mesa) + 40px);transform-origin:50% 0;transform:skewX(34deg);opacity:.75}
 .pared::after{content:"";position:absolute;inset:auto 0 0;height:var(--mesa);background:rgba(255,255,255,.26)}
 .pared{--mesa:calc(var(--piso) + .035*var(--alt))}
-@media (orientation:portrait),(max-width:699px){
+@media (orientation:portrait){
   .puesto,.viaje,.heroe{--px:50%;--alt:min(43svh,112vw,900px);--arriba:calc(124px + env(safe-area-inset-top,0px));--ch:clamp(21px,5.6vw,40px);--t:min((100vw - 2*var(--m))/var(--em),(15svh - var(--lin)*1svh)/(.45 + .55*var(--lin)),190px);--tit:calc(var(--ch)*1.15 + var(--t)*.96*var(--lin) + 20px)}
   .puesto{top:calc(var(--arriba) + var(--tit));bottom:auto}
   .envase{--e:.95}.envase[data-f=botella-1500]{--e:1}.envase[data-f=lata-250]{--e:.78}.sola .envase[data-f=lata-250]{--e:.86}.envase[data-f=botella-187-5]{--e:.6}
   .conjunto .envase[data-f=botella-750]{--dx:-.14}.conjunto .envase[data-f=botella-187-5]{--dx:.18}
   .pared{--mesa:calc(100% - var(--arriba) - var(--tit) - .965*var(--alt))}
 }
-@media (orientation:landscape) and (max-height:559px){.puesto,.viaje,.heroe{--alt:max(230px,70svh);--piso:calc(18px + var(--k,72px));--px:64%}}
-@media (orientation:landscape) and (max-width:699px){.puesto,.viaje,.heroe{--px:74%}.puesto{top:auto;bottom:var(--piso)}.pared{--mesa:calc(var(--piso) + .035*var(--alt))}.envase{--e:1}}
+@media (orientation:landscape) and (max-height:559px){.puesto,.viaje,.heroe{--alt:max(230px,70svh);--piso:30px;--px:64%}}
+@media (orientation:landscape) and (max-width:699px){.puesto,.viaje,.heroe{--px:74%}}
 /* Viaje */
 .viaje{position:fixed;inset:0;height:100svh;z-index:18;overflow:hidden;background:var(--fondo);pointer-events:none}
 
@@ -261,15 +261,17 @@ h1 span{padding:.09em .06em .05em 0;margin:-.09em 0 -.05em -.02em}
 .grad{margin-top:clamp(4px,.9svh,12px);font-weight:500;font-size:clamp(16px,1.12vw,25px)}
 .formato{margin-top:clamp(14px,2.7svh,38px)}
 .formato h2{font-size:clamp(23px,min(1.95vw,3.6svh),46px);font-weight:400;line-height:1.1}
-.formato>p{margin-top:.35em;font-weight:500;font-size:clamp(16px,1.12vw,25px)}
-.opciones{position:relative;display:flex;gap:clamp(22px,2.3vw,56px);border-bottom:1px solid rgba(28,26,52,.3)}
-.opciones button{min-height:48px;min-width:44px;font:500 clamp(16px,1.12vw,25px)/1.2 var(--lectura);white-space:nowrap}
-.opciones button>span{display:inline-block;opacity:.72;transition:opacity .2s ease,transform .16s var(--sale)}
-.opciones [aria-pressed=true]>span{opacity:1}.opciones button:active>span{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.opciones button:hover>span{opacity:1}}
-.opciones button:focus-visible{outline-offset:-3px}
-.raya{position:absolute;left:0;bottom:-2px;width:100px;height:3px;background:var(--tinta);transform-origin:0 0;transition:transform .42s var(--va)}
-.dato-h .boton{margin-top:clamp(16px,2.8svh,40px);min-width:min(21vw,480px)}
+/* Presentaciones: todas a la vista; al bajar se recorren solas y la línea de cada una se llena. También se pueden tocar */
+.opciones{display:flex;gap:clamp(12px,1.1vw,26px);margin-top:clamp(6px,1.4svh,18px)}
+.opciones button{position:relative;flex:none;min-width:clamp(104px,9.4vw,230px);padding:4px 6px clamp(10px,1.5svh,18px) 0;text-align:left;white-space:nowrap}
+.opciones button::before,.opciones i{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(28,26,52,.34)}
+.opciones i{height:3px;background:var(--tinta);transform:scaleX(var(--p,0));transform-origin:0 50%}.opciones [aria-pressed=true]{--p:1}
+.formato small,.formato b{display:block}.formato small{font-size:clamp(15px,1.04vw,23px);font-weight:500;line-height:1.3}
+.formato b{font:500 clamp(25px,min(2.1vw,4.2svh),54px)/1.2 var(--lectura);letter-spacing:-.02em;transform-origin:0 100%}.formato em{font-style:normal;font-size:.62em;letter-spacing:0}
+.opciones small,.opciones b{opacity:.68;transition:opacity .35s ease,transform .5s var(--sale)}.opciones b{transform:scale(.8)}
+.opciones [aria-pressed=true]>:is(small,b){opacity:1}.opciones [aria-pressed=true] b{transform:none}
+@media (hover:hover) and (pointer:fine){.opciones button:hover>:is(small,b){opacity:1}}
+.unica{margin-top:clamp(6px,1.4svh,18px)}
 
 /* Tomas: el producto y sus fotografías comparten el mismo lado de la escena */
 .tomas{position:absolute;inset:0;touch-action:pan-y pinch-zoom}
@@ -311,13 +313,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .cata{position:relative;font-family:var(--titulares);font-weight:300;font-size:clamp(33px,min(4.15vw,7.7svh),112px);line-height:1.1;letter-spacing:-.005em;max-width:none;text-wrap:pretty}
 .cata{-webkit-font-smoothing:antialiased}.cata b{font-weight:500}
 .cata u{text-decoration:none;opacity:var(--o,1)}
-html:not(.cine) #copa{margin-top:calc(var(--k,0px)*-1);overflow:hidden;border-radius:50% 50% 0 0/var(--r,var(--k,0px)) var(--r,var(--k,0px)) 0 0;isolation:isolate}
 html:not(.cine) #copa .nota{padding:clamp(88px,17svh,190px) var(--m) clamp(64px,12svh,140px);display:grid;gap:clamp(16px,3svh,34px)}
 html:not(.cine) .vino-d{display:none}
-@media (orientation:landscape) and (min-width:700px){html:not(.cine) .heroe{padding-bottom:calc(20px + var(--k,0px))}}
 .cine .fondo-v{display:none}
-.cine .acto .heroe{position:sticky;top:0;height:100svh;min-height:0}
-.cine #copa{margin-top:-100svh;height:290svh;pointer-events:none}
+/* La portada se queda fija mientras se recorren las presentaciones y se abre el vino. --hh es su alto (si no cabe entera, se fija por abajo); --barra, lo que ocupa la barra del navegador móvil */
+.cine{--barra:calc(100lvh - 100svh)}
+.cine .acto .heroe{position:sticky;top:calc(100lvh - var(--hh,100lvh));min-height:100lvh}
+.cine #copa{margin-top:calc(-1*var(--hh,100lvh));height:calc(var(--hh,100lvh) + var(--rec,190)*1svh);pointer-events:none}
+@media (orientation:landscape){.cine .heroe{padding-bottom:calc(clamp(20px,3.4svh,56px) + var(--barra))}.cine .puesto{bottom:calc(var(--piso) + var(--barra))}.cine .pared{--mesa:calc(var(--piso) + .035*var(--alt) + var(--barra))}.cine .mando{bottom:calc(clamp(8px,2svh,30px) + var(--barra))}}
 .cine .nota{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4svh,46px);padding:84px 0 40px var(--m);width:67vw;visibility:hidden}
 
 /* 03.04 Notas de cata y recomendación del catálogo, el sello al cierre y un plano detalle del envase que sale del encuadre */
@@ -386,8 +389,9 @@ html:not(.cine) .vino-d{display:none}
 .pie-o{display:flex;align-items:center;justify-content:space-between;padding:clamp(22px,4svh,50px) var(--m) 0}
 footer{position:relative;z-index:4}
 
-@media (orientation:portrait),(max-width:699px){
-  .heroe{min-height:0;grid-template:52px var(--tit) calc(var(--alt) + 8px) auto auto/minmax(0,1fr);padding:calc(72px + env(safe-area-inset-top,0px)) 0 calc(38px + var(--k,0px))}
+@media (orientation:portrait){
+  .heroe{min-height:0;grid-template:52px var(--tit) calc(var(--alt) + 8px) auto auto/minmax(0,1fr);padding:calc(72px + env(safe-area-inset-top,0px)) 0 calc(26px + var(--barra,0px))}
+  .cine .producto{z-index:2}.cine .nota{width:auto;padding:84px var(--m) 40px}
   .heroe>:is(.ruta-m,h1,.dato-h){width:auto;margin:0 var(--m)}
   .ruta-m ol{font-size:16px}.ruta-m [aria-current] span{display:none}
   .heroe h1{grid-row:2;--t:inherit;--ch:inherit}
@@ -395,8 +399,7 @@ footer{position:relative;z-index:4}
   .dato-h .lee{max-width:min(27em,100%);font-size:clamp(17px,2.5vw,22px);line-height:1.5}
   .grad{margin-top:4px}.formato{margin-top:18px;width:100%}
   .formato h2{font-size:clamp(26px,6.8vw,40px)}
-  .opciones{justify-content:flex-start;gap:clamp(20px,6.4vw,56px)}.opciones button{min-height:58px;font-size:clamp(16px,2.2vw,20px)}
-  .dato-h .boton{width:100%;min-height:60px;margin-top:22px}
+  .opciones button{flex:1 1 auto;min-width:0}.formato b{font-size:clamp(23px,6.9vw,46px)}.formato small{font-size:clamp(15px,2.1vw,20px)}
   .toma{left:0;top:calc(var(--arriba) + var(--tit) - 6px);bottom:auto;height:calc(var(--alt) + 14px)}
   .toma.grupo .envase{--alt:min(38svh,72vw)}.toma.grupo div{bottom:20px}.toma.grupo::before{height:38px}
   .toma::after{display:none}
@@ -409,7 +412,7 @@ footer{position:relative;z-index:4}
   .pz{--H:min(150cqh,176cqw)}.uno .pz-b{--H:min(170cqh,198cqw)}.uno .pz-l{--al:min(122cqh,150cqw)}
   .grados{font-size:min(29vw,24svh)}
   .grados.larga{font-size:min(24.6vw,24svh)}
-  .cata{font-size:clamp(33px,9.1vw,78px);line-height:1.12}
+  .cata{font-size:clamp(27px,min(9.1vw,5.6svh),78px);line-height:1.12}
   #copa h2{font-size:clamp(30px,7.8vw,56px)}#servir h2{font-size:clamp(28px,9.6vw,72px);max-width:calc(100% - 26vw)}
   #momento{height:min(92svh,165vw);--ly:100%!important;--lx:30%!important}
   #momento::after{background:linear-gradient(0deg,rgba(16,14,20,.8),rgba(16,14,20,.56) 34%,transparent 62%)}
@@ -429,12 +432,10 @@ footer{position:relative;z-index:4}
   .texto-o{position:static;--h3:clamp(25px,8vw,42px);min-width:0;justify-content:center;gap:10px;padding:20px 14px 20px 8px}.otro:nth-child(2) .texto-o{padding:20px 4px 20px 18px}
   .texto-o::before{inset:auto 0 0;height:calc(20px + var(--mesa-o))}.otro .accion{margin-top:0}.otro h3 small{font-size:.5em}.ficha-o{font-size:clamp(14.5px,4vw,17px)}
 }
-@media (max-width:430px){.opciones button>span>em{display:block}.opciones{justify-content:space-between}}
-.opciones em{font-style:normal}
 @media (orientation:landscape) and (max-height:559px){
-  .heroe{min-height:400px;padding-top:68px;padding-bottom:calc(20px + var(--k,72px))!important}.heroe h1{--t:min(36vw/var(--em),20svh)}
-  .formato h2{font-size:20px}.dato-h .lee{font-size:16px;line-height:1.4}.formato{margin-top:8px}.opciones button{min-height:44px;font-size:15px}.opciones{gap:16px}.dato-h .boton{min-height:48px;margin-top:12px}
-  .cata{font-size:clamp(28px,4.6vw,44px)}.grados{font-size:min(14vw,40svh)}.verso h3{font-size:min(6.4vw,17svh)}[data-l^=arriba] .verso{top:70px}
+  .heroe{min-height:400px;padding-top:68px;padding-bottom:calc(16px + var(--barra,0px))!important}.cine .acto .heroe{min-height:100lvh}.cine .nota{padding:52px 0 16px var(--m)}.heroe h1{--t:min(36vw/var(--em),20svh)}
+  .formato h2{font-size:20px}.dato-h .lee{font-size:16px;line-height:1.4}.formato{margin-top:8px}.opciones button{min-width:92px;padding-bottom:8px}.formato b{font-size:23px}.formato small{font-size:15px}.opciones,.unica{margin-top:2px}
+  .cata{font-size:clamp(24px,min(4.4vw,9.4svh),44px)}.grados{font-size:min(14vw,40svh)}.verso h3{font-size:min(6.4vw,17svh)}[data-l^=arriba] .verso{top:70px}
   .tres{--B:max(220px,58svh);--aire:22px}.texto-o{--h3:32px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.ficha-o{text-align:left}.ficha-o,.otro .accion{align-self:flex-start}.otro .accion{margin-top:auto}
 }
 
@@ -451,5 +452,6 @@ html:not(.llega) .entra .envase{animation:posa .95s .25s var(--sale) both}
 @keyframes posa{from{opacity:0;transform:translateY(-6%) rotate(-1.6deg)}}
 @media (prefers-reduced-motion:reduce){canvas{display:none}}
 @media (orientation:landscape){header.tinta.sobre .abre{color:var(--blanco)}}
-@media (orientation:landscape) and (min-width:700px){html:not(.cine) .heroe{--piso:calc(clamp(58px,10.5svh,150px) + var(--k,0px))}html:not(.cine) .mando{bottom:calc(10px + var(--k,0px))}}
 @media (orientation:landscape) and (max-width:899px){.mando{right:6px}.mando span{min-width:3.6em}}
+/* Teléfonos pequeños en horizontal */
+@media (orientation:landscape) and (max-width:699px){.ruta-m [aria-current] span,.mando span{display:none}.mando{right:0}.cabeza-o{grid-template-columns:minmax(0,1fr);gap:10px}.cabeza-o .lee{max-width:27em}.texto-o{--h3:25px;padding-left:14px;padding-right:10px}.ficha-o{font-size:14px}}

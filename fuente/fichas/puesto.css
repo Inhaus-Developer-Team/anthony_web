@@ -19,14 +19,14 @@
 .pared .cae{top:calc(100% - var(--mesa));height:calc(var(--mesa) + 40px);transform-origin:50% 0;transform:skewX(34deg);opacity:.75}
 .pared::after{content:"";position:absolute;inset:auto 0 0;height:var(--mesa);background:rgba(255,255,255,.26)}
 .pared{--mesa:calc(var(--piso) + .035*var(--alt))}
-@media (orientation:portrait),(max-width:699px){
+@media (orientation:portrait){
   .puesto,.viaje,.heroe{--px:50%;--alt:min(43svh,112vw,900px);--arriba:calc(124px + env(safe-area-inset-top,0px));--ch:clamp(21px,5.6vw,40px);--t:min((100vw - 2*var(--m))/var(--em),(15svh - var(--lin)*1svh)/(.45 + .55*var(--lin)),190px);--tit:calc(var(--ch)*1.15 + var(--t)*.96*var(--lin) + 20px)}
   .puesto{top:calc(var(--arriba) + var(--tit));bottom:auto}
   .envase{--e:.95}.envase[data-f=botella-1500]{--e:1}.envase[data-f=lata-250]{--e:.78}.sola .envase[data-f=lata-250]{--e:.86}.envase[data-f=botella-187-5]{--e:.6}
   .conjunto .envase[data-f=botella-750]{--dx:-.14}.conjunto .envase[data-f=botella-187-5]{--dx:.18}
   .pared{--mesa:calc(100% - var(--arriba) - var(--tit) - .965*var(--alt))}
 }
-@media (orientation:landscape) and (max-height:559px){.puesto,.viaje,.heroe{--alt:max(230px,70svh);--piso:calc(18px + var(--k,72px));--px:64%}}
-@media (orientation:landscape) and (max-width:699px){.puesto,.viaje,.heroe{--px:74%}.puesto{top:auto;bottom:var(--piso)}.pared{--mesa:calc(var(--piso) + .035*var(--alt))}.envase{--e:1}}
+@media (orientation:landscape) and (max-height:559px){.puesto,.viaje,.heroe{--alt:max(230px,70svh);--piso:30px;--px:64%}}
+@media (orientation:landscape) and (max-width:699px){.puesto,.viaje,.heroe{--px:74%}}
 /* Viaje */
 .viaje{position:fixed;inset:0;height:100svh;z-index:18;overflow:hidden;background:var(--fondo);pointer-events:none}
