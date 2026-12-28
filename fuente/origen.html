@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nuestro origen · Anthony Vino Frizzante</title>
+<meta name="claude:search" content="Página Nuestro origen de Anthony Vino Frizzante, un sitio editorial en español. Una entrada en cámara lenta al viñedo en Italia, una reflexión sobre el dolce far niente, una galería inmersiva que se acerca de las hileras a los racimos, la reseña del enólogo, una escena de burbujas interactiva y un cierre que lleva a los vinos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1C1A34">
+<style>
+{{CSS_COMUN}}
+
+/* ═════════ Nuestro origen ═════════
+   Base: todo se lee en flujo normal, sin animación. La clase .vivo (la pone el código) activa las tres escenas con scroll. */
+:root{--sale:cubic-bezier(.23,1,.32,1);--sombra:20,22,12;--col:calc((100vw - 2*var(--m) - 11*var(--gut))/12);--gut:clamp(12px,1.6vw,32px)}
+main{background:var(--calido);overflow-x:clip}
+#menu [aria-current=page]{background-size:100% 1px}
+header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanco{opacity:0}
+header.tinta .idiomas{--capsula:#343238;border-color:transparent}
+.toma{position:absolute;inset:0;overflow:hidden}
+.toma>*,.cam>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.toma video{opacity:0;transition:opacity .6s ease-out}.toma video.lista{opacity:1}
+/* Safari une letras (CC, TO, RI) aunque haya interletraje: se desactiva para que el nombre y los titulares se lean igual en todos los navegadores */
+*{font-variant-ligatures:none!important}
+.pausa{min-height:44px;min-width:44px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.pausa svg{width:11px;height:12px;fill:currentColor}
+
+/* 04.01 Portada */
+#inicio{position:relative;min-height:100svh;color:var(--blanco);background:#2b2f1c;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+#inicio .toma,#inicio .velo{z-index:-1}
+.velo{position:absolute;inset:0;pointer-events:none}
+#inicio .velo{background:linear-gradient(180deg,rgba(var(--sombra),.42),transparent 20%),linear-gradient(180deg,transparent 34%,rgba(var(--sombra),.5) 62%,rgba(var(--sombra),.84))}
+.portada{width:100%;padding:110px var(--m) max(24px,env(safe-area-inset-bottom))}
+main .lin{width:max-content;padding-right:.06em}
+#t1{font-size:clamp(50px,min(18.4vw,10.6svh),112px);line-height:.94}
+.portada .apoyo{margin-top:16px}
+.portada .lee{font-size:clamp(17px,2.3vw,24px);line-height:1.5}
+.portada .fin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;margin-top:10px}
+@media (min-width:900px) and (orientation:landscape){
+  .portada{display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:4vw;align-items:end;padding-bottom:max(30px,6.4svh)}
+  #t1{font-size:clamp(64px,min(8.6vw,18.5svh),220px)}
+  .portada .apoyo{width:min(25vw,25em);margin:0 0 .9vw;font-size:var(--cuerpo)}
+  .portada .lee{font-size:clamp(18px,1.36vw,30px)}
+}
+.entra #t1 i{animation:sube 1.15s .25s var(--sale) both}.entra #t1 .lin:nth-child(even) i{animation-delay:.37s}.entra #t1 .lin:last-child i{animation-delay:.45s}
+.entra .portada .lee{animation:aparece .8s .85s ease-out both}.entra .portada .fin{animation:aparece .8s 1.05s ease-out both}
+.entra .toma .cam{animation:llega 2.4s var(--sale) both}
+@keyframes llega{from{transform:scale(1.09);filter:brightness(1.5) saturate(.7)}}
+
+/* 04.02 Esencia: el papel cubre el viñedo y lo deja ver dentro de las letras; después las letras se llenan de tinta */
+#esencia{position:relative;background:var(--calido)}
+.pagina{padding:clamp(72px,12svh,130px) var(--m) clamp(56px,9svh,100px);display:grid;gap:clamp(24px,4svh,44px)}
+#t2{font-size:clamp(46px,min(17.6vw,11.4svh),112px);line-height:.95}
+#t2 span{display:block;white-space:nowrap}
+.credo{font-size:clamp(18px,min(4.9vw,2.7svh),30px);line-height:1.48;max-width:23em;font-weight:400}
+.credo em{font:400 1.42em/1 var(--titulares);letter-spacing:.005em;white-space:nowrap;margin:0 .04em}
+.credo b{font-weight:inherit}
+.instante{overflow:hidden;position:relative;width:62vw;aspect-ratio:4/5;justify-self:end;margin-right:calc(var(--m)*-1)}
+.instante img{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+#t1 .t-m,#t2 .t-m{display:block}#t1 .t-d,#t2 .t-d{display:none}
+@media (min-width:900px) and (orientation:landscape){
+  #t1 .t-m,#t2 .t-m{display:none}#t1 .t-d,#t2 .t-d{display:block}
+  .pagina{position:relative;min-height:100svh;padding-top:max(92px,13svh);align-content:start}
+  #t2{font-size:min(10.6vw,20.5svh)}
+  #t2 .t-d+.t-d{margin-left:calc(2*(var(--col) + var(--gut)))}
+  .credo{margin-left:calc(2*(var(--col) + var(--gut)));font-size:clamp(20px,min(1.95vw,3.5svh),44px);max-width:min(21.5em,calc(6*var(--col) + 5*var(--gut)))}
+  .instante{position:absolute;right:0;bottom:0;margin:0;width:calc(3*var(--col) + 2*var(--gut) + var(--m));height:62svh;aspect-ratio:auto}
+}
+#entrada{position:relative}
+.negro,.plancha-f{display:none}
+
+/* 04.03 Viñedo */
+#vinedo{position:relative;background:var(--calido)}
+.encabeza{padding:clamp(56px,10svh,120px) var(--m) clamp(26px,4.4svh,48px);display:grid;gap:18px}
+#t3{font-size:clamp(46px,min(16.4vw,10.6svh),112px);line-height:.95}
+.encabeza .lee{font-size:clamp(17px,2.3vw,24px)}
+@media (min-width:900px) and (orientation:landscape){
+  .encabeza{grid-template-columns:1fr minmax(0,24em);align-items:end;column-gap:6vw}
+  #t3{font-size:min(8.6vw,17svh)}
+  .encabeza .lee{padding-bottom:.6vw;font-size:clamp(18px,1.3vw,28px)}
+}
+.visor{position:relative;height:88svh;overflow:hidden;background:#23251a;color:var(--blanco);touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none}
+.visor.tira{cursor:grabbing}
+.visor .fotos,.visor .g{position:absolute;inset:0}
+.visor .g{visibility:hidden;will-change:transform,opacity}
+.visor .g img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.visor::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(16,16,14,.78));pointer-events:none}
+.mandos{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:6px 24px}
+.lugar{font:400 clamp(20px,1.7vw,34px)/1 var(--titulares);font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+.flechas{display:flex;gap:clamp(4px,3vw,48px)}
+.flechas button{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:500;font-size:var(--cta);transition:opacity .25s}
+.flechas svg{width:26px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .4s var(--sale)}
+.flechas [data-va="-1"] svg{transform:scaleX(-1)}
+.flechas span{padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.flechas [aria-disabled=true]{opacity:.38;cursor:default}
+.flechas button:not([aria-disabled=true]):active svg{transform:translateX(6px)}.flechas [data-va="-1"]:not([aria-disabled=true]):active svg{transform:scaleX(-1) translateX(6px)}
+@media (hover:hover) and (pointer:fine){.flechas button:not([aria-disabled=true]):hover svg{transform:translateX(6px)}.flechas [data-va="-1"]:not([aria-disabled=true]):hover svg{transform:scaleX(-1) translateX(6px)}}
+@media (max-width:699px) and (orientation:portrait){.flechas button{width:52px}.flechas span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.flechas svg{width:32px;height:17px}}
+.visor:focus-visible{outline-offset:-8px}
+
+/* 04.04 Enólogo: el nombre cruza el borde de la fotografía y cambia de tinta a blanco. --fx/--fy/--fw/--fh: foto · --nx/--ny: nombre */
+#enologo{position:relative;background:var(--calido);padding:clamp(64px,11svh,150px) 0 clamp(72px,13svh,170px)}
+.autor{position:relative;--fw:74vw;--fh:112vw;--fx:26vw;--fy:0px;--nx:var(--m);--ny:66vw;--n:clamp(54px,19.6vw,150px)}
+.retrato{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);overflow:hidden;background:#3c4527}
+.retrato img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:62% 50%}
+.retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(var(--sombra),.5) 62%,rgba(var(--sombra),.42) 84%,rgba(var(--sombra),.2))}
+.nombre{font:300 var(--n)/.95 var(--titulares);letter-spacing:-.005em;white-space:nowrap}
+#t4{position:absolute;left:var(--nx);top:var(--ny);margin:0}
+.nombre.b{position:absolute;z-index:1;left:calc(var(--nx) - var(--fx));top:calc(var(--ny) - var(--fy));color:var(--blanco)}
+.nombre .lin+.lin{margin-left:var(--sangria,0px)}
+.resena{padding:calc(var(--fh) + 26px) var(--m) 0}
+.cargo{font-weight:500;font-size:clamp(17px,1.36vw,28px)}
+.resena .lee{margin-top:8px;font-size:clamp(18px,2.4vw,24px)}
+@media (min-width:900px) and (orientation:landscape){
+  .autor{--n:min(12.4vw,25svh);--fx:calc(var(--m) + var(--col) + var(--gut));--fw:calc(5*var(--col) + 4*var(--gut));--fh:min(50vw,104svh);--nx:calc(var(--m) + 4.1*(var(--col) + var(--gut)));--ny:calc(var(--fh)*.3);--sangria:.52em;height:var(--fh)}
+  .retrato::after{background:linear-gradient(180deg,transparent 20%,rgba(var(--sombra),.46) 40%,rgba(var(--sombra),.46) 72%,transparent)}
+  .resena{position:absolute;left:calc(var(--m) + 6*(var(--col) + var(--gut)));top:calc(var(--ny) + var(--n)*2.18);padding:0;width:calc(5*var(--col) + 4*var(--gut))}
+  .resena .lee{font-size:clamp(19px,1.6vw,36px);max-width:22em}
+}
+
+/* 04.05 Elaboración */
+#final{position:relative}
+#elaboracion{position:relative;min-height:100svh;color:var(--tinta);background:#b9a56b;isolation:isolate;overflow:hidden}
+#elaboracion .toma,#burbujas{z-index:-1}
+#burbujas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#elaboracion .velo{z-index:-1;background:linear-gradient(180deg,rgba(236,214,176,.5),rgba(236,214,176,.26) 46%,transparent 58%),radial-gradient(120% 46% at 50% 100%,rgba(222,214,126,.82),rgba(222,214,126,.5) 55%,transparent)}
+.dentro{min-height:100svh;padding:max(88px,12svh) var(--m) calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+#t5{font-size:clamp(50px,min(17.6vw,11.6svh),120px);line-height:.93}
+#elaboracion .lee{font-size:clamp(17px,2.4vw,24px);line-height:1.5;font-weight:500}
+#elaboracion .pausa{margin:4px 0 -8px}
+@media (min-width:900px) and (orientation:landscape){
+  #elaboracion .velo{background:linear-gradient(90deg,rgba(236,214,176,.52),rgba(236,214,176,.3) 34%,transparent 58%),radial-gradient(60% 60% at 100% 100%,rgba(222,214,126,.7),transparent)}
+  .dentro{display:grid;grid-template-columns:1fr minmax(0,22em);align-items:end;column-gap:5vw;padding-top:max(92px,12svh);padding-bottom:max(30px,6.4svh)}
+  #t5{align-self:center;font-size:min(10.2vw,21svh)}#t5 .lin:nth-child(2){margin-left:.5em}
+  #elaboracion .lee{font-size:clamp(18px,1.42vw,32px)}
+}
+
+/* 04.06 Reconocimientos: solo existe cuando CONFIG.reconocimientos tiene datos */
+#reconocimientos{padding:clamp(72px,13svh,160px) var(--m);background:var(--calido);display:grid;gap:22px}
+#reconocimientos ul{list-style:none;padding:0;margin-top:3vw}
+#reconocimientos li{display:grid;grid-template-columns:minmax(64px,120px) 1fr auto;gap:8px 5vw;align-items:center;padding:26px 0;border-top:1px solid rgba(28,26,52,.22)}
+#reconocimientos li img{width:100%}
+@media (max-width:699px){#reconocimientos li{grid-template-columns:72px 1fr}#reconocimientos li .accion{grid-column:2}}
+
+/* 04.07 Cierre: en vertical el titular ocupa el cielo; en horizontal, la arboleda de la derecha */
+#cierre{position:relative;min-height:max(100svh,170vw);background:#d9b79a;color:var(--tinta);isolation:isolate;overflow:hidden;display:flex;align-items:flex-start}
+#cierre .toma,#cierre .velo{z-index:-1}
+#copa .cam>*{object-position:var(--op,50% 100%)}
+#cierre .velo{background:linear-gradient(180deg,rgba(250,224,196,.62),rgba(250,224,196,.4) 30%,transparent 48%)}
+.brinda{width:100%;padding:max(76px,10.5svh) var(--m) 32px}
+#t7{font-size:clamp(42px,min(15vw,9.4svh),130px);line-height:.94}
+#t7 .l3{display:none}
+.brinda .lee{margin:12px 0 4px;font-size:clamp(17px,2.4vw,24px);line-height:1.45;font-weight:500;max-width:25em}
+@media (orientation:landscape){
+  #cierre{min-height:100svh;align-items:center;color:var(--blanco);background:#2c3018}
+  #cierre .velo{background:linear-gradient(90deg,transparent 40%,rgba(var(--sombra),.1) 52%,rgba(var(--sombra),.34) 64%,rgba(var(--sombra),.56) 78%,rgba(var(--sombra),.66)),linear-gradient(180deg,rgba(var(--sombra),.34),transparent 18%)}
+  .brinda{margin-left:auto;width:35.2vw;padding:90px 3vw 40px 0}
+  #t7{font-size:min(7.5vw,16.4svh)}#t7 .l3{display:block}#t7 .l2{display:none}
+  .brinda .lee{margin:clamp(12px,3svh,34px) 0 8px;font-weight:400;font-size:clamp(17px,1.36vw,30px)}
+}
+@media (orientation:portrait) and (min-width:700px){#t1,#t2,#t3,#t5,#t7{font-size:min(13.6vw,11svh)}.retrato{--x:0}.autor{--fw:62vw;--fx:38vw;--fh:88vw;--ny:50vw;--n:17vw}.instante{width:44vw}}
+@media (orientation:landscape) and (max-height:559px){
+  #t1,#t2,#t3,#t5{font-size:min(9vw,60px)}#t7{font-size:min(7vw,52px)}#t1 .t-m,#t2 .t-m{display:none}#t1 .t-d,#t2 .t-d{display:block}
+  .portada{padding-top:72px}.portada .lee,.brinda .lee,#elaboracion .lee{font-size:16px}
+  .pagina{min-height:0;padding-top:64px}.credo{font-size:18px;max-width:min(26em,56vw)}.instante{position:absolute;right:0;top:0;bottom:0;width:30vw;height:auto;margin:0;aspect-ratio:auto}#esencia{position:relative}
+  .visor{height:100svh}.dentro{padding-top:70px}
+  #enologo{padding:40px 0}.autor{--n:min(74px,10vw);--fx:var(--m);--fw:34vw;--fh:max(270px,74svh);--nx:25vw;--ny:18%;--sangria:.5em;height:var(--fh)}.nombre.b{top:18%}.resena{position:absolute;left:calc(var(--m) + 38vw);top:calc(18% + var(--n)*2.15);padding:0 var(--m) 0 0}.resena .lee{font-size:16px}
+  .brinda{padding-top:56px}
+}
+
+/* ═════════ Escenas vivas ═════════ */
+.vivo #entrada{height:calc(100svh + 200svh)}
+.vivo #entrada .escena,.vivo #final .escena{position:sticky;top:0;height:100lvh;overflow:hidden;isolation:isolate}
+.vivo #inicio{position:absolute;inset:0;min-height:0;background:#2b2f1c}
+.vivo .portada{position:absolute;left:0;right:0;top:0;height:100svh;align-content:end}
+@media (orientation:portrait){.vivo .portada{display:flex;flex-direction:column;justify-content:flex-end}}
+.vivo .negro{display:block;position:absolute;inset:0;background:#000;opacity:0}
+.vivo #esencia{position:absolute;inset:0;background:none}
+.vivo .plancha{position:absolute;inset:0;background:var(--calido);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.vivo .plancha #t2{color:var(--l,#000)}
+.vivo .pagina{height:100svh;min-height:0;align-content:start}
+.vivo .plancha.lista{pointer-events:auto}
+.vivo .calco{position:absolute;inset:0;pointer-events:none}
+.vivo .calco .instante{pointer-events:auto}
+@media (orientation:portrait){
+  .vivo .pagina{padding-top:max(76px,10.5svh);padding-bottom:0;gap:2.6svh}
+  .vivo .calco .instante{position:absolute;right:0;bottom:calc(100lvh - 100svh);margin:0;height:41svh;width:72vw;aspect-ratio:auto}
+}
+@media (orientation:portrait) and (max-width:340px){#cierre{min-height:232vw}}
+@media (orientation:portrait) and (max-height:720px){.vivo .calco .instante{height:33svh}.vivo .pagina{padding-top:70px;gap:2svh}.vivo #t2{font-size:min(16vw,10svh)}.vivo .credo{font-size:17px}.vivo .brinda{padding-top:62px}.vivo .brinda .lee{margin:8px 0 0;font-size:16px}}
+.vivo #vinedo{height:calc(100svh + 135svh)}
+.vivo #vinedo .fijo-v{position:sticky;top:0;height:100lvh;overflow:hidden}
+.vivo .encabeza{height:var(--ve,48svh);align-content:end;padding-top:0;padding-bottom:3.6svh}
+.vivo .visor{position:absolute;inset:0;height:100lvh;background:none;clip-path:inset(var(--vt,48svh) 0 0 var(--vl,var(--m)));cursor:grab}
+.vivo .mandos{bottom:calc(100lvh - 100svh + 22px + env(safe-area-inset-bottom));left:calc(var(--m) + var(--vd,0px))}
+@media (orientation:portrait){.vivo #vinedo{--ve:50svh}}
+.vivo #final.une{height:calc(100svh + 215svh)}
+.vivo #final.une #elaboracion,.vivo #final.une #cierre{position:absolute;inset:0;min-height:0}
+.vivo #final.une #elaboracion{z-index:2;background:none;overflow:visible;clip-path:inset(0 round var(--rim,0px) var(--rim,0px) 0 0/calc(var(--rim,0px)*.34) calc(var(--rim,0px)*.34) 0 0)}
+.vivo #final .escena{background:var(--calido)}
+.vivo #final.une .liquido{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.vivo #final.une .dentro{height:100svh;min-height:0}
+.vivo #final.une .brinda{height:auto}
+.quieta{pointer-events:none!important}
+</style>
+</head>
+<body>
+{{ACCESO}}
+
+<div id="sitio">
+{{CABECERA}}
+
+<main id="contenido" tabindex="-1" style="outline:none">
+<div id="entrada"><div class="escena">
+<section id="inicio" aria-labelledby="t1">
+  <div class="toma" aria-hidden="true" id="paisaje"><div class="cam"></div></div>
+  <div class="velo" id="velo1"></div>
+  <div class="portada">
+    <h1 id="t1" aria-label="Nuestro viñedo en Italia"><span class="lin t-d"><i>Nuestro viñedo </i></span><span class="lin t-d"><i>en Italia</i></span><span class="lin t-m"><i>Nuestro </i></span><span class="lin t-m"><i>viñedo </i></span><span class="lin t-m"><i>en Italia</i></span></h1>
+    <div class="apoyo">
+      <p class="lee">Entre las hileras de vides comienza esta historia. Para contarla, hay que tomarse un poco de tiempo.</p>
+      <div class="fin"><a class="accion" href="#esencia"><span>Descubre nuestra esencia</span><svg class="baja" aria-hidden="true"><use href="#b"/></svg></a><button class="pausa" type="button"></button></div>
+    </div>
+  </div>
+</section>
+<div class="negro" aria-hidden="true"></div>
+<section id="esencia" aria-labelledby="t2">
+  <div class="plancha"><div class="pagina">
+    <h2 id="t2" aria-label="El placer de ir sin prisa"><span class="t-d">El placer de </span><span class="t-d">ir sin prisa</span><span class="t-m">El placer </span><span class="t-m">de ir </span><span class="t-m">sin prisa</span></h2>
+    <p class="credo">En Italia lo llaman <em lang="it">dolce far niente</em>. Para nosotros, es ese rato después del almuerzo en que nadie quiere levantarse de la mesa.</p>
+  </div></div>
+  <div class="calco"><figure class="instante"><img data-r="sobremesa" alt="Una mujer sonríe recostada en un sofá, con una copa de vino tinto en la mano y botellas de Anthony detrás"></figure></div>
+</section>
+</div></div>
+
+<section id="vinedo" aria-labelledby="t3"><div class="fijo-v">
+  <div class="encabeza">
+    <h2 id="t3"><span class="lin"><i>A la altura </i></span><span class="lin"><i>de las uvas</i></span></h2>
+    <p class="lee">De lejos, se distinguen las hileras de vides. De cerca, la luz que pasa entre las hojas y el color de cada racimo. Te invitamos a recorrer nuestro viñedo en Italia.</p>
+  </div>
+  <div class="visor" id="visor" tabindex="0" role="group" aria-roledescription="galería" aria-label="Fotografías del viñedo">
+    <div class="fotos" id="fotos"></div>
+    <div class="mandos"><p class="lugar" id="lugar" aria-hidden="true"></p><div class="flechas" id="flechas"><button type="button" data-va="-1"><svg aria-hidden="true"><use href="#f"/></svg><span>Foto anterior</span></button><button type="button" data-va="1"><span>Foto siguiente</span><svg aria-hidden="true"><use href="#f"/></svg></button></div></div>
+    <p class="oculto" id="dice" role="status"></p>
+  </div>
+</div></section>
+
+<section id="enologo" aria-labelledby="t4"><div class="autor">
+  <h2 id="t4" class="nombre"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></h2>
+  <figure class="retrato" id="retrato"><img id="retrato-img" alt=""><div class="nombre b" aria-hidden="true"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></div></figure>
+  <div class="resena"><p class="cargo">Enólogo italiano</p><p class="lee">Su trabajo busca el equilibrio entre fruta, dulzor y burbujas.</p></div>
+</div></section>
+
+<div id="final"><div class="escena">
+<section id="elaboracion" aria-labelledby="t5">
+  <div class="liquido"><div class="toma" aria-hidden="true" id="macro"><div class="cam"></div></div><div class="velo"></div><canvas id="burbujas" aria-hidden="true"></canvas></div>
+  <div class="dentro">
+    <h2 id="t5"><span class="lin"><i>¿Qué hace </i></span><span class="lin"><i>frizzante </i></span><span class="lin"><i>a un vino?</i></span></h2>
+    <div class="nota"><p class="lee">La pista está en las burbujas. En Anthony, el vino tinto o blanco es la base de un frizzante de notas frutales y burbujas delicadas.</p><button class="pausa" type="button"></button></div>
+  </div>
+</section>
+<section id="cierre" aria-labelledby="t7">
+  <div class="toma" aria-hidden="true" id="copa"><div class="cam"></div></div><div class="velo"></div>
+  <div class="brinda">
+    <h2 id="t7" aria-label="De la historia a la copa"><span class="lin l2"><i>De la historia </i></span><span class="lin l3"><i>De la </i></span><span class="lin l3"><i>historia </i></span><span class="lin"><i>a la copa</i></span></h2>
+    <p class="lee">Ahora que conoces lo que nos inspira, descubre los sabores que llevamos a la mesa.</p>
+    <a class="accion" data-destino="vinos"><span>Descubre nuestros vinos</span><svg aria-hidden="true"><use href="#f"/></svg></a>
+  </div>
+</section>
+</div></div>
+</main>
+
+{{PIE}}
+
+<script>{{VENDOR}}</script>
+{{RECURSOS}}
+<script>
+{
+/* ───────── Configuración ───────── */
+const CONFIG = {
+  // Escribe en `url` la dirección real cuando exista la página. Con `url` vacía se muestra la previsualización.
+  destinos: {
+    inicio:   { titulo: 'Inicio', url: 'index.html' },
+    vinos:    { titulo: 'Nuestros vinos', url: 'nuestros-vinos.html' },
+    origen:   { titulo: 'Nuestro origen', url: '#inicio' },
+    contacto: { titulo: 'Contacto', url: 'contacto.html' },
+    // Abre el formulario con el motivo elegido. Desde una ficha: contacto.html?motivo=donde-encontrar&producto=mora
+    encontrar: { titulo: 'Contacto', url: 'contacto.html?motivo=donde-encontrar' }
+  },
+  previsualizarDestinos: true, // false en producción
+  idiomas: [
+    { codigo: 'ES', nombre: 'Español', activo: true },
+    { codigo: 'EN', nombre: 'Inglés', url: '' },
+    { codigo: 'IT', nombre: 'Italiano', url: '' }
+  ],
+  legales: [],
+  /* Reseña del enólogo: nombre, participación y texto PENDIENTES DE VALIDACIÓN por la marca.
+     Cuando llegue el retrato real: guárdalo como recursos-origen/enologo.webp (vertical 2:3) y pon aquí esRetrato: true y su texto alternativo. */
+  enologo: { recurso: 'enologo', esRetrato: false, alt: 'Racimos de uva negra entre las hojas de una vid', revision: 'pendiente de validación' },
+  /* Reconocimientos: la sección no existe mientras la lista esté vacía. Añadir solo distinciones oficiales y documentadas:
+     { vino, reconocimiento, entidad, ano, imagen: 'nombre-del-recurso', enlace: 'https://…' } */
+  reconocimientos: []
+};
+/* Galería: de lejos a cerca. `foco`: punto al que se acerca la cámara para pasar a la siguiente, en % (horizontal · vertical) */
+const GALERIA = [
+  { r: 'g1', alt: 'Hileras de vides hacia las colinas, con el sendero de hierba en el centro', foco: ['22% 38%', '14% 48%'] },
+  { r: 'g2', alt: 'Hojas de vid a contraluz bajo un cielo azul', foco: ['24% 78%', '22% 58%'] },
+  { r: 'g3', alt: 'Racimos de uva negra entre las hojas', foco: ['53% 42%', '66% 42%'] },
+  { r: 'g4', alt: 'Primer plano de uvas negras recién cortadas', foco: ['42% 40%', '50% 40%'] },
+  { r: 'g5', alt: 'Una mano levanta un racimo de una caja de madera llena de uvas', foco: ['56% 40%', '56% 40%'] }
+];
+
+/* ───────── Recursos ───────── */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
+const hechos = {}, nodo = k => document.getElementById('r-' + k);
+function url(k) { // cada archivo se decodifica la primera vez que se pide
+  if (hechos[k]) return hechos[k]; const s = nodo(k); if (!s) return;
+  const bin = atob(s.textContent), n = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) n[i] = bin.charCodeAt(i);
+  s.textContent = ''; return hechos[k] = URL.createObjectURL(new Blob([n], { type: s.dataset.t }));
+}
+const med = k => (nodo(k)?.dataset.d || '1x1').split('x').map(Number);
+const pon = i => { if (!i.src) i.src = url(i.dataset.r) || ''; };
+const quieto = matchMedia('(prefers-reduced-motion:reduce)'), fino = matchMedia('(hover:hover) and (pointer:fine)');
+const ancha = matchMedia('(min-width:900px) and (orientation:landscape)'), vertical = matchMedia('(orientation:portrait)');
+const lado = k => k === 'copa' && vertical.matches && innerWidth / $('#cierre').offsetHeight > .5 ? 't' : vertical.matches ? 'v' : 'h';
+/* Encuadre del cierre: qué parte de la foto se conserva y dónde queda la botella dorada, en fracciones de cada archivo */
+const COPA = { h: { op: [.55, .5], b: [.567, .6] }, v: { op: [.5, 1], b: [.825, .714] }, t: { op: [1, 1], b: [.847, .724] } };
+function botella() { const l = lado('copa'), [iw, ih] = med(`copa-${l}`), c = $('#cierre'), W = c.offsetWidth, H = c.offsetHeight, k = Math.max(W / iw, H / ih), { op, b } = COPA[l]; return [(W - iw * k) * op[0] + iw * k * b[0], (H - ih * k) * op[1] + ih * k * b[1], ih * k]; }
+gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
+const limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* ───────── Tomas: imagen fija primero y, si hay movimiento, su video. Solo se carga la versión de la orientación actual ───────── */
+let detenido = quieto.matches;
+const TOMAS = [['#paisaje', 'vinedo'], ['#macro', 'burbujas'], ['#copa', 'copa']].map(([s, k]) => ({ caja: $(s + ' .cam'), k, visto: false, dentro: false }));
+$$('.cam').forEach(c => { c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; });
+function monta(t) {
+  const l = lado(t.k); if (t.k === 'copa') $('#copa').style.setProperty('--op', COPA[l].op.map(x => x * 100 + '%').join(' ')); if (t.l !== l) { t.l = l; t.caja.querySelectorAll('img,video').forEach(e => { e.pause?.(); e.remove(); }); t.v = null; const i = new Image(); i.alt = ''; i.src = url(`${t.k}-${l}`); i.decoding = 'async'; t.caja.append(i); }
+  if (!detenido && !t.v && nodo(`video-${t.k}-${l}`)) { const v = t.v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.preload = 'auto'; v.src = url(`video-${t.k}-${l}`); v.addEventListener('playing', () => v.classList.add('lista'), { once: true }); t.caja.append(v); }
+  anda(t);
+}
+const anda = t => { if (!t.v) return; if (t.dentro && !detenido && !document.hidden) t.v.play().catch(() => {}); else t.v.pause(); };
+const ojo = new IntersectionObserver(es => es.forEach(e => { const t = TOMAS.find(t => t.caja.parentNode === e.target); t.dentro = e.isIntersecting; if (e.isIntersecting) monta(t); else anda(t); }), { rootMargin: '60% 0px' });
+monta(TOMAS[0]); TOMAS.forEach(t => ojo.observe(t.caja.parentNode));
+document.addEventListener('visibilitychange', () => TOMAS.forEach(anda));
+const II = '<svg aria-hidden="true" viewBox="0 0 11 12"><path d="M0 0h3.6v12H0zM7.4 0H11v12H7.4z"/></svg>', PL = '<svg aria-hidden="true" viewBox="0 0 11 12"><path d="M0 0l11 6L0 12z"/></svg>';
+const rotula = () => $$('.pausa').forEach(b => { b.innerHTML = detenido ? PL + 'Reanudar video' : II + 'Pausar video'; b.setAttribute('aria-label', detenido ? 'Reproducir el movimiento' : 'Pausar el movimiento'); });
+$$('.pausa').forEach(b => b.onclick = () => { detenido = !detenido; rotula(); TOMAS.forEach(t => t.dentro ? monta(t) : anda(t)); });
+rotula();
+const cerca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pon(e.target); cerca.unobserve(e.target); } }), { rootMargin: '900px 0px' });
+{ const r = $('#retrato-img'); r.dataset.r = CONFIG.enologo.recurso; r.alt = CONFIG.enologo.alt; $$('header [data-r],main [data-r],footer [data-r],#acceso [data-r]').forEach(i => i.closest('main,footer') ? cerca.observe(i) : pon(i)); }
+
+/* ───────── Reconocimientos ───────── */
+const premios = CONFIG.reconocimientos.filter(p => p.vino && p.reconocimiento && p.entidad && p.ano);
+if (premios.length) {
+  const s = document.createElement('section'); s.id = 'reconocimientos'; s.setAttribute('aria-labelledby', 't6');
+  s.innerHTML = '<h2 id="t6">Reconocimientos</h2><p class="lee">Conoce los vinos de nuestra colección que han recibido una distinción.</p><ul></ul>';
+  premios.forEach(p => { const li = document.createElement('li'), i = new Image(), d = document.createElement('div'), h = document.createElement('h3'), t = document.createElement('p'); i.alt = ''; if (p.imagen) i.src = url(p.imagen) || p.imagen; h.textContent = p.vino; t.textContent = `${p.reconocimiento} · ${p.entidad} · ${p.ano}`; d.append(h, t); li.append(i, d);
+    if (p.enlace) { const a = document.createElement('a'); a.className = 'accion'; a.href = p.enlace; a.rel = 'noopener'; a.innerHTML = '<span>Ver reconocimiento</span><svg aria-hidden="true"><use href="#f"/></svg>'; li.append(a); } s.querySelector('ul').append(li); });
+  $('#elaboracion').after(s);
+} else $('#final').classList.add('une'); // sin reconocimientos, las burbujas y la copa comparten escena
+
+/* ───────── Cabecera: el color sigue a lo que tiene debajo ───────── */
+const cab = $('header'); let y0 = scrollY, cuadro = 0; const P = { entrada: 0, visor: 0, final: 0 };
+function mueve() {
+  cuadro = 0; const y = Math.max(0, scrollY), vivo = raiz.classList.contains('vivo');
+  if (Math.abs(y - y0) > 6 || y < 8) { cab.classList.toggle('sube', y > y0 && y > 90); y0 = y; }
+  const en = s => { const r = $(s).getBoundingClientRect(); return r.top <= 50 && r.bottom > 50; };
+  let tema = 'claro';
+  if (vivo && en('#entrada')) tema = P.entrada < .4 ? '' : 'claro'; else if (!vivo && en('#inicio')) tema = '';
+  else if (en('#vinedo')) tema = vivo ? (P.visor > .88 ? '' : 'claro') : (en('#visor') ? '' : 'claro');
+  else if (en('#final')) tema = vivo && $('#final').classList.contains('une') ? (P.final < .56 || vertical.matches ? 'tinta' : '') : en('#elaboracion') ? 'tinta' : en('#cierre') ? (vertical.matches ? 'tinta' : '') : 'claro';
+  else if (en('footer')) tema = '';
+  cab.classList.toggle('claro', tema === 'claro'); cab.classList.toggle('tinta', tema === 'tinta');
+}
+const pide = () => { if (!cuadro) cuadro = requestAnimationFrame(mueve); };
+addEventListener('scroll', pide, { passive: true });
+
+{{JS_COMUN}}
+
+/* ───────── Galería: una sola toma que se acerca. pinta(a, p) mezcla la foto a con la siguiente; el dedo, las flechas y el teclado mueven el mismo valor ───────── */
+const visor = $('#visor'), cajas = GALERIA.map((g, n) => { const d = document.createElement('div'); d.className = 'g'; const i = new Image(); i.alt = g.alt; i.draggable = false; i.decoding = 'async'; d.append(i); $('#fotos').append(d); return d; });
+let actual = 0, paso = { p: 0 }, viaje = null; const N = GALERIA.length, dos = n => String(n).padStart(2, '0');
+const trae = n => { const g = GALERIA[n]; if (!g) return; const i = cajas[n].firstChild, u = url(`${g.r}-${lado()}`); if (i.src !== u) i.src = u; };
+const suaviza = gsap.parseEase('sine.inOut');
+function pinta(v) { // v: posición continua entre 0 y N-1
+  const a = Math.min(N - 1, Math.floor(v)), p = limita(v - a), f = n => GALERIA[n].foco[vertical.matches ? 1 : 0];
+  cajas.forEach((c, n) => {
+    if (n !== a && !(n === a + 1 && p > .001)) { c.style.visibility = 'hidden'; return; }
+    c.style.visibility = 'visible'; const s = c.style;
+    if (n === a) { s.zIndex = 1; s.transformOrigin = f(a); s.transform = `scale(${1 + .62 * p})`; s.opacity = 1; }
+    else { const k = suaviza(limita((p - .22) / .5)); s.zIndex = 2; s.transformOrigin = '50% 50%'; s.transform = `scale(${1.2 - .2 * p})`; s.opacity = k; }
+  });
+}
+function situa(n, avisa = true) {
+  actual = n; $('#lugar').textContent = `${dos(n + 1)} / ${dos(N)}`; if (avisa) $('#dice').textContent = `Foto ${n + 1} de ${N}: ${GALERIA[n].alt}`;
+  cajas.forEach((c, k) => c.firstChild.setAttribute('aria-hidden', k !== n)); $$('#flechas button').forEach(b => { const d = n + +b.dataset.va; b.setAttribute('aria-disabled', d < 0 || d >= N); });
+  [n, n + 1, n - 1].forEach(trae);
+}
+function ve(n, dur = 1.15) { n = limita(n, 0, N - 1); trae(n); if (n !== actual) situa(n); viaje?.kill(); viaje = gsap.to(paso, { p: n, duration: quieto.matches ? 0 : dur, ease: dur < 1 ? 'power3.out' : 'power2.inOut', onUpdate: () => pinta(paso.p), onComplete: () => pinta(paso.p) }); }
+if (N < 2) $('.mandos').hidden = true;
+$('#flechas').onclick = e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-disabled') !== 'true') ve(actual + +b.dataset.va); };
+visor.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); ve(actual + d); } });
+{ let id = null, x0 = 0, y1 = 0, t0 = 0, base = 0, tira = false; // arrastre: horizontal mueve la cámara, vertical sigue siendo scroll
+  visor.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button')) return; id = e.pointerId; x0 = e.clientX; y1 = e.clientY; t0 = e.timeStamp; tira = false; });
+  visor.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const dx = e.clientX - x0; if (!tira) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - y1)) return; tira = true; viaje?.kill(); base = paso.p; x0 = e.clientX; visor.setPointerCapture(id); visor.classList.add('tira'); return; }
+    let v = base - dx / (visor.clientWidth * .85); if (v < 0) v = 0; if (v > N - 1) v = N - 1; trae(Math.ceil(v)); paso.p = v; pinta(v); });
+  const suelta = e => { if (e.pointerId !== id) return; id = null; visor.classList.remove('tira'); if (!tira) return; const dx = e.clientX - x0, rapido = Math.abs(dx) / Math.max(1, e.timeStamp - t0) > .35; ve(rapido && Math.abs(dx) > 20 ? (dx < 0 ? Math.max(Math.ceil(paso.p), Math.floor(base + 1)) : Math.min(Math.floor(paso.p), Math.ceil(base - 1))) : Math.round(paso.p), .7); };
+  visor.addEventListener('pointerup', suelta); visor.addEventListener('pointercancel', suelta);
+}
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); situa(actual, false); } }, { rootMargin: '1200px 0px' }).observe(visor);
+$('#lugar').textContent = `01 / ${dos(N)}`; $$('#flechas button')[0].setAttribute('aria-disabled', N < 2 || true); pinta(0);
+
+/* ───────── Burbujas: nacen en hilos finos, suben, crecen y se suman a la espuma de la toma real ───────── */
+const gas = (() => {
+  const c = $('#burbujas'), x = c.getContext('2d'), L = $('#elaboracion'); let W = 0, H = 0, D = 1, B = [], hilos = [], corre = 0, t0 = 0, dentro = false, prisa = 0, zonas = []; const dedo = { x: -999, y: -999, f: 0 };
+  const sello = [0, 1].map(lejos => { // una burbuja real es casi transparente: borde oscuro fino, luz arriba y reflejo invertido abajo
+    const s = document.createElement('canvas'), R = 48; s.width = s.height = R * 2; const g = s.getContext('2d'); g.translate(R, R); if (lejos) g.filter = 'blur(2.4px)'; const r = R - 7;
+    let q = g.createRadialGradient(0, 0, r * .52, 0, 0, r); q.addColorStop(0, 'rgba(250,244,190,.05)'); q.addColorStop(.72, 'rgba(120,112,30,.16)'); q.addColorStop(.92, 'rgba(70,72,14,.62)'); q.addColorStop(1, 'rgba(60,58,12,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+    q = g.createRadialGradient(r * .1, r * .42, 0, r * .1, r * .42, r * .62); q.addColorStop(0, 'rgba(255,250,214,.66)'); q.addColorStop(1, 'rgba(255,250,214,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r * .9, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,246,.95)'; g.beginPath(); g.ellipse(-r * .36, -r * .42, r * .2, r * .11, -.7, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,246,.6)'; g.beginPath(); g.arc(r * .44, r * .34, r * .06, 0, 7); g.fill();
+    return s; });
+  const az = (a, b) => a + Math.random() * (b - a);
+  function mide() {
+    const r = c.getBoundingClientRect(); W = c.clientWidth; H = c.clientHeight; if (!W) return; D = Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 1.75); c.width = W * D; c.height = H * D;
+    const n = W < 700 ? 4 : 7; hilos = Array.from({ length: n }, (_, i) => ({ x: (i + az(.2, .8)) / n * W, t: az(0, 1), cada: az(.4, .85), z: az(.55, 1) }));
+    zonas = $$('#t5 .lin>i,#elaboracion .lee').map(e => { const b = e.getBoundingClientRect(); return [b.left - r.left, b.top - r.top, b.right - r.left, b.bottom - r.top]; });
+  }
+  const linea = X => { // altura real de la espuma en la toma, según el recorte
+    const v = vertical.matches, iw = v ? 720 : 1920, ih = v ? 1280 : 1080, k = Math.max(W / iw, H / ih); return (H - ih * k) / 2 + ih * k * (v ? .592 : .462) + Math.sin(X * .021) * 5; };
+  const nace = (X, Y, z = az(.45, 1), r = 0) => { if (B.length > (W < 700 ? 38 : 84)) return; const R = r || (W < 700 ? az(3, 8) : az(4, 14)) * (.5 + z * .7); B.push({ x: X, y: Y, r: R * .55, R, z, v: az(38, 62) * (.55 + z * .75), f: az(0, 6.3), w: az(1.6, 3.4), a: 0, fin: az(-10, 26), vx: 0, m: 0 }); };
+  function pinta(t) {
+    corre = 0; if (!dentro || detenido || document.hidden) { t0 = 0; return; } const d = Math.min(.05, t0 ? (t - t0) / 1000 : .016); t0 = t; prisa *= .94; dedo.f *= .95;
+    x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
+    hilos.forEach(h => { h.t -= d * (1 + prisa); if (h.t < 0) { h.t = h.cada * az(.7, 1.5); nace(h.x + az(-2, 2), H + 8, h.z, W < 700 ? az(2.4, 5.5) : az(3, 8)); } }); if (Math.random() < d * (W < 700 ? 1.3 : 2.6)) nace(az(0, W), H + 12);
+    B = B.filter(b => {
+      const tope = linea(b.x) + b.fin, sube = b.v * (1 + (b.r / b.R) * .7) * (1 + prisa * .35); b.f += d * b.w; b.r += (b.R - b.r) * d * .5;
+      const dx = b.x - dedo.x, dy = b.y - dedo.y, q = Math.hypot(dx, dy); if (q < 130 && dedo.f > .02) b.vx += dx / (q + 8) * (1 - q / 130) * dedo.f * 26; b.vx *= .93;
+      let vela = 1; zonas.forEach(z => { if (b.x > z[0] - 6 && b.x < z[2] + 6 && b.y > z[1] && b.y < z[3]) { vela = .34; b.vx += (b.x > (z[0] + z[2]) / 2 ? 1 : -1) * 1.1; } });
+      if (b.y > tope) b.y -= sube * d; else { b.m += d; b.y -= 3 * d; } b.x += (Math.sin(b.f) * 7 * b.z + b.vx) * d * (b.m ? .3 : 1);
+      const meta = b.m ? limita(1 - (b.m - .5) / .6) : 1; b.a += (Math.min(meta, vela) - b.a) * Math.min(1, d * 5); if (b.m > 1.1 || b.y < -20) return false;
+      const e = b.r * (b.m > .5 ? 1 + (b.m - .5) * .5 : 1), m = e * 48 / 41; x.globalAlpha = limita(b.a * (.5 + b.z * .45)); x.drawImage(sello[b.z < .66 ? 1 : 0], b.x - m, b.y - m, m * 2, m * 2); return true;
+    });
+    x.globalAlpha = 1; arranca();
+  }
+  const arranca = () => { if (!corre && dentro && !detenido) corre = requestAnimationFrame(pinta); };
+  let ux = 0, uy = 0; L.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); dedo.x = e.clientX - r.left; dedo.y = e.clientY - r.top; dedo.f = Math.min(1, dedo.f + .12); if (detenido) return; if (Math.hypot(dedo.x - ux, dedo.y - uy) > 34) { ux = dedo.x; uy = dedo.y; if (uy > linea(ux) + 14) nace(ux + az(-9, 9), uy + az(-4, 12), az(.6, 1)); } }, { passive: true });
+  L.addEventListener('pointerdown', e => { if (detenido || e.target.closest('button,a')) return; const r = c.getBoundingClientRect(), X = e.clientX - r.left, Y = Math.max(e.clientY - r.top, linea(e.clientX - r.left) + 60); for (let i = 0; i < 9; i++) nace(X + az(-24, 24), Y + az(-16, 30), az(.55, 1)); }, { passive: true });
+  new IntersectionObserver(es => { dentro = es[0].isIntersecting; if (dentro) { if (!W) mide(); arranca(); } }).observe(L);
+  document.addEventListener('visibilitychange', arranca); $$('.pausa').forEach(b => b.addEventListener('click', arranca));
+  return { mide, arranca, prisa: v => { prisa = Math.max(prisa, v); }, ver: v => { if (v !== dentro) { dentro = v; arranca(); } } };
+})();
+
+/* ───────── Movimiento ─────────
+   1. Portada y esencia: la cámara entra en la hilera, el papel cubre el paisaje y las letras quedan abiertas al viñedo.
+   2. Galería: la ventana crece hasta ocupar la pantalla.
+   3. Burbujas y copa: el macro se recoge dentro de la copa.
+   Las revelaciones de texto las dispara el scroll y siempre terminan. */
+$('.credo').innerHTML = $('.credo').innerHTML.replace(/(<em[\s\S]*?<\/em>\.?)|([^\s<]+)/g, m => `<b>${m}</b>`); // palabra a palabra
+const alVer = (tl, trigger, start, vuelta = true) => { ScrollTrigger.create({ trigger, start, onEnter: e => e.start < scrollY - innerHeight * .3 ? tl.play().progress(1) : tl.play(), onLeaveBack: () => vuelta && tl.reverse() }); return tl; };
+const lineas = (s, d = {}) => gsap.timeline({ paused: true }).fromTo(s, { yPercent: 112 }, { yPercent: 0, stagger: .1, duration: 1, ease: 'power4.out', ...d });
+const mm = gsap.matchMedia();
+mm.add({ viva: '(prefers-reduced-motion:no-preference) and (min-height:600px)', quieta: '(prefers-reduced-motion:no-preference) and (max-height:599px)', v: '(orientation:portrait)' }, c => {
+  const { viva, v } = c.conditions; if (!c.conditions.viva && !c.conditions.quieta) return;
+  raiz.classList.toggle('vivo', viva);
+  const credo = $$('.credo b'), claroA = 'rgba(28,26,52,.62)', tinta = 'rgb(28,26,52)';
+  if (viva) {
+    const pl = $('.plancha');
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#entrada', start: 'top top', end: 'bottom bottom', scrub: .35, onUpdate: s => { P.entrada = s.progress; pide(); } }, onUpdate() { const p = this.progress(); pl.classList.toggle('lista', p > .5); $('.portada').classList.toggle('quieta', p > .24); } });
+    tl.fromTo('#paisaje', { scale: 1 }, { scale: v ? 1.5 : 1.62, duration: 62, ease: 'sine.in' }, 0)
+      .to($$('#t1 .lin').filter(e => e.offsetWidth), { y: n => -innerHeight * (.19 - n * .035), duration: 26 }, 0).to('.portada .apoyo', { y: () => -innerHeight * .09, duration: 26 }, 0)
+      .to('.portada .apoyo', { opacity: 0, duration: 10 }, 5).to('#t1', { opacity: 0, duration: 12 }, 11)
+      .to('#velo1', { opacity: 0, duration: 20 }, 10)
+      .fromTo(pl, { opacity: 0 }, { opacity: 1, duration: 21, ease: 'sine.inOut' }, 21)
+      .fromTo('.negro', { opacity: 0 }, { opacity: .4, duration: 14 }, 22).to('.negro', { opacity: 1, duration: 12 }, 41).fromTo('#t2', { '--l': '#000000' }, { '--l': '#1C1A34', duration: 8 }, 45)
+      .fromTo('.credo', { opacity: 0 }, { opacity: 1, duration: 5 }, 43)
+      .fromTo('.instante', { opacity: 0 }, { opacity: 1, duration: 9 }, 34).fromTo('.instante', { clipPath: 'inset(0% 0% 86% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 22, ease: 'power1.inOut' }, 34).fromTo('.instante img', { scale: 1.22 }, { scale: 1, duration: 50, ease: 'power1.out' }, 34)
+      .fromTo(credo, { color: claroA }, { color: tinta, duration: 3, stagger: 1.25 }, 56).to({}, { duration: 1 }, 99);
+
+    gsap.set('#fotos', { transformOrigin: '50% 60%' });
+    const vt = () => $('.encabeza').offsetHeight;
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#vinedo', start: 'top top', end: () => '+=' + innerHeight * .78, scrub: .3, invalidateOnRefresh: true, onUpdate: s => { P.visor = s.progress; pide(); } } })
+      .fromTo(visor, { '--vt': () => vt() + 'px', '--vl': () => getComputedStyle($('.encabeza')).paddingLeft }, { '--vt': '0px', '--vl': '0px', duration: 1 }, 0)
+      .fromTo('.encabeza', { y: 0 }, { y: () => -vt(), duration: 1 }, 0).fromTo('.mandos', { '--vd': () => v ? '20px' : '24px' }, { '--vd': '0px', duration: 1 }, 0);
+    gsap.fromTo('#fotos', { scale: 1.1, y: () => vt() * (v ? .62 : .72) }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '#vinedo', start: 'top bottom', end: () => '+=' + innerHeight * 1.78, scrub: true, invalidateOnRefresh: true } });
+    gsap.set(visor, { '--vt': vt() + 'px' });
+
+    if ($('#final').classList.contains('une')) {
+      const el = $('#elaboracion'), li = $('.liquido'), ci = $('#cierre'), en = () => { const [x, y] = botella(); return `${x}px ${y}px`; }; // el macro se recoge en la botella dorada
+      const o = { r: 0 }, R = () => Math.hypot(innerWidth, innerHeight) * .86;
+      const t7 = lineas('#t7 .lin>i').fromTo('.brinda .lee,.brinda .accion', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .7, stagger: .1, ease: 'power2.out' }, .3); let ya = false;
+      gsap.fromTo(el, { '--rim': '50vw' }, { '--rim': '0vw', ease: 'none', scrollTrigger: { trigger: '#final', start: 'top 92%', end: 'top 4%', scrub: true } });
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#final', start: 'top top', end: 'bottom bottom', scrub: .35, invalidateOnRefresh: true, onUpdate: s => { P.final = s.progress; pide(); gas.prisa(limita(Math.abs(s.getVelocity()) / 1400, 0, 2.2)); } },
+        onUpdate() { const p = this.progress(); el.classList.toggle('quieta', p > .48); el.style.visibility = p > .73 ? 'hidden' : ''; gas.ver(p < .73 && el.getBoundingClientRect().top < innerHeight); ci.classList.toggle('quieta', p < .6); ci.style.visibility = p > .4 ? '' : 'hidden'; const q = p > .66; if (q !== ya) { ya = q; q ? t7.play() : t7.reverse(); } } })
+        .fromTo('#macro', { scale: 1 }, { scale: 1.1, duration: 40 }, 0)
+        .to('#t5', { y: () => -innerHeight * .12, opacity: 0, duration: 15 }, 35).to('.nota', { y: () => -innerHeight * .07, opacity: 0, duration: 12 }, 34)
+        .fromTo(li, { clipPath: () => `circle(${R()}px at ${en()})` }, { clipPath: () => `circle(${botella()[2] * .16}px at ${en()})`, duration: 30, ease: 'power1.inOut' }, 43)
+        .to(li, { opacity: 0, duration: 17, ease: 'sine.inOut' }, 55)
+        .fromTo('#copa', { scale: 1.7, transformOrigin: () => en() }, { scale: 1, duration: 40, ease: 'power2.out' }, 43).fromTo('#cierre .velo', { opacity: 0 }, { opacity: 1, duration: 18 }, 52).to({}, { duration: 1 }, 99);
+      const teclado = e => { if (e.target.matches('.brinda a') && e.target.matches(':focus-visible')) scrollTo({ top: $('#final').offsetTop + (($('#final').offsetHeight - innerHeight) * .95), behavior: 'instant' }); }; ci.addEventListener('focusin', teclado);
+    } else { alVer(lineas('#t7 .lin>i'), '#cierre', 'top 60%'); }
+  } else alVer(lineas('#t7 .lin>i'), '#cierre', 'top 66%');
+  alVer(lineas('#t3 .lin>i'), '#vinedo', 'top 78%');
+  alVer(lineas('#t5 .lin>i', { stagger: .13, duration: 1.15 }).fromTo('#elaboracion .lee', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .8, ease: 'power2.out' }, .5), '#final', 'top 48%');
+  /* Enólogo: la fotografía se abre de lado y el nombre cambia de color a su paso */
+  alVer(gsap.timeline({ paused: true }).fromTo('#retrato', { clipPath: v ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.35, ease: 'power3.inOut' }, 0)
+    .fromTo('#t4 .lin>i,#retrato .lin>i', { yPercent: 112 }, { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: n => (n % 2) * .12 }, .12)
+    .fromTo('.cargo,.resena .lee', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .75, stagger: .14, ease: 'power2.out' }, .8), '.autor', 'top 70%');
+  gsap.fromTo('#retrato-img', { yPercent: -3.6 }, { yPercent: 3.6, ease: 'none', scrollTrigger: { trigger: '.autor', start: 'top bottom', end: 'bottom top', scrub: true } });
+  let quita = () => {};
+  if (fino.matches && viva) { const q = gsap.quickTo('#paisaje .cam', 'x', { duration: 1.4, ease: 'power3' }), f = gsap.quickTo('#visor .fotos', 'x', { duration: 1.2, ease: 'power3' }); gsap.set('#paisaje .cam', { scale: 1.02 }); const m = e => { const k = e.clientX / innerWidth - .5; if (P.entrada < .4) q(-k * 14); if (P.visor > .9) f(0); }; addEventListener('pointermove', m, { passive: true }); quita = () => removeEventListener('pointermove', m); }
+  return () => { quita(); raiz.classList.remove('vivo'); $('#elaboracion').style.visibility = $('#cierre').style.visibility = ''; $$('.quieta').forEach(e => e.classList.remove('quieta')); P.entrada = P.visor = P.final = 0; };
+});
+
+/* ───────── Anclas ───────── */
+const cimaEsencia = () => raiz.classList.contains('vivo') ? $('#entrada').offsetTop + ($('#entrada').offsetHeight - innerHeight) * .97 : $('#esencia').offsetTop + $('#entrada').offsetTop;
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#esencia"]'); if (!a) return; e.preventDefault(); e.stopImmediatePropagation(); const t = $('#esencia'); t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll: true });
+  if (quieto.matches) return scrollTo({ top: cimaEsencia(), behavior: 'instant' });
+  const s = { y: scrollY }, g = gsap.to(s, { y: cimaEsencia(), duration: raiz.classList.contains('vivo') ? 3.4 : 1, ease: 'sine.inOut', onUpdate: () => scrollTo({ top: s.y, behavior: 'instant' }) }), alto = () => { g.kill(); ['wheel', 'touchstart', 'keydown'].forEach(n => removeEventListener(n, alto)); }; ['wheel', 'touchstart', 'keydown'].forEach(n => addEventListener(n, alto, { passive: true })); }, true);
+
+/* ───────── Arranque ───────── */
+let wd = innerWidth; addEventListener('resize', () => { if (innerWidth !== wd) { wd = innerWidth; gas.mide(); pide(); } });
+ScrollTrigger.addEventListener('refreshInit', () => TOMAS.forEach(t => { if (t.l) monta(t); }));
+vertical.addEventListener('change', () => { TOMAS.forEach(t => { if (t.l) monta(t); }); if (cajas[actual].firstChild.src) { cajas.forEach((c, n) => { if (c.firstChild.src) trae(n); }); } pinta(paso.p); gas.mide(); });
+document.fonts?.ready.then(() => { ScrollTrigger.refresh(); gas.mide(); pide(); });
+if (location.hash === '#esencia') scrollTo({ top: cimaEsencia(), behavior: 'instant' });
+if (recuerda()) entra(false); else pregunta();
+mueve();
+}
+</script>
+</body>
+</html>

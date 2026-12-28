@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Anthony Vino Frizzante</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><script>
+const VINOS = {"mora": "mora", "mora-light": "mora-bajo-en-azucar", "fresa": "fresa", "frambuesa": "frambuesa", "sangria": "sangria", "durazno": "durazno", "manzana": "manzana", "blanco": "blanco", "rose": "rose", "mango": "mango", "fruit-punch": "fruit-punch", "celebration": "celebration", "mora-bajo-en-azucar": "mora-bajo-en-azucar"};
+const q = new URLSearchParams(location.search), v = VINOS[q.get('producto')], f = q.get('formato');
+location.replace(v ? `vinos/${v}.html${f ? '?formato=' + encodeURIComponent(f) : ''}` : 'nuestros-vinos.html');
+</script></head><body><a href="nuestros-vinos.html">Nuestros vinos</a></body></html>

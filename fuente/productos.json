@@ -1,0 +1,287 @@
+{
+ "_leeme": "Única fuente de datos de los vinos. La usan Nuestros vinos, las 12 fichas y Contacto. Después de editar: python3 fuente/construir.py. Las presentaciones con ok:false nunca se muestran. Si cata, servicio o alcohol son null, su contenido no aparece.",
+ "sitio": "",
+ "productos": [
+  {
+   "id": "mora",
+   "slug": "mora",
+   "nombre": "Mora",
+   "titulo": ["Mora"],
+   "descripcion": "Mora fresca, un toque cítrico y burbujas finas que persisten.",
+   "categoria": "frizzante",
+   "filtros": ["botellas", "latas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "mora-botella-750"},
+    {"formato": "botella", "ml": 1500, "ok": true, "imagen": "mora-botella-1500"},
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "mora-lata-250"}
+   ],
+   "fotos": {"botella": "b-mora", "lata": "l-mora"},
+   "color": {"principal": "#7A62B5", "fondo": "#DACDEF", "luz": "#EBE3F8", "fuerte": "#CAB8E8", "contraste": "#1C1A34", "vino": "#3A0A1E", "sobreVino": "#FFFFFF"},
+   "cata": {"texto": "De color rojo rubí, combina el aroma a mora fresca con un toque cítrico. Tiene un dulzor equilibrado y una burbuja fina y persistente.", "claves": ["rojo rubí", "mora fresca", "toque cítrico", "burbuja fina y persistente"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "mora-frio", "alt": "Una copa de Anthony recién servida"},
+   "galeria": [
+    {"imagen": "mora-foto-1", "alt": "Una mano sostiene una botella de Anthony Mora al aire libre", "foco": "46% 60%"},
+    {"imagen": "mora-foto-2", "alt": "Una lata de Anthony Mora sobre un mantel de fibra natural", "foco": "50% 46%"}
+   ],
+   "momento": {"titulo": ["Que se alargue", "la sobremesa"], "texto": "Los platos ya están vacíos, pero todavía queda mucho por contar.", "imagen": "momento-mora", "alt": "Dos amigas conversan en un sofá al aire libre con copas de vino", "lado": "abajo-izquierda", "foco": "50% 40%"},
+   "relacionados": ["fresa", "frambuesa", "mora-light"]
+  },
+  {
+   "id": "mora-light",
+   "slug": "mora-bajo-en-azucar",
+   "nombre": "Mora light",
+   "titulo": ["Mora", "light"],
+   "descripcion": "El sabor de la mora, en su versión baja en azúcar.",
+   "categoria": "frizzante",
+   "filtros": [],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "mora-light-lata-250"}
+   ],
+   "fotos": {"lata": "l-mora-light"},
+   "color": {"principal": "#25799C", "fondo": "#D0E5EE", "luz": "#E7F3F7", "fuerte": "#B7D9E6", "contraste": "#1C1A34", "vino": "#3A0A1E", "sobreVino": "#FFFFFF"},
+   "cata": null,
+   "servicio": null,
+   "sensorial": null,
+   "galeria": [],
+   "momento": {"titulo": ["Una tarde", "en la terraza"], "texto": "Dos sillas al sol, algo para picar y tiempo para ponerse al día.", "imagen": "momento-mora-light", "alt": "Un grupo de amigas pasa la tarde en una terraza abierta al jardín", "lado": "abajo-izquierda", "foco": "50% 50%"},
+   "relacionados": ["mora", "fresa", "frambuesa"]
+  },
+  {
+   "id": "fresa",
+   "slug": "fresa",
+   "nombre": "Fresa",
+   "titulo": ["Fresa"],
+   "descripcion": "Fresa fresca, dulzor delicado y un toque cítrico.",
+   "categoria": "frizzante",
+   "filtros": ["botellas", "latas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "fresa-botella-750"},
+    {"formato": "botella", "ml": 1500, "ok": true, "imagen": "fresa-botella-1500"},
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "fresa-lata-250"}
+   ],
+   "fotos": {"botella": "b-fresa", "lata": "l-fresa"},
+   "color": {"principal": "#B82A41", "fondo": "#F6C8CB", "luz": "#FCDFDF", "fuerte": "#F1AFB5", "contraste": "#1C1A34", "vino": "#5A0610", "sobreVino": "#FFFFFF"},
+   "cata": {"texto": "De color rojo brillante, huele a fresa fresca. En boca se mezclan las notas dulces y cítricas con una burbuja delicada.", "claves": ["rojo brillante", "fresa fresca", "notas dulces y cítricas", "burbuja delicada"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "fresa-frio", "alt": "Gotas de condensación sobre una botella fría de Anthony"},
+   "galeria": [
+    {"imagen": "fresa-foto-1", "alt": "Una mujer con gafas naranjas toma Anthony Fresa en lata", "foco": "50% 50%"}
+   ],
+   "momento": {"titulo": ["Al sol,", "sobre el mantel"], "texto": "Una cesta, unas fresas y un rincón de sombra para compartir la tarde.", "imagen": "momento-fresa", "alt": "Un picnic con latas de Anthony y fruta; al fondo, dos amigas conversan", "lado": "arriba-derecha", "foco": "24% 60%"},
+   "relacionados": ["frambuesa", "mora", "rose"]
+  },
+  {
+   "id": "frambuesa",
+   "slug": "frambuesa",
+   "nombre": "Frambuesa",
+   "titulo": ["Frambuesa"],
+   "descripcion": "Frambuesa madura, burbujas finas y un final suavemente dulce.",
+   "categoria": "frizzante",
+   "filtros": ["botellas", "latas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "frambuesa-botella-750"},
+    {"formato": "botella", "ml": 1500, "ok": true, "imagen": "frambuesa-botella-1500"},
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "frambuesa-lata-250"}
+   ],
+   "fotos": {"botella": "b-frambuesa", "lata": "l-frambuesa"},
+   "color": {"principal": "#93476D", "fondo": "#E5C9D9", "luz": "#F2DFE9", "fuerte": "#D8AFC5", "contraste": "#1C1A34", "vino": "#3D0618", "sobreVino": "#FFFFFF"},
+   "cata": {"texto": "Su aroma recuerda a la frambuesa madura. Las notas cítricas y las burbujas finas equilibran un final suavemente dulce.", "claves": ["frambuesa madura", "notas cítricas", "burbujas finas", "final suavemente dulce"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "frambuesa-frio", "alt": "La espuma rosada de Anthony Frambuesa resbala por la etiqueta"},
+   "galeria": [
+    {"imagen": "frambuesa-foto-1", "alt": "Una mujer con sombrero sonríe con una lata de Anthony Frambuesa", "foco": "50% 48%"}
+   ],
+   "momento": {"titulo": ["La mesa", "de los viernes"], "texto": "Cada quien trae algo para compartir. Las historias llegan solas.", "imagen": "momento-frambuesa", "alt": "Unas manos llevan una botella de Anthony Frambuesa a una mesa servida en el jardín", "lado": "abajo-izquierda", "foco": "60% 50%"},
+   "relacionados": ["mora", "fresa", "sangria"]
+  },
+  {
+   "id": "sangria",
+   "slug": "sangria",
+   "nombre": "Sangría",
+   "titulo": ["Sangría"],
+   "descripcion": "Naranja y fresa con un fondo de frutos del bosque.",
+   "categoria": "frizzante",
+   "filtros": ["botellas", "latas"],
+   "alcohol": 7,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "sangria-botella-750"},
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "sangria-lata-250"}
+   ],
+   "fotos": {"botella": "b-sangria", "lata": "l-sangria"},
+   "color": {"principal": "#96222F", "fondo": "#EBB3B0", "luz": "#F5CECA", "fuerte": "#E09A99", "contraste": "#1C1A34", "vino": "#4A0410", "sobreVino": "#FFFFFF"},
+   "cata": {"texto": "Su aroma combina cítricos y frutos del bosque. En boca destacan la naranja y la fresa, con un dulzor que equilibra la acidez.", "claves": ["cítricos y frutos del bosque", "la naranja y la fresa", "equilibra la acidez"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "sangria-frio", "alt": "Una copa de Anthony servida al aire libre"},
+   "galeria": [
+    {"imagen": "sangria-foto-1", "alt": "Una lata de Anthony Sangría en una cesta de picnic", "foco": "50% 48%"}
+   ],
+   "momento": {"titulo": ["Una mesa", "para todos"], "texto": "Platos al centro, una jarra fría y sitio para quien se sume a última hora.", "imagen": "momento-sangria", "alt": "Dos amigas llegan caminando a un picnic servido en el césped", "lado": "arriba-derecha", "foco": "20% 50%"},
+   "relacionados": ["fruit-punch", "fresa", "frambuesa"]
+  },
+  {
+   "id": "durazno",
+   "slug": "durazno",
+   "nombre": "Durazno",
+   "titulo": ["Durazno"],
+   "descripcion": "Durazno fresco con un punto de acidez que equilibra el dulzor.",
+   "categoria": "frizzante",
+   "filtros": ["botellas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "durazno-botella-750"},
+    {"formato": "botella", "ml": 1500, "ok": true, "imagen": "durazno-botella-1500"},
+    {"formato": "lata", "ml": 250, "ok": false}
+   ],
+   "fotos": {"botella": "b-durazno", "lata": "l-durazno"},
+   "color": {"principal": "#A94A1C", "fondo": "#FACFB1", "luz": "#FEE4D2", "fuerte": "#F6B98F", "contraste": "#1C1A34", "vino": "#FA7A35", "sobreVino": "#1C1A34"},
+   "cata": {"texto": "De color naranja suave y aroma intenso a durazno. Su acidez equilibra las notas dulces de la fruta fresca.", "claves": ["naranja suave", "aroma intenso a durazno", "notas dulces de la fruta fresca"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "durazno-frio", "alt": "Burbujas y gotas frías en primer plano"},
+   "galeria": [],
+   "momento": {"titulo": ["Cuando baja", "el sol"], "una": true, "texto": "Abre las ventanas y deja que la última luz de la tarde llegue a la mesa.", "imagen": "momento-durazno", "alt": "Tres amigas comparten fruta y Anthony junto a un lago al atardecer", "lado": "arriba-izquierda", "foco": "50% 8%"},
+   "relacionados": ["mango", "manzana", "blanco"]
+  },
+  {
+   "id": "manzana",
+   "slug": "manzana",
+   "nombre": "Manzana",
+   "titulo": ["Manzana"],
+   "descripcion": "Manzana verde, notas cítricas y un toque dulce.",
+   "categoria": "frizzante",
+   "filtros": ["botellas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "manzana-botella-750"},
+    {"formato": "botella", "ml": 1500, "ok": false}
+   ],
+   "fotos": {"botella": "b-manzana"},
+   "color": {"principal": "#4C6B2A", "fondo": "#D6E2B9", "luz": "#E9F0D6", "fuerte": "#C4D59B", "contraste": "#1C1A34", "vino": "#D3DC92", "sobreVino": "#1C1A34"},
+   "cata": {"texto": "De color verde claro, tiene un aroma a manzana verde con matices cítricos. En boca resalta la fruta, con un toque dulce.", "claves": ["verde claro", "manzana verde", "matices cítricos", "toque dulce"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "manzana-frio", "alt": "Burbujas finas y gotas frías en primer plano"},
+   "galeria": [],
+   "momento": {"titulo": ["Un almuerzo", "al aire libre"], "texto": "Hoy la mesa está bajo los árboles y la tarde queda libre.", "imagen": "momento-manzana", "alt": "Un grupo de amigas almuerza en el césped, reflejado en el lago", "lado": "abajo-izquierda", "foco": "48% 50%"},
+   "relacionados": ["durazno", "blanco", "mango"]
+  },
+  {
+   "id": "blanco",
+   "slug": "blanco",
+   "nombre": "Blanco",
+   "titulo": ["Blanco"],
+   "descripcion": "Notas cítricas, burbujas finas y un dulzor sutil.",
+   "categoria": "frizzante",
+   "filtros": ["botellas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "blanco-botella-750"},
+    {"formato": "botella", "ml": 1500, "ok": true, "imagen": null}
+   ],
+   "fotos": {"botella": "b-blanco"},
+   "color": {"principal": "#7C6A33", "fondo": "#EEE6CB", "luz": "#F9F5E7", "fuerte": "#E3D8B0", "contraste": "#1C1A34", "vino": "#E9DFA6", "sobreVino": "#1C1A34", "tinte": true},
+   "cata": {"texto": "De color amarillo pajizo, combina burbujas finas con notas cítricas y un dulzor sutil.", "claves": ["amarillo pajizo", "burbujas finas", "notas cítricas", "dulzor sutil"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "blanco-frio", "alt": "Gotas de condensación sobre el vidrio verde de una botella fría"},
+   "galeria": [],
+   "momento": {"titulo": ["Una cena", "entre dos"], "texto": "Pon dos platos, baja la música y deja el teléfono a un lado.", "imagen": "momento-blanco", "alt": "Dos amigas conversan a la luz de las velas junto a una mesa al atardecer", "lado": "arriba-derecha", "foco": "32% 50%"},
+   "relacionados": ["rose", "manzana", "celebration"]
+  },
+  {
+   "id": "rose",
+   "slug": "rose",
+   "nombre": "Rosé",
+   "titulo": ["Rosé"],
+   "descripcion": "Rosa pálido, aroma frutal y notas de moscatel.",
+   "categoria": "frizzante",
+   "filtros": ["botellas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "rose-botella-750"},
+    {"formato": "botella", "ml": 1500, "ok": true, "imagen": "rose-botella-1500"}
+   ],
+   "fotos": {"botella": "b-rose"},
+   "color": {"principal": "#A6455C", "fondo": "#F7D6DB", "luz": "#FDEAEC", "fuerte": "#F2C0C8", "contraste": "#1C1A34", "vino": "#F2989A", "sobreVino": "#1C1A34"},
+   "cata": {"texto": "De color rosa pálido, tiene un aroma frutal intenso. En boca se reconocen las notas frescas y dulces del moscatel.", "claves": ["rosa pálido", "aroma frutal intenso", "notas frescas y dulces del moscatel"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "rose-frio", "alt": "Una botella de Anthony Rosé cubierta de gotas frías"},
+   "galeria": [
+    {"imagen": "rose-foto-1", "alt": "Unas manos sostienen una botella de Anthony Rosé en un jardín", "foco": "50% 45%"}
+   ],
+   "momento": {"titulo": ["La hora más bonita", "del día"], "texto": "El cielo se tiñe de rosa y la cena puede esperar un poco más.", "imagen": "momento-rose", "alt": "Una mujer sentada junto al lago bajo un cielo rosado", "lado": "arriba-derecha", "foco": "26% 50%"},
+   "relacionados": ["blanco", "fresa", "celebration"]
+  },
+  {
+   "id": "mango",
+   "slug": "mango",
+   "nombre": "Mango",
+   "titulo": ["Mango"],
+   "descripcion": "Mango maduro, burbujas finas y un final suave.",
+   "categoria": "frizzante",
+   "filtros": ["botellas", "latas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "mango-botella-750"},
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "mango-lata-250"}
+   ],
+   "fotos": {"botella": "b-mango", "lata": "l-mango"},
+   "color": {"principal": "#8F5A00", "fondo": "#FBDD98", "luz": "#FFEEC4", "fuerte": "#F7CC6C", "contraste": "#1C1A34", "vino": "#F3DC8E", "sobreVino": "#1C1A34", "tinte": true},
+   "cata": {"texto": "De color amarillo suave, tiene un aroma intenso a mango maduro. Sus burbujas finas acompañan un final dulce y tropical.", "claves": ["amarillo suave", "mango maduro", "burbujas finas", "final dulce y tropical"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "mango-frio", "alt": "Una botella de Anthony Mango sobre la mesa, con luz de tarde"},
+   "galeria": [],
+   "momento": {"titulo": ["Un domingo", "sin reloj"], "texto": "Fruta recién cortada, música de fondo y una tarde por delante.", "imagen": "momento-mango", "alt": "Dos amigas ponen música en una terraza frente al jardín, con botellas de Anthony", "lado": "abajo-derecha", "foco": "62% 50%"},
+   "relacionados": ["durazno", "fruit-punch", "manzana"]
+  },
+  {
+   "id": "fruit-punch",
+   "slug": "fruit-punch",
+   "nombre": "Fruit Punch",
+   "titulo": ["Fruit", "Punch"],
+   "descripcion": "Frutas tropicales con un toque de frutos rojos y cítricos.",
+   "categoria": "frizzante",
+   "filtros": ["botellas", "latas"],
+   "alcohol": 5,
+   "presentaciones": [
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "fruit-punch-botella-750"},
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "fruit-punch-lata-250"}
+   ],
+   "fotos": {"botella": "b-fruit-punch", "lata": "l-fruit-punch"},
+   "color": {"principal": "#B03560", "fondo": "#F8C3D2", "luz": "#FDDDE6", "fuerte": "#F1A6BD", "contraste": "#1C1A34", "vino": "#F08088", "sobreVino": "#1C1A34"},
+   "cata": {"texto": "De color rosado vibrante, combina aromas tropicales y frutos rojos. En boca se siente la fruta con un toque cítrico.", "claves": ["rosado vibrante", "aromas tropicales y frutos rojos", "toque cítrico"]},
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
+   "sensorial": {"imagen": "fruit-punch-frio", "alt": "Gotas de condensación sobre el vidrio rosado de una botella fría"},
+   "galeria": [],
+   "momento": {"titulo": ["Cada quien", "trae un sabor"], "texto": "Junta a tus amigos alrededor de una mesa llena de color.", "imagen": "momento-fruit-punch", "alt": "Un mantel de picnic lleno de fruta y latas de Anthony; dos amigas llegan al fondo", "lado": "arriba-derecha", "foco": "40% 55%"},
+   "relacionados": ["mango", "sangria", "frambuesa"]
+  },
+  {
+   "id": "celebration",
+   "slug": "celebration",
+   "nombre": "Celebration",
+   "titulo": ["Celebration"],
+   "descripcion": "Burbujas persistentes, suaves notas cítricas y un final fresco.",
+   "categoria": "celebration",
+   "filtros": ["celebration"],
+   "alcohol": 7,
+   "conjunto": true,
+   "presentaciones": [
+    {"formato": "botella", "ml": 187.5, "ok": true, "imagen": "celebration-botella-187-5"},
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "celebration-botella-750", "principal": true}
+   ],
+   "fotos": {"botella": "b-celebration", "mini": "b-celebration-mini"},
+   "color": {"principal": "#8A704C", "fondo": "#D9E3E9", "luz": "#F0F5F7", "fuerte": "#C6D5DE", "contraste": "#1C1A34", "vino": "#D9C08A", "sobreVino": "#1C1A34"},
+   "cata": {"texto": "De color pajizo con reflejos brillantes, presenta burbujas finas y persistentes. Su dulzor equilibrado deja un final fresco con un toque cítrico.", "claves": ["reflejos brillantes", "burbujas finas y persistentes", "final fresco", "toque cítrico"]},
+   "servicio": {"rango": "10–12", "texto": "Sírvelo entre 10 y 12 °C."},
+   "sensorial": {"imagen": "celebration-frio", "alt": "Detalle de las ondas doradas en la botella de Anthony Celebration"},
+   "galeria": [
+    {"imagen": "celebration-foto-1", "alt": "Dos amigas ponen música junto a tres botellas de Anthony Celebration", "foco": "78% 60%"}
+   ],
+   "momento": {"titulo": ["Por eso", "que tanto", "esperabas"], "texto": "Una buena noticia y las personas con quienes querías compartirla.", "imagen": "momento-celebration", "alt": "Dos amigas brindan en una terraza con botellas de Anthony Celebration", "lado": "abajo-izquierda", "foco": "52% 50%"},
+   "relacionados": ["blanco", "rose", "durazno"]
+  }
+ ]
+}

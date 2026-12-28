@@ -1,0 +1,32 @@
+/* Puesto del vino: la misma geometría en la ficha y en el viaje desde la colección, para que la botella llegue exactamente a su sitio */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.puesto,.viaje,.heroe{--piso:clamp(58px,10.5svh,150px);--alt:min(72svh,43vw,1300px);--px:71%}
+.puesto{position:absolute;left:var(--px);bottom:var(--piso);height:var(--alt);width:0}
+.envase{position:absolute;bottom:0;left:calc(var(--alt)*(var(--dx,0) - var(--e)*var(--a)/2));height:calc(var(--alt)*var(--e));aspect-ratio:var(--a);--e:1}
+.envase img{position:relative;z-index:1;width:100%;height:100%;max-width:none;object-fit:contain;-webkit-user-drag:none}
+.envase::before,.envase::after{content:"";position:absolute}
+.envase::before{left:4%;right:2%;bottom:-.8%;height:max(2.2%,7px);background:radial-gradient(closest-side,rgba(34,16,30,.62),rgba(34,16,30,.28) 55%,transparent)}
+.envase::after{left:-4%;right:-58%;bottom:-2.2%;height:max(5.4%,14px);background:radial-gradient(closest-side,rgba(52,28,44,.3),rgba(52,28,44,.1) 60%,transparent);transform:rotate(-2deg)}
+.envase[data-f=botella-1500]{--e:1.08}.envase[data-f=lata-250]{--e:.7}.envase[data-f=botella-187-5]{--e:.62}
+.sola .envase[data-f=lata-250]{--e:.8}
+.conjunto .envase[data-f=botella-750]{--dx:-.13}.conjunto .envase[data-f=botella-187-5]{--dx:.19}
+/* Pared y mesa: la franja de luz de la colección, a escala de campaña */
+.pared{position:absolute;inset:0;overflow:hidden;background:var(--fondo)}
+.pared i{position:absolute;left:calc(var(--px) - .34*var(--alt));width:calc(.68*var(--alt));background:var(--luz)}
+.pared .haz{top:-60px;bottom:calc(var(--mesa) - 1px);transform-origin:50% 100%;transform:skewX(calc(-13deg + var(--giro,0deg)))}
+.pared .cae{top:calc(100% - var(--mesa));height:calc(var(--mesa) + 40px);transform-origin:50% 0;transform:skewX(34deg);opacity:.75}
+.pared::after{content:"";position:absolute;inset:auto 0 0;height:var(--mesa);background:rgba(255,255,255,.26)}
+.pared{--mesa:calc(var(--piso) + .035*var(--alt))}
+@media (orientation:portrait),(max-width:699px){
+  .puesto,.viaje,.heroe{--px:50%;--alt:min(43svh,112vw,900px);--arriba:calc(124px + env(safe-area-inset-top,0px));--ch:clamp(21px,5.6vw,40px);--t:min((100vw - 2*var(--m))/var(--em),(15svh - var(--lin)*1svh)/(.45 + .55*var(--lin)),190px);--tit:calc(var(--ch)*1.15 + var(--t)*.96*var(--lin) + 20px)}
+  .puesto{top:calc(var(--arriba) + var(--tit));bottom:auto}
+  .envase{--e:.95}.envase[data-f=botella-1500]{--e:1}.envase[data-f=lata-250]{--e:.78}.sola .envase[data-f=lata-250]{--e:.86}.envase[data-f=botella-187-5]{--e:.6}
+  .conjunto .envase[data-f=botella-750]{--dx:-.14}.conjunto .envase[data-f=botella-187-5]{--dx:.18}
+  .pared{--mesa:calc(100% - var(--arriba) - var(--tit) - .965*var(--alt))}
+}
+@media (orientation:landscape) and (max-height:559px){.puesto,.viaje,.heroe{--alt:max(230px,70svh);--piso:calc(18px + var(--k,72px));--px:64%}}
+@media (orientation:landscape) and (max-width:699px){.puesto,.viaje,.heroe{--px:74%}.puesto{top:auto;bottom:var(--piso)}.pared{--mesa:calc(var(--piso) + .035*var(--alt))}.envase{--e:1}}
+/* Viaje */
+.viaje{position:fixed;inset:0;height:100svh;z-index:18;overflow:hidden;background:var(--fondo);pointer-events:none}

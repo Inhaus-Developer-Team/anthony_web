@@ -1,0 +1,40 @@
+# Anthony Vino Frizzante · Sitio web
+
+Sitio estático. No necesita instalación: se publica la carpeta tal como está y la página de entrada es `index.html`.
+
+| Página | Archivo |
+|---|---|
+| Inicio | `index.html` |
+| Nuestros vinos | `nuestros-vinos.html` |
+| Fichas de los 12 vinos | `vinos/mora.html`, `vinos/mora-bajo-en-azucar.html`, `vinos/fresa.html`, `vinos/frambuesa.html`, `vinos/sangria.html`, `vinos/durazno.html`, `vinos/manzana.html`, `vinos/blanco.html`, `vinos/rose.html`, `vinos/mango.html`, `vinos/fruit-punch.html`, `vinos/celebration.html` |
+| Nuestro origen | `nuestro-origen.html` |
+| Contacto | `contacto.html` |
+
+Las cuatro páginas principales llevan dentro sus imágenes, videos y tipografías. Las fichas comparten los archivos de `medios/`, así que `vinos/` y `medios/` deben publicarse juntas.
+
+`vino.html?producto=mora&formato=lata-250` también funciona: lleva a la ficha correspondiente.
+
+## Editar un vino
+
+Todos los datos de los vinos están en un solo archivo, `fuente/productos.json`. Lo usan Nuestros vinos, las fichas y Contacto. Después de cambiarlo:
+
+```
+pip install pillow
+python3 fuente/construir.py
+```
+
+- `presentaciones`: con `"ok": false` la presentación no se muestra. Con `"imagen": null` se muestra y conserva la foto de referencia.
+- `cata`, `servicio`: con `null`, su contenido no aparece y la página no deja huecos.
+- `sitio`: dirección pública del sitio (por ejemplo `https://dominio.com`). Hace falta para que la imagen aparezca al compartir un enlace en redes.
+
+## Qué hay en `fuente/`
+
+- `plantilla.html`: Inicio, cabecera, menú, acceso y pie
+- `vinos.html`: Nuestros vinos
+- `fichas/`: plantilla, estilos y comportamiento de las 12 fichas, y la transición desde la colección
+- `origen.html`: Nuestro origen
+- `contacto.html`: Contacto (conexión del formulario en `CONFIG.formulario`)
+- `recursos_fichas.py`: prepara las imágenes de `medios/vinos/` desde los originales de `Assets/`
+- `marca/`: logotipos y tipografías
+
+No edites a mano las páginas de la raíz, `vinos/` ni `medios/sitio/`: se sobrescriben al regenerar.

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Anthony {{NOMBRE}} · Vino Frizzante</title>
+<meta name="description" content="Anthony {{NOMBRE}}. {{DESCRIPCION}}">
+<meta name="claude:search" content="Ficha de producto de Anthony {{NOMBRE}}, un vino frizzante, en español. Presenta la botella o lata a gran tamaño, sus presentaciones, una nota de cata, cómo servirlo, un momento para compartirlo y tres vinos relacionados. Página editorial de marca, sin compra.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="{{FONDO}}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Anthony Vino Frizzante"><meta property="og:locale" content="es">
+<meta property="og:title" content="Anthony {{NOMBRE}}"><meta property="og:description" content="{{DESCRIPCION}}">
+<meta property="og:image" content="{{SITIO}}medios/social/{{SLUG}}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Anthony {{NOMBRE}}">{{CANONICA}}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="../medios/vinos/{{IMAGEN}}.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/ttf" href="../medios/sitio/MontecatiniPro-NormaleLight.ttf" crossorigin>
+<link rel="stylesheet" href="../medios/sitio/ficha.css">
+<style>:root{--fondo:{{FONDO}};--luz:{{LUZ}};--fuerte:{{FUERTE}};--acento:{{PRINCIPAL}};--vino:{{VINO}};--sobre:{{SOBRE}};--em:{{EM}};--lin:{{LIN}}}html{background:{{FONDO}}}</style>
+<script>try{if(sessionStorage.getItem('anthony-vuelo')==='{{SLUG}}')document.documentElement.classList.add('llega');sessionStorage.removeItem('anthony-vuelo')}catch(e){}</script>
+</head>
+<body class="{{CLASES}}">
+{{ACCESO}}
+
+<div id="sitio">
+{{CABECERA}}
+
+<main id="contenido" tabindex="-1" style="outline:none">
+<div class="acto" id="acto">
+<section class="heroe" id="inicio" aria-labelledby="t1">
+  <div class="pared" aria-hidden="true"><i class="haz"></i><i class="cae"></i></div>
+  <div class="ruta-m">
+    <a class="accion" id="vuelve" href="../nuestros-vinos.html#coleccion"><svg class="izq" aria-hidden="true"><use href="#f"/></svg><span>Volver a nuestros vinos</span></a>
+    <nav aria-label="Ruta de navegación"><ol><li><a href="../index.html">Inicio</a></li><li><a href="../nuestros-vinos.html">Nuestros vinos</a></li><li aria-current="page">Anthony {{NOMBRE}}</li></ol></nav>
+  </div>
+  <h1 id="t1"><small><i>Anthony </i></small>{{TITULO}}</h1>
+  <div class="tomas" id="tomas" role="region" aria-label="Fotografías de Anthony {{NOMBRE}}">
+    <div class="producto" id="producto"><div class="puesto"><div class="cursor">{{ENVASES}}</div></div></div>
+{{FOTOS}}  </div>
+  <div class="vino-d" id="disco" aria-hidden="true">{{LIQUIDO}}</div>
+  <div class="dato-h">
+    <p class="lee">{{DESCRIPCION}}</p>
+    {{ALCOHOL}}
+    {{SELECTOR}}
+    <a class="boton" id="donde" href="{{CONTACTO}}"><span>Dónde encontrarlo</span><svg aria-hidden="true" viewBox="0 0 26 12"><path d="M0 6h25M19.5 .8L25 6l-5.5 5.2"/></svg></a>
+  </div>
+</section>
+{{COPA}}</div>
+{{SERVIR}}{{MOMENTO}}
+<section id="otros" aria-labelledby="t5">
+  <div class="cabeza-o"><h2 id="t5"><span class="lin"><i>Otros sabores que </i></span><span class="lin"><i>te pueden gustar</i></span></h2><p class="lee">Si te gustó este perfil, descubre otras tres opciones de la colección.</p></div>
+  <div class="tres" id="tres">{{RELACIONADOS}}</div>
+  <div class="pie-o"><div class="pasa" id="pasa"><button aria-label="Vino anterior"><svg class="izq" aria-hidden="true"><use href="#f"/></svg></button><button aria-label="Vino siguiente"><svg aria-hidden="true"><use href="#f"/></svg></button></div><a class="accion" href="../nuestros-vinos.html?formato=todos#coleccion"><span>Ver todos los vinos</span><svg aria-hidden="true"><use href="#f"/></svg></a></div>
+</section>
+</main>
+
+{{PIE}}
+<script type="application/json" id="datos">{{DATOS}}</script>
+<script src="../medios/sitio/gsap.min.js"></script><script src="../medios/sitio/ScrollTrigger.min.js"></script>
+<script src="../medios/sitio/ficha.js"></script>
+</body>
+</html>
