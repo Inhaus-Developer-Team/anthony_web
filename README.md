@@ -27,6 +27,10 @@ python3 fuente/construir.py
 - `cata`, `servicio`: con `null`, su contenido no aparece y la página no deja huecos.
 - `sitio`: dirección pública del sitio (por ejemplo `https://dominio.com`). Hace falta para que la imagen aparezca al compartir un enlace en redes.
 
+## Originales
+
+`Assets/` guarda los originales de botellas, latas, fotografías, iconos y logotipo. La web no los carga: usa las versiones optimizadas de `medios/` y `fuente/`.
+
 ## Qué hay en `fuente/`
 
 - `plantilla.html`: Inicio, cabecera, menú, acceso y pie

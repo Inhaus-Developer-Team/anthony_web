@@ -2,7 +2,11 @@
 __pycache__/
 *.zip
 .env
-Assets/
+# De Assets quedan fuera los documentos, los videos originales y las tipografías
+Assets/*.pdf
+Assets/Cat*/
+Assets/Video/
+Assets/Tipografia/
 _Respaldo*/
 # Notas internas: el repositorio es público
 PENDIENTES-FICHAS.md
