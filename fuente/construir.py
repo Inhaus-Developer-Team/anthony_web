@@ -17,11 +17,11 @@ def para_js(p): # solo lo que necesita el navegador: las notas internas de revis
 def d(k): # medidas de cada imagen, para reservar su sitio antes de que cargue
     p=next(iter(glob.glob(R+k+".webp")),None);return ' data-d="%dx%d"'%Image.open(p).size if p else ""
 s=lambda k:f'<script type="text/plain" id="r-{k}" data-t="{r[k][0]}"{d(k)}>{r[k][1]}</script>'
-h=open(H+"/plantilla.html",encoding="utf-8").read()
+import seo
+h=open(H+"/plantilla.html",encoding="utf-8").read().replace("{{REDES}}",seo.redes())
 h=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(p for p in (H+"/marca/"+m[1],) if os.path.exists(p))),h).replace("{{VENDOR}}","\n".join(open(H+f"/vendor/{n}.min.js",encoding="utf-8").read() for n in ("gsap","ScrollTrigger","Flip"))).replace("{{RECURSOS}}","\n".join(s(k) for k in r if not k.startswith("video-"))).replace("{{VIDEOS}}","\n".join(s(k) for k in r if k.startswith("video-")))
 S=H+"/../";os.makedirs(S+"medios/sitio",exist_ok=True)
 for k in ("frizzante","espumante"): shutil.copy(L+f"sello-{k}.svg",S+"medios/sitio/")
-import seo
 U=DATOS["sitio"].rstrip("/")+"/";USADOS={}
 def frase(p): # «En botella de 750 y 1.500 ml y en lata de 250 ml.»
     n=lambda v:(f"{v:,.0f}".replace(",",".") if v==int(v) else str(v).replace(".",","));o=[]
@@ -44,7 +44,7 @@ c=cambia(c,'<a class="ruta" data-destino="vinos">','<a class="ruta" data-destino
 c=cambia(c,"origen:   { titulo: 'Nuestro origen', url: '' }","origen:   { titulo: 'Nuestro origen', url: 'nuestro-origen.html' }")
 publica("index.html",c)
 # --- Nuestros vinos: hereda del Home estilos, cabecera, menú, acceso y pie
-p=open(H+"/plantilla.html",encoding="utf-8").read()
+p=open(H+"/plantilla.html",encoding="utf-8").read().replace("{{REDES}}",seo.redes())
 def tramo(a,b): i=p.index(a);return p[i:p.index(b,i)]
 css=tramo("/* Tipografía.","/* 01.01 Portada */")+"@keyframes sube{from{transform:translateY(108%)}}\n@keyframes aparece{from{opacity:0;transform:translateY(10px)}}\n"+tramo(".estudio{position",".ventana>img")+tramo("/* 01.05 Pie",".momento{display:grid;grid-template-columns:40vw")+"}\n"+tramo("/* Acceso */","/* Teléfono en horizontal")+tramo("/* Menú y acceso para una mano","/* Panel de ensayo */")+tramo("/* Ultrawide","/* Escenas fijadas")+tramo("@media (prefers-reduced-motion:reduce){*,","</style>")
 est=tramo('<div class="estudio" aria-hidden="true">','<img id="vinedo"').strip()
@@ -89,6 +89,13 @@ k=open(H+"/contacto.html",encoding="utf-8").read()
 for a,x in (("CSS_COMUN",css),("ACCESO",tramo("<svg hidden>",'<div id="sitio">')),("CABECERA",cab),("PIE",pie),("JS_COMUN",comun4),("PRODUCTOS",prod)): k=k.replace("{{"+a+"}}",x)
 k=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(q for q in (H+"/marca/"+m[1],) if os.path.exists(q))),k).replace("{{RECURSOS}}","\n".join(rec))
 publica("contacto.html",k)
+# --- Documentos legales: una plantilla y tres textos (fuente/legal/)
+comun6=cambia(comun,"$$('#menu [data-destino=origen],footer [data-destino=origen]').forEach(a => a.setAttribute('aria-current', 'page'))","$$('#legales a').forEach(a => { if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); })")
+for f,(k_,t_,_) in seo.LEGALES.items():
+    d=open(H+"/legal/legal.html",encoding="utf-8").read();tx,ind=seo.documento(k_)
+    otros="".join(f'<a class="accion" href="@/{g}"><span>{x[1]}</span><svg aria-hidden="true"><use href="#f"/></svg></a>' for g,x in seo.LEGALES.items() if g!=f)
+    for a,x in (("CSS_COMUN",css),("ACCESO",tramo("<svg hidden>",'<div id="sitio">')),("CABECERA",cab),("PIE",pie),("JS_COMUN",comun6),("TITULO",t_),("FECHA",seo.EMPRESA["actualizado"]),("INDICE",ind),("TEXTO",tx),("OTROS",otros),("RECURSOS","\n".join(x for x in rec if 'id="r-conversacion"' not in x))): d=d.replace("{{"+a+"}}",x)
+    publica(f,re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(H+"/marca/"+m[1]),d))
 
 
 # --- Fichas: una plantilla y doce páginas. Los archivos pesados van aparte (medios/) y se comparten entre todas
@@ -177,4 +184,4 @@ for p in VINOS:
 print("vinos/",len(VINOS),"fichas")
 # vino.html?producto=mora&formato=lata-250 también funciona: lleva a la página del vino
 open(S+"vino.html","w",encoding="utf-8").write('<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>Anthony Vino Frizzante</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><script>\nconst VINOS = '+json.dumps({**{p["id"]:p["slug"] for p in VINOS},**{p["slug"]:p["slug"] for p in VINOS}})+";\nconst q = new URLSearchParams(location.search), v = VINOS[q.get('producto')], f = q.get('formato');\nlocation.replace(v ? `vinos/${v}.html${f ? '?formato=' + encodeURIComponent(f) : ''}` : 'nuestros-vinos.html');\n</script></head><body><a href=\"nuestros-vinos.html\">Nuestros vinos</a></body></html>\n")
-seo.mapa(S,U,list(seo.PAGINAS)+[f'vinos/{p["slug"]}.html' for p in VINOS]);print("sitemap.xml y robots.txt")
+seo.mapa(S,U,[x for x in seo.PAGINAS if not seo.PAGINAS[x].get('oculta')]+[f'vinos/{p["slug"]}.html' for p in VINOS]);print("sitemap.xml y robots.txt")

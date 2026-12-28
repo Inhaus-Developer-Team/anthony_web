@@ -14,8 +14,7 @@ const CONFIG = {
     { codigo: 'ES', nombre: 'Español', activo: true },
     { codigo: 'EN', nombre: 'Inglés', url: '' },
     { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ],
-  legales: []
+  ]
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
 const { p: P, otros: OTROS } = JSON.parse($('#datos').textContent);
@@ -55,7 +54,7 @@ $$('.idiomas').forEach(g => {
   g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
   g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
 });
-if (CONFIG.legales.length) { const l = $('#legales'); l.hidden = false; CONFIG.legales.forEach(x => { const li = document.createElement('li'), a = document.createElement('a'); a.href = x.url; a.textContent = x.texto; li.append(a); l.append(li); }); }
+$$('[data-red]').forEach(b => b.onclick = () => { if (CONFIG.previsualizarDestinos) muestra(b.dataset.red, 'Perfil pendiente', b); }); // redes sin dirección todavía (fuente/legal/empresa.json)
 
 /* ───────── Menú ───────── */
 const menu = $('#menu'), abre = $('#abre'), sitio = $('#sitio');

@@ -1,0 +1,14 @@
+{
+ "razonSocial": "",
+ "identificacion": "",
+ "domicilio": "",
+ "correo": "",
+ "pais": "",
+ "actualizado": "28 de diciembre de 2026",
+ "revisado": false,
+ "redes": [
+  {"id": "instagram", "nombre": "Instagram", "url": ""},
+  {"id": "facebook", "nombre": "Facebook", "url": ""},
+  {"id": "tiktok", "nombre": "TikTok", "url": ""}
+ ]
+}

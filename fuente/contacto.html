@@ -207,7 +207,7 @@ const CONFIG = {
     vinos:    { titulo: 'Nuestros vinos', url: 'nuestros-vinos.html' },
     origen:   { titulo: 'Nuestro origen', url: 'nuestro-origen.html' },
     contacto: { titulo: 'Contacto', url: '#inicio' },
-    privacidad: { titulo: 'Política de privacidad', detalle: 'Documento pendiente', url: '' } // documento legal aprobado: se abrirá en otra pestaña
+    privacidad: { titulo: 'Política de privacidad', url: 'politica-de-privacidad.html' } // se abre en otra pestaña para no perder lo escrito
   },
   /* Conexión del formulario. Con `url` vacía no se envía nada y aparece el estado de error, nunca el de éxito.
      No escribas aquí claves privadas: este archivo es público. */
@@ -239,8 +239,7 @@ const CONFIG = {
     { codigo: 'ES', nombre: 'Español', activo: true },
     { codigo: 'EN', nombre: 'Inglés', url: '' },
     { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ],
-  legales: []
+  ]
 };
 
 /* ───────── Recursos ───────── */
@@ -258,7 +257,7 @@ $$('header [data-r],main [data-r],footer [data-r],#acceso [data-r]').forEach(pon
 const cab = $('header'), form = $('#formulario'); let y0 = scrollY, cuadro = 0;
 
 {{JS_COMUN}}
-if (CONFIG.destinos.privacidad.url) Object.assign($('#politica'), { target: '_blank', rel: 'noopener' });
+if (CONFIG.destinos.privacidad.url) Object.assign($('#politica'), { target: '_blank', rel: 'opener' }); // «opener»: la pestaña nueva hereda la respuesta de edad y no la vuelve a pedir
 
 /* ───────── Cabecera y fotografía ───────── */
 const foto = $('#foto'), ancho = matchMedia('(orientation:landscape) and (min-width:560px)');

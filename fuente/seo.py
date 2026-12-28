@@ -8,7 +8,32 @@ PAGINAS={
  "nuestros-vinos.html":{"titulo":"Nuestros vinos: 12 sabores en botella y lata | Anthony","descripcion":"Mora, fresa, frambuesa, sangría, durazno, manzana, blanco, rosé, mango y más. Recorre los doce vinos de Anthony en botella, lata o Celebration.","social":"nuestros-vinos","alt":"Latas de Anthony sobre un mantel de picnic con fruta","tipo":"CollectionPage","nombre":"Nuestros vinos"},
  "nuestro-origen.html":{"titulo":"Nuestro origen: un viñedo en Italia | Anthony Frizzante","descripcion":"Entra al viñedo de Anthony en Italia, acércate a las uvas y descubre qué hace frizzante a un vino y qué significa el dolce far niente.","social":"nuestro-origen","alt":"Hileras de vides en un viñedo de Italia","tipo":"AboutPage","nombre":"Nuestro origen"},
  "contacto.html":{"titulo":"Contacto | Anthony Vino Frizzante","descripcion":"¿Tienes una pregunta sobre nuestros vinos o buscas una presentación en particular? Escríbenos y te ayudaremos a encontrar tu Anthony.","social":"contacto","alt":"Dos amigas conversan en un sofá con copas de vino Anthony","tipo":"ContactPage","nombre":"Contacto"}}
-DESTINOS={"inicio":"index.html","vinos":"nuestros-vinos.html","coleccion":"nuestros-vinos.html#coleccion","botellas":"nuestros-vinos.html?formato=botellas#coleccion","latas":"nuestros-vinos.html?formato=latas#coleccion","celebration":"vinos/celebration.html","origen":"nuestro-origen.html","contacto":"contacto.html","encontrar":"contacto.html?motivo=donde-encontrar"}
+# Documentos legales: textos en fuente/legal/. No se indexan hasta tener los datos de la empresa y la revisión legal ("revisado": true en empresa.json)
+LEGALES={"politica-de-privacidad.html":("privacidad","Política de privacidad","Qué datos personales recogemos en el sitio de Anthony, para qué los usamos y cómo puedes pedir que los corrijamos o eliminemos."),
+ "politica-de-cookies.html":("cookies","Política de cookies","Qué guarda tu navegador al visitar el sitio de Anthony, para qué sirve y cómo puedes borrarlo."),
+ "terminos-y-condiciones.html":("terminos","Términos y condiciones","Las condiciones de uso del sitio de Anthony Vino Frizzante, dirigido a personas mayores de 18 años.")}
+EMPRESA=json.load(open(os.path.dirname(os.path.abspath(__file__))+"/legal/empresa.json",encoding="utf-8"))
+LISTO=EMPRESA["revisado"] and all(EMPRESA[k] for k in ("razonSocial","identificacion","domicilio","correo","pais"))
+for r_,(k_,t_,d_) in LEGALES.items(): PAGINAS[r_]={"titulo":t_+" | "+MARCA,"descripcion":d_,"social":"inicio","alt":"Una mesa en el jardín con botellas de Anthony, fruta y flores","tipo":"WebPage","nombre":t_,"oculta":not LISTO}
+ICONOS={"instagram":'<path d="M7.6 2h8.8A5.6 5.6 0 0 1 22 7.6v8.8a5.6 5.6 0 0 1-5.6 5.6H7.6A5.6 5.6 0 0 1 2 16.4V7.6A5.6 5.6 0 0 1 7.6 2zm0 1.9a3.7 3.7 0 0 0-3.7 3.7v8.8a3.7 3.7 0 0 0 3.7 3.7h8.8a3.7 3.7 0 0 0 3.7-3.7V7.6a3.7 3.7 0 0 0-3.7-3.7zM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2zm0 1.9a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" fill-rule="evenodd"/>',
+ "facebook":'<path d="M13.6 22v-8.2h2.8l.5-3.4h-3.3V8.3c0-1 .4-1.8 1.9-1.8h1.6V3.4C16.6 3.300 15.600 3.200 14.700 3.200c-2.700 0-4.500 1.700-4.500 4.700v2.500H7.100v3.400h3.100V22z"/>',
+ "tiktok":'<path d="M16.6 5.8A4.3 4.3 0 0 1 15.500 3h-3.100v12.400a2.600 2.600 0 1 1-2.600-2.600c.3 0 .5 0 .8.100V9.700a5.700 5.700 0 1 0 4.900 5.700V9a7.300 7.300 0 0 0 4.300 1.400V7.300a4.300 4.300 0 0 1-3.200-1.500z"/>',
+ "youtube":'<path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.800 2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800zM10 15V9l5.200 3z" fill-rule="evenodd"/>'}
+def redes(): # con dirección es un enlace; sin ella, un botón que avisa que el perfil está pendiente
+    o=""
+    for x in EMPRESA["redes"]:
+        g=f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONOS[x["id"]]}</svg>'
+        o+=f'<a href="{esc(x["url"])}" target="_blank" rel="noopener" aria-label="Anthony en {x["nombre"]}">{g}</a>' if x["url"] else f'<button type="button" data-red="{x["nombre"]}" aria-label="{x["nombre"]}, perfil pendiente">{g}</button>'
+    return f'<div class="redes" role="group" aria-label="Redes sociales">{o}</div>' if o else ""
+def documento(k): # texto con los datos de la empresa que ya existan; los que faltan no dejan huecos
+    E=EMPRESA;t=open(os.path.dirname(os.path.abspath(__file__))+f"/legal/{k}.html",encoding="utf-8").read().strip()
+    q="Este sitio pertenece a Anthony Vino Frizzante"
+    if E["razonSocial"]: q+=f', marca de {esc(E["razonSocial"])}'+(f', con identificación {esc(E["identificacion"])}' if E["identificacion"] else "")+(f' y domicilio en {esc(E["domicilio"])}' if E["domicilio"] else "")
+    c=f'Escríbenos a <a href="mailto:{esc(E["correo"])}">{esc(E["correo"])}</a>.' if E["correo"] else 'Escríbenos desde la página de <a href="@/contacto.html">Contacto</a>.'
+    t=t.replace("{{RESPONSABLE}}",q+".").replace("{{CONTACTO}}",c).replace("{{LEY}}",f'Se rigen por las leyes de {esc(E["pais"])}. ' if E["pais"] else "");n=[]
+    def h(m): n.append(m[1]);return f'<h2 id="s{len(n)}">{m[1]}</h2>'
+    t=re.sub(r"<h2>(.*?)</h2>",h,t);return t,"".join(f'<li><a href="#s{i+1}">{x}</a></li>' for i,x in enumerate(n))
+DESTINOS={"privacidad":"politica-de-privacidad.html","inicio":"index.html","vinos":"nuestros-vinos.html","coleccion":"nuestros-vinos.html#coleccion","botellas":"nuestros-vinos.html?formato=botellas#coleccion","latas":"nuestros-vinos.html?formato=latas#coleccion","celebration":"vinos/celebration.html","origen":"nuestro-origen.html","contacto":"contacto.html","encontrar":"contacto.html?motivo=donde-encontrar"}
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")+"</script>"
 def cabeza(u,ruta,d,extra=()):
     """Metadatos comunes. u: dirección pública con barra final; ruta: la de la página dentro del sitio."""
@@ -21,7 +46,7 @@ def cabeza(u,ruta,d,extra=()):
         m=[("Inicio",u)]+list(d.get("miga",()))+[(d["nombre"],url)];pag["breadcrumb"]={"@id":url+"#ruta"}
         g.append({"@type":"BreadcrumbList","@id":url+"#ruta","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":h} for i,(n,h) in enumerate(m)]})
     g+=list(extra);t,x=esc(d["titulo"]),esc(d["descripcion"])
-    return "\n".join([f'<meta name="description" content="{x}">','<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',f'<link rel="canonical" href="{url}">',
+    return "\n".join([f'<meta name="description" content="{x}">','<meta name="robots" content="'+("noindex,follow" if d.get("oculta") else "index,follow,max-image-preview:large,max-snippet:-1")+'">',f'<link rel="canonical" href="{url}">',
      f'<link rel="icon" href="{raiz}favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="{raiz}medios/sitio/icono.svg"><link rel="apple-touch-icon" href="{raiz}medios/sitio/icono-180.png">',
      f'<meta property="og:type" content="website"><meta property="og:site_name" content="{MARCA}"><meta property="og:locale" content="es_LA"><meta property="og:url" content="{url}">',
      f'<meta property="og:title" content="{t}"><meta property="og:description" content="{x}">',
@@ -34,6 +59,7 @@ def enlaces(t,raiz="",aqui=""):
         k=re.search(r'data-destino="([\w-]+)"',m[0])[1]
         if " href=" in m[0] or k not in DESTINOS: return m[0]
         return m[0].replace("<a ",f'<a href="{"#inicio" if DESTINOS[k]==aqui else raiz+DESTINOS[k]}" ',1)
+    t=t.replace('href="@/','href="'+raiz)
     return re.sub(r'<a [^>]*data-destino="[\w-]+"[^>]*>',f,t)
 EXT={"image/jpeg":".jpg","image/webp":".webp","video/mp4":".mp4","image/svg+xml":".svg"}
 def aligera(t,pagina,M,usados):

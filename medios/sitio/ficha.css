@@ -121,14 +121,21 @@ main{position:relative;z-index:1}
 footer{box-shadow:0 -2px 0 var(--tinta);background:var(--tinta);color:var(--blanco);padding:clamp(64px,8vw,120px) var(--m) 36px}
 footer .logo{width:clamp(190px,24vw,340px)}
 footer .lema{font:300 clamp(26px,2.6vw,38px)/1.15 var(--titulares);margin-top:26px}
-footer nav ul{list-style:none;padding:0;margin:48px 0}
+footer nav{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 clamp(28px,9vw,80px);margin:40px 0 34px}footer nav ul{list-style:none;padding:0;margin:0}footer nav a{white-space:nowrap}
+.redes{display:flex;gap:10px;margin-top:26px}
+.redes :is(a,button){width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.42);border-radius:50%;color:var(--blanco);transition:background-color .2s,color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.redes svg{width:20px;height:20px;fill:currentColor}.redes :is(a,button):active{transform:scale(.94)}.redes :focus-visible{outline:2px solid var(--blanco);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.redes :is(a,button):hover{background:var(--blanco);color:var(--tinta)}}
+footer .idiomas{--capsula:transparent;border-color:rgba(255,255,255,.42)}footer .idiomas [aria-current]{color:var(--tinta)}footer .idiomas [aria-current]::before{background:var(--blanco)}
 footer nav a{font-size:var(--cta);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 78%/0 1px no-repeat;transition:background-size .4s}
 footer nav a:active,footer nav a:focus-visible{background-size:100% 1px}
 footer .base{border-top:1px solid rgba(255,255,255,.28);margin-top:clamp(32px,5vw,72px);padding-top:24px;display:grid;gap:6px;font-size:14px;line-height:1.5}
 footer .base p{max-width:none}
-@media (min-width:900px) and (orientation:landscape){
+@media (max-width:359px){footer nav{column-gap:16px}footer nav a{font-size:14.5px}}
+@media (min-width:700px) and (max-width:1023px),(min-width:700px) and (orientation:portrait){footer .arriba{display:grid;grid-template-columns:1fr auto;column-gap:40px}footer .marca{grid-area:1/1}footer nav{grid-area:1/2/3/3;margin:0;column-gap:44px}footer .idiomas{grid-area:2/1;justify-self:start;margin-top:26px}}
+@media (min-width:1024px) and (orientation:landscape){
   footer .arriba{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
-  footer .marca{grid-column:1/7}footer nav{grid-column:8/11}footer nav ul{margin:0}footer .idiomas{grid-column:11/13;justify-self:end;align-self:start}
+  footer .marca{grid-column:1/6}footer nav{grid-column:6/11;margin:0;gap:0 clamp(32px,4.4vw,150px)}footer .idiomas{grid-column:11/13;justify-self:end;align-self:start}
   footer .base{display:flex;justify-content:space-between}
   }
 /* Acceso */

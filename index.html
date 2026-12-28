@@ -256,14 +256,21 @@ main{position:relative;z-index:1}
 footer{box-shadow:0 -2px 0 var(--tinta);background:var(--tinta);color:var(--blanco);padding:clamp(64px,8vw,120px) var(--m) 36px}
 footer .logo{width:clamp(190px,24vw,340px)}
 footer .lema{font:300 clamp(26px,2.6vw,38px)/1.15 var(--titulares);margin-top:26px}
-footer nav ul{list-style:none;padding:0;margin:48px 0}
+footer nav{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 clamp(28px,9vw,80px);margin:40px 0 34px}footer nav ul{list-style:none;padding:0;margin:0}footer nav a{white-space:nowrap}
+.redes{display:flex;gap:10px;margin-top:26px}
+.redes :is(a,button){width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.42);border-radius:50%;color:var(--blanco);transition:background-color .2s,color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.redes svg{width:20px;height:20px;fill:currentColor}.redes :is(a,button):active{transform:scale(.94)}.redes :focus-visible{outline:2px solid var(--blanco);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.redes :is(a,button):hover{background:var(--blanco);color:var(--tinta)}}
+footer .idiomas{--capsula:transparent;border-color:rgba(255,255,255,.42)}footer .idiomas [aria-current]{color:var(--tinta)}footer .idiomas [aria-current]::before{background:var(--blanco)}
 footer nav a{font-size:var(--cta);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 78%/0 1px no-repeat;transition:background-size .4s}
 footer nav a:active,footer nav a:focus-visible{background-size:100% 1px}
 footer .base{border-top:1px solid rgba(255,255,255,.28);margin-top:clamp(32px,5vw,72px);padding-top:24px;display:grid;gap:6px;font-size:14px;line-height:1.5}
 footer .base p{max-width:none}
-@media (min-width:900px) and (orientation:landscape){
+@media (max-width:359px){footer nav{column-gap:16px}footer nav a{font-size:14.5px}}
+@media (min-width:700px) and (max-width:1023px),(min-width:700px) and (orientation:portrait){footer .arriba{display:grid;grid-template-columns:1fr auto;column-gap:40px}footer .marca{grid-area:1/1}footer nav{grid-area:1/2/3/3;margin:0;column-gap:44px}footer .idiomas{grid-area:2/1;justify-self:start;margin-top:26px}}
+@media (min-width:1024px) and (orientation:landscape){
   footer .arriba{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
-  footer .marca{grid-column:1/7}footer nav{grid-column:8/11}footer nav ul{margin:0}footer .idiomas{grid-column:11/13;justify-self:end;align-self:start}
+  footer .marca{grid-column:1/6}footer nav{grid-column:6/11;margin:0;gap:0 clamp(32px,4.4vw,150px)}footer .idiomas{grid-column:11/13;justify-self:end;align-self:start}
   footer .base{display:flex;justify-content:space-between}
   .momento{display:grid;grid-template-columns:40vw 60vw;align-items:center;padding:0}
   .momento .texto{padding:32px 32px 32px var(--m);order:-1}
@@ -621,10 +628,10 @@ footer .base p{max-width:none}
 
 <footer>
   <div class="arriba">
-    <div class="marca"><span class="logo"><img data-r="logo-blanco" alt="Anthony Vino Frizzante"></span><p class="lema">Celebra lo cotidiano.</p></div>
+    <div class="marca"><span class="logo"><img data-r="logo-blanco" alt="Anthony Vino Frizzante"></span><p class="lema">Celebra lo cotidiano.</p><div class="redes" role="group" aria-label="Redes sociales"><button type="button" data-red="Instagram" aria-label="Instagram, perfil pendiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 2h8.8A5.6 5.6 0 0 1 22 7.6v8.8a5.6 5.6 0 0 1-5.6 5.6H7.6A5.6 5.6 0 0 1 2 16.4V7.6A5.6 5.6 0 0 1 7.6 2zm0 1.9a3.7 3.7 0 0 0-3.7 3.7v8.8a3.7 3.7 0 0 0 3.7 3.7h8.8a3.7 3.7 0 0 0 3.7-3.7V7.6a3.7 3.7 0 0 0-3.7-3.7zM12 6.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2zm0 1.9a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" fill-rule="evenodd"/></svg></button><button type="button" data-red="Facebook" aria-label="Facebook, perfil pendiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 22v-8.2h2.8l.5-3.4h-3.3V8.3c0-1 .4-1.8 1.9-1.8h1.6V3.4C16.6 3.300 15.600 3.200 14.700 3.200c-2.700 0-4.500 1.700-4.500 4.700v2.500H7.100v3.400h3.100V22z"/></svg></button><button type="button" data-red="TikTok" aria-label="TikTok, perfil pendiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.500 3h-3.100v12.400a2.600 2.600 0 1 1-2.600-2.600c.3 0 .5 0 .8.100V9.700a5.700 5.700 0 1 0 4.900 5.700V9a7.300 7.300 0 0 0 4.300 1.400V7.300a4.300 4.300 0 0 1-3.200-1.500z"/></svg></button></div></div>
     <nav aria-label="Pie de página"><ul>
       <li><a href="#inicio">Inicio</a></li><li><a href="nuestros-vinos.html" data-destino="vinos">Nuestros vinos</a></li><li><a href="nuestro-origen.html" data-destino="origen">Nuestro origen</a></li><li><a href="contacto.html" data-destino="contacto">Contacto</a></li>
-    </ul><ul id="legales" hidden></ul></nav>
+    </ul><ul id="legales"><li><a href="politica-de-privacidad.html">Política de privacidad</a></li><li><a href="politica-de-cookies.html">Política de cookies</a></li><li><a href="terminos-y-condiciones.html">Términos y condiciones</a></li></ul></nav>
     <div class="idiomas" role="group" aria-label="Idioma"></div>
   </div>
   <div class="base"><p>Disfruta con responsabilidad. Solo para mayores de 18 años.</p><p>© Anthony. Todos los derechos reservados.</p></div>
@@ -739,9 +746,7 @@ const CONFIG = {
     { codigo: 'ES', nombre: 'Español', activo: true },
     { codigo: 'EN', nombre: 'Inglés', url: '' },
     { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ],
-  // Redes, privacidad, cookies y términos: añade { texto, url } solo con destinos verificados.
-  legales: []
+  ]
 };
 const MOMENTOS = [
   { id: 'sobremesa', control: 'Sobremesa', fondo: 'escena-sobremesa', piezas: [['mora-botella', 'h-mora', 'Botella de Anthony Mora']],
@@ -940,7 +945,7 @@ $$('.idiomas').forEach(g => {
   g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
   g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
 });
-if (CONFIG.legales.length) { const l = $('#legales'); l.hidden = false; CONFIG.legales.forEach(x => { const li = document.createElement('li'), a = document.createElement('a'); a.href = x.url; a.textContent = x.texto; li.append(a); l.append(li); }); }
+$$('[data-red]').forEach(b => b.onclick = () => { if (CONFIG.previsualizarDestinos) muestra(b.dataset.red, 'Perfil pendiente', b); }); // redes sin dirección todavía (fuente/legal/empresa.json)
 
 /* ───────── Menú ───────── */
 const menu = $('#menu'), abre = $('#abre'), sitio = $('#sitio');

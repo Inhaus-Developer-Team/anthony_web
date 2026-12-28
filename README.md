@@ -9,6 +9,7 @@ Sitio estático. No necesita instalación: se publica la carpeta tal como está 
 | Fichas de los 12 vinos | `vinos/mora.html`, `vinos/mora-bajo-en-azucar.html`, `vinos/fresa.html`, `vinos/frambuesa.html`, `vinos/sangria.html`, `vinos/durazno.html`, `vinos/manzana.html`, `vinos/blanco.html`, `vinos/rose.html`, `vinos/mango.html`, `vinos/fruit-punch.html`, `vinos/celebration.html` |
 | Nuestro origen | `nuestro-origen.html` |
 | Contacto | `contacto.html` |
+| Documentos legales | `politica-de-privacidad.html`, `politica-de-cookies.html`, `terminos-y-condiciones.html` |
 
 Las cuatro páginas principales llevan dentro sus imágenes, videos y tipografías. Las fichas comparten los archivos de `medios/`, así que `vinos/` y `medios/` deben publicarse juntas.
 
@@ -26,6 +27,10 @@ python3 fuente/construir.py
 - `presentaciones`: con `"ok": false` la presentación no se muestra. Con `"imagen": null` se muestra y conserva la foto de referencia.
 - `cata`, `servicio`: con `null`, su contenido no aparece y la página no deja huecos.
 - `sitio`: dirección pública del sitio (por ejemplo `https://dominio.com`). Hace falta para que la imagen aparezca al compartir un enlace en redes.
+
+## Datos de la empresa, redes y textos legales
+
+Los datos de la empresa y las direcciones de las redes están en `fuente/legal/empresa.json`; los textos, en los otros archivos de `fuente/legal/`. Un dato vacío no aparece en la página. Una red sin dirección muestra su icono y avisa que el perfil está pendiente. Los documentos legales no se ofrecen a los buscadores hasta que estén todos los datos y `revisado` sea `true`. Después de cambiarlos, ejecuta `python3 fuente/construir.py`.
 
 ## Originales
 

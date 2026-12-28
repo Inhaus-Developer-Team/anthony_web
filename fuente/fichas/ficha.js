@@ -14,8 +14,7 @@ const CONFIG = {
     { codigo: 'ES', nombre: 'Español', activo: true },
     { codigo: 'EN', nombre: 'Inglés', url: '' },
     { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ],
-  legales: []
+  ]
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
 const { p: P, otros: OTROS } = JSON.parse($('#datos').textContent);
