@@ -1,6 +1,6 @@
 {
  "_leeme": "Única fuente de datos de los vinos. La usan Nuestros vinos, las 12 fichas y Contacto. Después de editar: python3 fuente/construir.py. Las presentaciones con ok:false nunca se muestran. Si cata, servicio o alcohol son null, su contenido no aparece.",
- "sitio": "",
+ "sitio": "https://inhaus-developer-team.github.io/anthony_web",
  "productos": [
   {
    "id": "mora",
