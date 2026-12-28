@@ -63,7 +63,7 @@ if __name__=="__main__":
     E.append(("blanco","blanco-botella-750",1700,0,True))
     for p in sorted(glob.glob(A+"Latas/*.png")):
         k=re.search(r"lata-(.+)-250ml",p)[1]
-        if k!="durazno": E.append((p,f"{k}-lata-250",1500,0,False))
+        E.append((p,f"{k}-lata-250",1500,60 if k=="durazno" else 0,False)) # la foto de Durazno trae un velo casi transparente en el fondo
     s=lambda n:F+"secundaria/"+P+n+".webp";f=lambda n:F+P+n+".webp";q=lambda n:Q+n+".jpg"
     X=[(s("botella-mora-750ml-mano"),"mora-foto-1",None,1281,1),(s("mano-lata-mora-picnic"),"mora-foto-2",None,1281,1),(s("mujer-gafas-naranjas-lata-fresa"),"fresa-foto-1",None,1281,1),(s("mujer-sombrero-lata-fresa"),"frambuesa-foto-1",None,1281,1),(s("canasta-picnic-lata-uvas"),"sangria-foto-1",None,1281,1),(s("mano-botella-rose-750ml"),"rose-foto-1",None,1281,1),(s("amigas-dj-musica-terraza"),"celebration-foto-1",(.3,0,1,1),1400,1),
        (q("copa-mora"),"mora-frio",(0,.22,1,1),1080,1),(q("botella-gotas-roja"),"fresa-frio",None,1080,1),(q("frambuesa-espuma"),"frambuesa-frio",(.2,0,.78,1),1100,1),(q("copa-servida"),"sangria-frio",(0,.08,1,1),1080,1),(q("burbujas-ambar"),"durazno-frio",(0,.55,1,1),1080,1),(q("rose-gotas"),"rose-frio",(.14,0,.78,1),1200,1.04),(q("botella-gotas-rosada"),"fruit-punch-frio",(.19,0,.8,1),1200,1.08),(q("espuma-verde"),"manzana-frio",(0,.54,1,1),1080,1),(q("gotas-verde"),"blanco-frio",(0,0,1,.55),1080,1),(q("mango-mesa"),"mango-frio",(0,0,1,1),1080,1),(q("espuma-verde"),"celebration-vino",(.0,.0,1,.46),1080,1)]

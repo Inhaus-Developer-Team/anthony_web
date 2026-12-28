@@ -36,7 +36,7 @@
    "titulo": ["Mora", "light"],
    "descripcion": "El sabor de la mora, en su versión baja en azúcar.",
    "categoria": "frizzante",
-   "filtros": [],
+   "filtros": ["latas"],
    "alcohol": 5,
    "presentaciones": [
     {"formato": "lata", "ml": 250, "ok": true, "imagen": "mora-light-lata-250"}
@@ -44,7 +44,7 @@
    "fotos": {"lata": "l-mora-light"},
    "color": {"principal": "#25799C", "fondo": "#D0E5EE", "luz": "#E7F3F7", "fuerte": "#B7D9E6", "contraste": "#1C1A34", "vino": "#3A0A1E", "sobreVino": "#FFFFFF"},
    "cata": null,
-   "servicio": null,
+   "servicio": {"rango": "8–10", "texto": "Sírvelo bien frío, entre 8 y 10 °C."},
    "sensorial": null,
    "galeria": [],
    "momento": {"titulo": ["Una tarde", "en la terraza"], "texto": "Dos sillas al sol, algo para picar y tiempo para ponerse al día.", "imagen": "momento-mora-light", "alt": "Un grupo de amigas pasa la tarde en una terraza abierta al jardín", "lado": "abajo-izquierda", "foco": "50% 50%"},
@@ -110,7 +110,7 @@
    "descripcion": "Naranja y fresa con un fondo de frutos del bosque.",
    "categoria": "frizzante",
    "filtros": ["botellas", "latas"],
-   "alcohol": 7,
+   "alcohol": 8,
    "presentaciones": [
     {"formato": "botella", "ml": 750, "ok": true, "imagen": "sangria-botella-750"},
     {"formato": "lata", "ml": 250, "ok": true, "imagen": "sangria-lata-250"}
@@ -134,12 +134,12 @@
    "titulo": ["Durazno"],
    "descripcion": "Durazno fresco con un punto de acidez que equilibra el dulzor.",
    "categoria": "frizzante",
-   "filtros": ["botellas"],
+   "filtros": ["botellas", "latas"],
    "alcohol": 5,
    "presentaciones": [
     {"formato": "botella", "ml": 750, "ok": true, "imagen": "durazno-botella-750"},
     {"formato": "botella", "ml": 1500, "ok": true, "imagen": "durazno-botella-1500"},
-    {"formato": "lata", "ml": 250, "ok": false}
+    {"formato": "lata", "ml": 250, "ok": true, "imagen": "durazno-lata-250"}
    ],
    "fotos": {"botella": "b-durazno", "lata": "l-durazno"},
    "color": {"principal": "#A94A1C", "fondo": "#FACFB1", "luz": "#FEE4D2", "fuerte": "#F6B98F", "contraste": "#1C1A34", "vino": "#FA7A35", "sobreVino": "#1C1A34"},
@@ -161,8 +161,7 @@
    "filtros": ["botellas"],
    "alcohol": 5,
    "presentaciones": [
-    {"formato": "botella", "ml": 750, "ok": true, "imagen": "manzana-botella-750"},
-    {"formato": "botella", "ml": 1500, "ok": true, "imagen": null}
+    {"formato": "botella", "ml": 750, "ok": true, "imagen": "manzana-botella-750"}
    ],
    "fotos": {"botella": "b-manzana"},
    "color": {"principal": "#4C6B2A", "fondo": "#D6E2B9", "luz": "#E9F0D6", "fuerte": "#C4D59B", "contraste": "#1C1A34", "vino": "#D3DC92", "sobreVino": "#1C1A34"},
