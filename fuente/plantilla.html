@@ -242,7 +242,7 @@ header.claro .idiomas,#menu .idiomas{--capsula:#343238;border-color:transparent}
 
 /* 01.05 Pie: el cierre se levanta y lo descubre */
 main{position:relative;z-index:1}
-@media (min-height:700px) and (prefers-reduced-motion:no-preference){footer{position:sticky;bottom:0}}
+@media (min-width:700px) and (min-height:760px) and (prefers-reduced-motion:no-preference){footer{position:sticky;bottom:0}}
 footer{box-shadow:0 -2px 0 var(--tinta);background:var(--tinta);color:var(--blanco);padding:clamp(64px,8vw,120px) var(--m) 36px}
 footer .logo{width:clamp(190px,24vw,340px)}
 footer .lema{font:300 clamp(26px,2.6vw,38px)/1.15 var(--titulares);margin-top:26px}
@@ -256,11 +256,17 @@ footer nav a{font-size:var(--cta);display:inline-flex;align-items:center;min-hei
 footer nav a:active,footer nav a:focus-visible{background-size:100% 1px}
 footer .base{border-top:1px solid rgba(255,255,255,.28);margin-top:clamp(32px,5vw,72px);padding-top:24px;display:grid;gap:6px;font-size:14px;line-height:1.5}
 footer .base p{max-width:none}
+footer nav.catalogo{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;justify-content:stretch;margin:clamp(30px,3.4vw,52px) 0 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.28)}
+.catalogo p{font-size:14px;line-height:1.4;color:rgba(255,255,255,.74);max-width:none;margin-bottom:4px}
+.catalogo ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
+.catalogo [aria-current]{background-size:100% 1px}
+footer .base{margin-top:clamp(26px,2.8vw,44px)}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){footer .catalogo a{min-height:36px}}
 @media (max-width:359px){footer nav{column-gap:16px}footer nav a{font-size:14.5px}}
-@media (min-width:700px) and (max-width:1023px),(min-width:700px) and (orientation:portrait){footer .arriba{display:grid;grid-template-columns:1fr auto;column-gap:40px}footer .marca{grid-area:1/1}footer nav{grid-area:1/2/3/3;margin:0;column-gap:44px}footer .idiomas{grid-area:2/1;justify-self:start;margin-top:26px}}
+@media (min-width:700px) and (max-width:1023px),(min-width:700px) and (orientation:portrait){footer .arriba{display:grid;grid-template-columns:1fr auto;column-gap:40px}footer .marca{grid-area:1/1}footer .arriba nav{grid-area:1/2/3/3;margin:0;column-gap:44px}.catalogo .sabores ul{grid-template-columns:repeat(6,auto);justify-content:space-between}.catalogo .formatos ul{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:44px}footer .idiomas{grid-area:2/1;justify-self:start;margin-top:26px}}
 @media (min-width:1024px) and (orientation:landscape){
   footer .arriba{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
-  footer .marca{grid-column:1/6}footer nav{grid-column:6/11;margin:0;gap:0 clamp(32px,4.4vw,150px)}footer .idiomas{grid-column:11/13;justify-self:end;align-self:start}
+  footer .marca{grid-column:1/6}footer .arriba nav{grid-column:6/11;margin:0;gap:0 clamp(32px,4.4vw,150px)}footer nav.catalogo{grid-template-columns:repeat(12,1fr);gap:0 24px}.catalogo .formatos{grid-column:1/6}.catalogo .formatos ul{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(24px,3vw,90px)}.catalogo .sabores{grid-column:6/13}.catalogo .sabores ul{grid-template-columns:repeat(4,minmax(0,1fr))}footer .idiomas{grid-column:11/13;justify-self:end;align-self:start}
   footer .base{display:flex;justify-content:space-between}
   .momento{display:grid;grid-template-columns:40vw 60vw;align-items:center;padding:0}
   .momento .texto{padding:32px 32px 32px var(--m);order:-1}
@@ -624,6 +630,7 @@ footer .base p{max-width:none}
     </ul><ul id="legales"><li><a href="@/politica-de-privacidad.html">Política de privacidad</a></li><li><a href="@/politica-de-cookies.html">Política de cookies</a></li><li><a href="@/terminos-y-condiciones.html">Términos y condiciones</a></li></ul></nav>
     <div class="idiomas" role="group" aria-label="Idioma"></div>
   </div>
+  {{CATALOGO}}
   <div class="base"><p>Disfruta con responsabilidad. Solo para mayores de 18 años.</p><p>© Anthony. Todos los derechos reservados.</p></div>
 </footer>
 </div>
@@ -1228,7 +1235,7 @@ addEventListener('resize', () => { if (innerWidth !== ancho) reelige.restart(tru
 }
 
 mm.add('(prefers-reduced-motion:no-preference)', () => {
-  gsap.fromTo('footer .arriba', { y: 70 }, { y: 0, ease: 'none', scrollTrigger: { trigger: '#cierre', start: 'bottom bottom', end: () => '+=' + $('footer').offsetHeight, scrub: true } });
+  gsap.fromTo('footer .arriba,footer .catalogo', { y: 70 }, { y: 0, ease: 'none', scrollTrigger: { trigger: '#cierre', start: 'bottom bottom', end: () => '+=' + $('footer').offsetHeight, scrub: true } });
 });
 /* Con teclado o lector de pantalla, el escenario acompaña al foco */
 document.addEventListener('focusin', ev => {

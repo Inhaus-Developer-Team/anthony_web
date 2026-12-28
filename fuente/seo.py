@@ -25,6 +25,11 @@ def redes(): # con dirección es un enlace; sin ella, un botón que avisa que el
         g=f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONOS[x["id"]]}</svg>'
         o+=f'<a href="{esc(x["url"])}" target="_blank" rel="noopener" aria-label="Anthony en {x["nombre"]}">{g}</a>' if x["url"] else f'<button type="button" data-red="{x["nombre"]}" aria-label="{x["nombre"]}, perfil pendiente">{g}</button>'
     return f'<div class="redes" role="group" aria-label="Redes sociales">{o}</div>' if o else ""
+def catalogo(): # los vinos en el pie, desde productos.json: presentaciones (los filtros de la colección) y sabores
+    P=json.load(open(os.path.dirname(os.path.abspath(__file__))+"/productos.json",encoding="utf-8"))["productos"]
+    li=lambda u,n:f'<li><a href="@/{u}">{esc(n)}</a></li>';v=lambda c:"".join(li(f'vinos/{p["slug"]}.html',p["nombre"]) for p in P if (p["categoria"]=="celebration")==c)
+    f="".join(li(f"nuestros-vinos.html?formato={k}#coleccion",n) for k,n in (("botellas","Botellas"),("latas","Latas")))+v(True)
+    return f'<nav class="catalogo" aria-label="Vinos"><div class="formatos"><p id="pie-f">Presentaciones</p><ul aria-labelledby="pie-f">{f}</ul></div><div class="sabores"><p id="pie-s">Sabores</p><ul aria-labelledby="pie-s">{v(False)}</ul></div></nav>'
 def documento(k): # texto con los datos de la empresa que ya existan; los que faltan no dejan huecos
     E=EMPRESA;t=open(os.path.dirname(os.path.abspath(__file__))+f"/legal/{k}.html",encoding="utf-8").read().strip()
     q="Este sitio pertenece a Anthony Vino Frizzante"

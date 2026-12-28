@@ -18,7 +18,7 @@ def d(k): # medidas de cada imagen, para reservar su sitio antes de que cargue
     p=next(iter(glob.glob(R+k+".webp")),None);return ' data-d="%dx%d"'%Image.open(p).size if p else ""
 s=lambda k:f'<script type="text/plain" id="r-{k}" data-t="{r[k][0]}"{d(k)}>{r[k][1]}</script>'
 import seo
-h=open(H+"/plantilla.html",encoding="utf-8").read().replace("{{REDES}}",seo.redes())
+h=open(H+"/plantilla.html",encoding="utf-8").read().replace("{{REDES}}",seo.redes()).replace("{{CATALOGO}}",seo.catalogo())
 h=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(p for p in (H+"/marca/"+m[1],) if os.path.exists(p))),h).replace("{{VENDOR}}","\n".join(open(H+f"/vendor/{n}.min.js",encoding="utf-8").read() for n in ("gsap","ScrollTrigger","Flip"))).replace("{{RECURSOS}}","\n".join(s(k) for k in r if not k.startswith("video-"))).replace("{{VIDEOS}}","\n".join(s(k) for k in r if k.startswith("video-")))
 S=H+"/../";os.makedirs(S+"medios/sitio",exist_ok=True)
 for k in ("frizzante","espumante"): shutil.copy(L+f"sello-{k}.svg",S+"medios/sitio/")
@@ -44,7 +44,7 @@ c=cambia(c,'<a class="ruta" data-destino="vinos">','<a class="ruta" data-destino
 c=cambia(c,"origen:   { titulo: 'Nuestro origen', url: '' }","origen:   { titulo: 'Nuestro origen', url: 'nuestro-origen.html' }")
 publica("index.html",c)
 # --- Nuestros vinos: hereda del Home estilos, cabecera, menú, acceso y pie
-p=open(H+"/plantilla.html",encoding="utf-8").read().replace("{{REDES}}",seo.redes())
+p=open(H+"/plantilla.html",encoding="utf-8").read().replace("{{REDES}}",seo.redes()).replace("{{CATALOGO}}",seo.catalogo())
 def tramo(a,b): i=p.index(a);return p[i:p.index(b,i)]
 css=tramo("/* Tipografía.","/* 01.01 Portada */")+"@keyframes sube{from{transform:translateY(108%)}}\n@keyframes aparece{from{opacity:0;transform:translateY(10px)}}\n"+tramo(".estudio{position",".ventana>img")+tramo("/* 01.05 Pie",".momento{display:grid;grid-template-columns:40vw")+"}\n"+tramo("/* Acceso */","/* Teléfono en horizontal")+tramo("/* Menú y acceso para una mano","/* Panel de ensayo */")+tramo("/* Ultrawide","/* Escenas fijadas")+tramo("@media (prefers-reduced-motion:reduce){*,","</style>")
 est=tramo('<div class="estudio" aria-hidden="true">','<img id="vinedo"').strip()
