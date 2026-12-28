@@ -320,21 +320,17 @@ html:not(.cine) .vino-d{display:none}
 .cine #copa{margin-top:-100svh;height:290svh;pointer-events:none}
 .cine .nota{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4svh,46px);padding:84px 0 40px var(--m);width:67vw;visibility:hidden}
 
-/* 03.04 La ficha del catálogo: sello y datos, notas de cata y un plano detalle del envase que sale del encuadre */
-#servir{position:relative;z-index:4;display:grid;grid-template-columns:clamp(136px,12.5vw,290px) minmax(0,1fr) 41vw;column-gap:clamp(24px,3.4vw,80px);min-height:min(100svh,64vw);padding:clamp(64px,11svh,150px) 0 clamp(56px,9svh,130px) var(--m);background:var(--calido);overflow:hidden;isolation:isolate}
-.tec{align-self:center;display:grid;gap:clamp(22px,4svh,52px)}
-.sello{display:block;width:clamp(104px,8.6vw,200px);height:auto;margin-left:-6px}
-.tec dl{margin:0;display:grid;gap:clamp(16px,2.8svh,36px)}
-.tec dl svg{display:block;width:clamp(54px,4.2vw,92px);aspect-ratio:64/60;margin-bottom:8px}
-symbol .c{fill:var(--fondo)}symbol .t{fill:none;stroke:#1C1A34;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}symbol .b{fill:#fff;stroke:#1C1A34;stroke-width:1.5}symbol .g{fill:var(--luz);stroke:var(--acento);stroke-width:1.4}symbol .r{fill:none;stroke:var(--acento);stroke-width:1.2;stroke-linecap:round}symbol .n{stroke:var(--acento);stroke-width:2.4;stroke-linecap:round}symbol .p{fill:var(--acento)}
-.tec dt{font-size:clamp(15px,1.06vw,24px);line-height:1.25;font-weight:600;color:var(--acento);max-width:8.5em}
-.tec dd{margin:0;font-size:clamp(16px,1.12vw,25px);line-height:1.4;font-feature-settings:"tnum"}.tec dt+dd{margin-top:3px}
+/* 03.04 Notas de cata y recomendación del catálogo, el sello al cierre y un plano detalle del envase que sale del encuadre */
+#servir{position:relative;z-index:4;display:grid;grid-template-columns:46vw;min-height:min(100svh,64vw);padding:clamp(64px,11svh,150px) 0 clamp(56px,9svh,130px) var(--m);background:var(--calido);overflow:hidden;isolation:isolate}
 .frio{align-self:center;position:relative;z-index:1}
-#servir h2{font-size:clamp(38px,min(4.2vw,8svh),104px)}
+#servir h2{font-size:clamp(42px,min(5.6vw,10.5svh),150px)}
 .alc{margin-top:.5em;font-weight:600;font-size:clamp(17px,1.24vw,28px)}
-.notas{margin-top:clamp(14px,2.4svh,32px);max-width:32em;font-size:clamp(17px,1.24vw,28px);line-height:1.5}.notas p+p{margin-top:.8em}
-#servir h3{margin-top:clamp(24px,4.4svh,58px);font:600 clamp(17px,1.24vw,28px)/1.3 var(--lectura);letter-spacing:0;color:var(--acento)}
-.grados{max-width:none;white-space:nowrap;font:300 min(9.6vw,19svh)/.98 var(--titulares);letter-spacing:-.025em;margin:.06em 0 .05em -.03em;color:var(--acento)}
+.notas{margin-top:clamp(14px,2.4svh,32px);max-width:33em;font-size:clamp(17px,1.32vw,30px);line-height:1.5}.notas p+p{margin-top:.8em}
+/* El sello firma la nota, a la altura de la temperatura */
+.consumo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(20px,3vw,70px);margin-top:clamp(26px,5svh,66px);max-width:44vw}
+.sello{display:block;grid-column:2;width:clamp(112px,min(12vw,22svh),280px);height:auto}
+#servir h3{font:600 clamp(17px,1.24vw,28px)/1.3 var(--lectura);letter-spacing:0;color:var(--acento)}
+.grados{max-width:none;white-space:nowrap;font:300 min(11vw,21svh)/.98 var(--titulares);letter-spacing:-.025em;margin:.06em 0 .05em -.03em;color:var(--acento)}
 .grados small{font-size:.42em;letter-spacing:0;vertical-align:.98em;margin-left:.12em;line-height:0}
 .reco{font-size:clamp(17px,1.24vw,28px);line-height:1.5;max-width:28em}
 .detalle{position:absolute;z-index:-1;right:0;top:0;bottom:0;width:43vw;container-type:size}
@@ -346,6 +342,8 @@ symbol .c{fill:var(--fondo)}symbol .t{fill:none;stroke:#1C1A34;stroke-width:1.7;
 .pz-m{--al:calc(var(--H)*.54);left:calc(20cqw - var(--al)*var(--a)/2);bottom:-9cqh}
 .uno .pz-b{--H:min(178cqh,232cqw);left:calc(49cqw - var(--al)*var(--a)/2);bottom:-20cqh}
 .uno .pz-l{--al:min(118cqh,158cqw);left:calc(40cqw - var(--al)*var(--a)/2);bottom:-14cqh}
+
+@media (orientation:landscape) and (max-width:899px){.consumo{gap:14px}.sello{width:88px}#servir .grados{font-size:9vw}}
 
 /* 03.05 Un momento: una sola fotografía, el texto vive en su espacio libre */
 #momento{position:relative;z-index:4;height:min(100svh,64vw);min-height:480px;overflow:hidden;background:#1d1c18;color:var(--blanco);isolation:isolate}
@@ -402,14 +400,13 @@ footer{position:relative;z-index:4}
   .tomas{display:contents}
   #servir{display:flex;flex-direction:column;gap:clamp(34px,5svh,60px);min-height:0;padding:clamp(56px,9svh,110px) 0 0}
   .frio{align-self:stretch;margin:0 var(--m)}.notas,.reco{font-size:clamp(17px,2.4vw,22px)}#servir h3,.alc{font-size:clamp(17px,2.4vw,22px)}
-  .tec{order:1;align-self:stretch;margin:0 var(--m);gap:0}.sello{position:absolute;right:calc(var(--m) - 6px);top:clamp(44px,7.4svh,96px);width:clamp(84px,23vw,150px)}
-  .tec dl{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.tec dl svg{width:clamp(56px,15vw,84px)}.tec dt{font-size:clamp(15px,2.1vw,20px)}.tec dd{font-size:clamp(16px,2.2vw,21px)}
-  .detalle{order:2;position:relative;width:100%;height:min(118vw,82svh);margin-top:-6px;overflow:hidden}
+  .frio{position:static}.consumo{display:block;max-width:none}.sello{position:absolute;right:calc(var(--m) - 6px);top:clamp(44px,7.4svh,96px);width:clamp(70px,22vw,150px)}
+  .detalle{position:relative;width:100%;height:min(118vw,82svh);margin-top:-6px;overflow:hidden}
   .pz{--H:min(150cqh,176cqw)}.uno .pz-b{--H:min(170cqh,198cqw)}.uno .pz-l{--al:min(122cqh,150cqw)}
   .grados{font-size:min(29vw,24svh)}
   .grados.larga{font-size:min(24.6vw,24svh)}
   .cata{font-size:clamp(33px,9.1vw,78px);line-height:1.12}
-  #copa h2{font-size:clamp(30px,7.8vw,56px)}#servir h2{font-size:clamp(36px,10vw,72px);max-width:calc(100% - 26vw)}
+  #copa h2{font-size:clamp(30px,7.8vw,56px)}#servir h2{font-size:clamp(28px,9.6vw,72px);max-width:calc(100% - 26vw)}
   #momento{height:min(92svh,165vw);--ly:100%!important;--lx:30%!important}
   #momento::after{background:linear-gradient(0deg,rgba(16,14,20,.8),rgba(16,14,20,.56) 34%,transparent 62%)}
   .escena img{object-position:50% 40%}

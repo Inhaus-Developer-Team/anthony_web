@@ -142,18 +142,17 @@ for p in VINOS:
         t=esc(p["cata"]["texto"])
         for q in p["cata"]["claves"]: t=t.replace(q,f"<b>{q}</b>",1)
         cop=f'<section id="copa" aria-labelledby="t3"><div class="fondo-v" aria-hidden="true">{liq}</div><div class="nota"><h2 id="t3"><span class="lin"><i>En la copa</i></span></h2><p class="cata">{t}</p></div></section>\n'
-    # La ficha del catálogo: sello, presentaciones y temperatura; notas de cata y recomendación; plano detalle del envase
-    esp=p["categoria"]=="celebration";cat=p.get("catalogo");dat=""
-    for fo_,ic,no in (("botella","i-botella","Botella de vidrio"),("lata","i-lata","Lata")):
-        ms=[x["ml"] for x in F_ if x["formato"]==fo_]
-        if ms: dat+=f'<div><svg aria-hidden="true"><use href="#{ic}"/></svg><dt>{no}</dt>'+"".join(f"<dd>{num(m_)} ml</dd>" for m_ in ms)+"</div>"
-    if p["servicio"]: dat+=f'<div><svg aria-hidden="true"><use href="#i-frio"/></svg><dt>Temperatura de consumo</dt><dd>{p["servicio"]["rango"]} °C</dd></div>'
+    # Notas de cata y recomendación del catálogo, con el sello al cierre, y plano detalle del envase. Las presentaciones ya se eligen arriba: aquí no se repiten
+    esp=p["categoria"]=="celebration";cat=p.get("catalogo");sv=p["servicio"]
+    sello=f'<img class="sello" src="../medios/sitio/sello-{"espumante" if esp else "frizzante"}.svg" width="323" height="284" alt="{"Vino espumante" if esp else "Vino frizzante"}" loading="lazy" decoding="async">'
     alc=f'<p class="alc">Alc. {p["alcohol"]} % (vol.)</p>' if p["alcohol"] else ""
-    if cat: tx='<h2 id="t4"><span class="lin"><i>Notas de cata</i></span></h2>'+alc+'<div class="notas">'+"".join(f"<p>{esc(q)}</p>" for q in cat["notas"])+f'</div><h3>Recomendación de consumo</h3><p class="grados{" larga" if len(p["servicio"]["rango"])>4 else ""}" aria-hidden="true">{p["servicio"]["rango"]}<small>°C</small></p><div class="reco">'+"".join(f"<p>{esc(q)}</p>" for q in cat["recomendacion"])+"</div>"
-    else: tx=f'<h2 id="t4"><span class="lin"><i>{nom}</i></span></h2>'+alc+f'<div class="notas"><p>{esc(p["descripcion"])}</p></div>'+(f'<h3>Recomendación de consumo</h3><p class="grados" aria-hidden="true">{p["servicio"]["rango"]}<small>°C</small></p><div class="reco"><p>{esc(p["servicio"]["texto"])}</p></div>' if p["servicio"] else "")
+    rec=(cat["recomendacion"] if cat else [sv["texto"]]) if sv else []
+    tx=f'<h2 id="t4"><span class="lin"><i>{"Notas de cata" if cat else nom}</i></span></h2>'+alc+'<div class="notas">'+"".join(f"<p>{esc(q)}</p>" for q in (cat["notas"] if cat else [p["descripcion"]]))+'</div><div class="consumo">'
+    if sv: tx+=f'<div><h3>Recomendación de consumo</h3><p class="grados{" larga" if len(sv["rango"])>4 else ""}">{sv["rango"]}<small>°C</small></p><div class="reco">'+"".join(f"<p>{esc(q)}</p>" for q in rec)+"</div></div>"
+    tx+=sello+"</div>"
     pz=[next((x for x in con if CLAVE(x)==k_),None) for k_ in ("lata-250","botella-187-5","botella-750")];pz=[x for x in pz if x]
     det="".join(f'<span class="pz {"pz-b" if x["formato"]=="botella" and x["ml"]==750 else "pz-l" if x["formato"]=="lata" else "pz-m"}" style="--a:{med(x["imagen"]+"-d")[0]/med(x["imagen"]+"-d")[1]:.4f}">'+fig(x["imagen"]+"-d",f"Plano detalle de {tit} en {NOM[x['formato']].lower()} de {num(x['ml'])} ml",' loading="lazy"')+"</span>" for x in pz)
-    ser=f'<section id="servir" aria-labelledby="t4"><div class="tec"><img class="sello" src="../medios/sitio/sello-{"espumante" if esp else "frizzante"}.svg" width="323" height="284" alt="{"Vino espumante" if esp else "Vino frizzante"}" loading="lazy" decoding="async"><dl>{dat}</dl></div><div class="frio">{tx}</div><div class="detalle{" uno" if len(pz)==1 else ""}">{det}</div></section>\n'
+    ser=f'<section id="servir" aria-labelledby="t4"><div class="frio">{tx}</div><div class="detalle{" uno" if len(pz)==1 else ""}">{det}</div></section>\n'
     m=p["momento"];w,h=med(m["imagen"]);mo=f'<section id="momento"{" class="+chr(34)+"una"+chr(34) if m.get("una") else ""} data-l="{m["lado"]}" style="--foco:{m["foco"]};--em3:{em(m["titulo"])}" aria-labelledby="t6"><div class="escena"><picture><source media="(orientation:portrait)" srcset="../medios/vinos/{m["imagen"]}-v.webp"><img src="../medios/vinos/{m["imagen"]}.webp" width="{w}" height="{h}" alt="{esc(m["alt"])}" loading="lazy" decoding="async"></picture></div><div class="verso"><h2>Un momento para cada vino</h2><h3 id="t6">'+"".join(f'<span class="lin"><i>{esc(l)} </i></span>' for l in m["titulo"])+f'</h3><p class="lee">{esc(m["texto"])}</p></div></section>\n'
     re_="";ot=[]
     for i in p["relacionados"]:
