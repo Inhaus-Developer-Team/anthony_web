@@ -471,7 +471,8 @@ main{background:var(--calido);overflow-x:clip}
 /* 02.04 La mesa sigue puesta: una sola escena a todo el ancho; el texto vive en el jardín, lejos de los rostros */
 .doble{position:relative;grid-column:1/-1;margin:clamp(14px,2vw,36px) calc(-1*var(--m));height:min(100svh,51vw);min-height:360px;overflow:hidden;background:#1d1c12;color:var(--blanco);isolation:isolate}
 .escena{position:absolute;inset:0;overflow:hidden}
-.escena img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:0 24%}
+.escena img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:center 25%;transition:opacity .48s var(--curva)}
+.doble[data-k=botellas] .escena img,.doble[data-k=latas] .escena img{object-position:center}
 .escena .alta{display:none}
 .escena::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(18,20,10,.6),rgba(18,20,10,.46) 34%,transparent 58%),linear-gradient(0deg,rgba(18,20,10,.34),transparent 46%)}
 .velo{position:absolute;z-index:1;left:0;right:0;top:0;height:150%;background:linear-gradient(0deg,transparent,#1d1c12 33%);transform:translateY(-101%);pointer-events:none}
@@ -480,7 +481,7 @@ main{background:var(--calido);overflow-x:clip}
 .doble .verso p{margin-top:clamp(12px,2.6svh,32px);max-width:25em}
 @media (orientation:portrait){
   .doble{height:172vw;max-height:none}
-  .escena .ancha{display:none}.escena .alta{display:block;top:-2%;height:104%;object-position:50% 0}
+  .escena .ancha{display:none}.escena .alta{display:block;top:-2%;height:104%;object-position:center 25%}
   .escena::after{background:linear-gradient(0deg,rgba(18,16,10,.62),rgba(18,16,10,.4) 34%,transparent 52%)}
   .doble .verso{left:var(--m);bottom:clamp(30px,8vw,80px)}
   .doble h2{font-size:min(16.6*var(--v),150px)}
@@ -670,6 +671,10 @@ footer{position:relative}
 <script type="text/plain" id="r-l-sangria" data-t="image/webp" data-d="345x960" data-u="medios/sitio/l-sangria.webp?v=52c165"></script>
 <script type="text/plain" id="r-mesa-alta" data-t="image/jpeg" data-d="1080x1860" data-u="medios/sitio/mesa-alta.jpg?v=4c921d"></script>
 <script type="text/plain" id="r-mesa-ancha" data-t="image/jpeg" data-d="1920x1060" data-u="medios/sitio/mesa-ancha.jpg?v=e338da"></script>
+<script type="text/plain" id="r-mesa-todos" data-t="image/webp" data-d="1920x1281" data-u="medios/sitio/mesa-todos.webp"></script>
+<script type="text/plain" id="r-mesa-botellas" data-t="image/webp" data-d="1281x1920" data-u="medios/sitio/mesa-botellas.webp"></script>
+<script type="text/plain" id="r-mesa-latas" data-t="image/webp" data-d="1281x1920" data-u="medios/sitio/mesa-latas.webp"></script>
+<script type="text/plain" id="r-mesa-celebration" data-t="image/webp" data-d="1920x1281" data-u="medios/sitio/mesa-celebration.webp"></script>
 <script type="text/plain" id="r-acceso-lago" data-t="image/jpeg" data-d="2360x1281" data-u="medios/sitio/acceso-lago.jpg?v=d974db"></script>
 <script type="text/plain" id="r-menu-inicio" data-t="image/jpeg" data-d="1000x1500" data-u="medios/sitio/menu-inicio.jpg?v=e00244"></script>
 <script type="text/plain" id="r-menu-vinos" data-t="image/jpeg" data-d="1000x1296" data-u="medios/sitio/menu-vinos.jpg?v=efce81"></script>
@@ -712,6 +717,7 @@ const PRODUCTOS = [
 ];
 const RAIZ = '';
 const FILTROS = [['todos', 'Todos'], ['botellas', 'Botellas'], ['latas', 'Latas'], ['celebration', 'Celebration']];
+const MESA_FONDOS = { todos: 'mesa-todos', botellas: 'mesa-botellas', latas: 'mesa-latas', celebration: 'mesa-celebration' };
 /* Portada: qué vinos posan, a qué altura (fracción de la mora) y en qué pantallas */
 const PORTADA = [['mango', 'b-mango', .86, 'solo-pano'], ['celebration', 'b-celebration', .93], ['manzana', 'b-manzana', .88, 'solo-ancha'], ['durazno', 'b-durazno', .92], ['mora', 'b-mora', 1], ['lata', 'l-mora-light', .56], ['fresa', 'b-fresa', .95]];
 const FRISO = [['mora', 1], ['frambuesa', 0], ['fresa', 0], ['rose', 1], ['durazno', 1], ['mango', 0], ['blanco', 0], ['manzana', 1], ['celebration', 0]];
@@ -750,7 +756,7 @@ const tarjeta = p => `<article class="vino" id="v-${p.id}" data-id="${p.id}">
   <div class="dato"><h3><small>Anthony </small><span>${p.nombre}</span></h3><p class="cata">${p.descripcion}</p><p class="ficha">${formatos(p)}<span class="vol">${p.alcohol} % vol.</span></p><span class="accion" aria-hidden="true"><span>Ver vino</span>${flecha}</span></div>
   <a href="${p.ficha}" data-ficha="${p.id}" aria-label="Ver Anthony ${p.nombre}"></a>
 </article>`;
-const MESA = `<section class="doble" id="mesa" aria-labelledby="t3"><div class="escena">${['ancha', 'alta'].map(k => img('mesa-' + k, 'Dos amigas conversan con copas de vino al caer la tarde').replace('<img', `<img class="${k}"`)).join('')}</div><div class="velo" aria-hidden="true"></div>
+const MESA = `<section class="doble" id="mesa" aria-labelledby="t3"><div class="escena">${['ancha', 'alta'].map(k => img('mesa-todos', 'Dos amigas conversan con copas de vino al caer la tarde').replace('<img', `<img class="${k}"`)).join('')}</div><div class="velo" aria-hidden="true"></div>
   <div class="verso"><h2 id="t3"><span class="lin"><i>La mesa </i></span><span class="lin"><i>sigue puesta</i></span></h2><p class="lee">Se fue el sol, alguien cambió la música y la conversación encontró otro tema. A eso le llamamos dolce far niente.</p></div></section>`;
 const malla = $('#malla'), barra = $('#barra'); malla.innerHTML = PRODUCTOS.map(tarjeta).join('') + MESA;
 document.head.append(Object.assign(document.createElement('style'), { textContent: PRODUCTOS.map(p => `.vino[data-id=${p.id}]{--fondo:${p.color.fondo};--luz:${p.color.luz};--fuerte:${p.color.fuerte};--acento:${p.color.principal};color:${p.color.contraste}}`).join('') }));
@@ -795,6 +801,25 @@ function coloca(k) { // qué vinos se ven y con qué envase; las columnas las de
     c.classList.toggle('fila-entera', ancha.matches && k !== 'celebration' && i === ids.length - 1 && i % 3 === 0);
   });
   mesa.style.order = k === 'todos' ? 6 : 50;
+  mesa.dataset.k = k;
+  const mf = MESA_FONDOS[k] || MESA_FONDOS.todos, uMesa = url(mf);
+  if (uMesa) {
+    const posMesa = (k === 'botellas' || k === 'latas') ? 'center' : 'center 25%';
+    mesa.querySelectorAll('.escena img').forEach(i => {
+      i.dataset.r = mf;
+      if (i.getAttribute('src') !== uMesa) {
+        if (i.getAttribute('src') && !quieto.matches) {
+          i.style.opacity = '0';
+          requestAnimationFrame(() => { i.src = uMesa; i.style.objectPosition = posMesa; requestAnimationFrame(() => { i.style.opacity = ''; }); });
+        } else {
+          i.src = uMesa;
+          i.style.objectPosition = posMesa;
+        }
+      } else {
+        i.style.objectPosition = posMesa;
+      }
+    });
+  }
 }
 const RENGLON = / (der|fila-entera|media)/g;
 const cima = () => Math.round(scrollY + malla.getBoundingClientRect().top - barra.offsetHeight);
