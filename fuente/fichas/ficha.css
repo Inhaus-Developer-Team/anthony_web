@@ -107,7 +107,7 @@ html:not(.cine) .vino-d{display:none}
 .cine .reposo #servir{position:sticky;top:0}
 .heroe.vacia{background:none;pointer-events:none}.vacia>:not(.vino-d,.tomas,.duo),.vacia .mando{visibility:hidden}
 @media (orientation:portrait){
-  .heroe,#copa{--dh:var(--dv,min(38svh,140vw));--sb:7.5svh}.cine .heroe{--mas:100px}.cine .heroe>.duo{bottom:var(--sb)}.duo{left:50%}
+  .heroe,#copa{--dh:var(--dv,min(38svh,140vw));--sb:6svh}.cine .heroe{--mas:100px}.cine .heroe>.duo{bottom:var(--sb)}.duo{left:50%}
   /* Safari deja ver una franja por debajo de 100lvh: la portada fijada se pinta 100 px más allá */
   .cine .heroe{overflow:visible;clip-path:inset(0 0 -100px 0)}.cine :is(.pared,.vino-d){bottom:-100px}.cine .pared{--mesa:calc(100% - var(--arriba) - var(--tit) - .965*var(--alt))}}
 @media (orientation:landscape){.cine .heroe{padding-bottom:calc(clamp(20px,3.4svh,56px) + var(--barra))}.cine .puesto{bottom:calc(var(--piso) + var(--barra))}.cine .pared{--mesa:calc(var(--piso) + .035*var(--alt) + var(--barra))}.cine .mando{bottom:calc(clamp(8px,2svh,30px) + var(--barra))}}
@@ -184,7 +184,7 @@ footer{position:relative;z-index:4}
 
 @media (orientation:portrait){
   .heroe{min-height:0;grid-template:52px var(--tit) calc(var(--alt) + 8px) auto auto/minmax(0,1fr);padding:calc(72px + env(safe-area-inset-top,0px)) 0 calc(26px + var(--barra,0px))}
-  .cine .producto{z-index:2}.cine .nota{width:auto;padding:max(84px,10svh) var(--m) 0;justify-content:flex-start}
+  .cine .producto{z-index:2}.cine .nota{width:auto;padding:max(80px,9.4svh) var(--m) 0;justify-content:flex-start;gap:clamp(10px,1.8svh,26px)}
   .heroe>:is(.ruta-m,h1,.dato-h){width:auto;margin:0 var(--m)}
   .ruta-m ol{font-size:16px}.ruta-m [aria-current] span{display:none}
   .heroe h1{grid-row:2;--t:inherit;--ch:inherit}
@@ -208,8 +208,8 @@ footer{position:relative;z-index:4}
   .uno .pz-b{--H:79cqh;left:calc(52cqw - var(--al)*var(--a)/2);bottom:13cqh}.uno .pz-l{--al:72cqh;left:calc(50cqw - var(--al)*var(--a)/2);bottom:15cqh}
   .grados{font-size:min(29*var(--v),24svh)}
   .grados.larga{font-size:min(24.6*var(--v),24svh)}
-  .cata{font-size:clamp(27px,min(9.1*var(--v),5.6svh),78px);line-height:1.12}
-  #copa h2{font-size:clamp(30px,7.8*var(--v),56px)}#servir h2{font-size:clamp(28px,9.6*var(--v),72px);max-width:calc(100% - 26vw)}
+  .cata{font-size:clamp(24px,min(7.1*var(--v),4.4svh),62px);line-height:1.14}
+  #copa h2{font-size:clamp(23px,6*var(--v),44px)}#servir h2{font-size:clamp(28px,9.6*var(--v),72px);max-width:calc(100% - 26vw)}
   #momento{height:min(92svh,165vw);--ly:100%!important;--lx:30%!important}
   #momento::after{background:linear-gradient(0deg,rgba(16,14,20,.8),rgba(16,14,20,.56) 34%,transparent 62%)}
   .escena img{object-position:50% 40%}
@@ -254,4 +254,4 @@ html:not(.llega) .entra .envase{animation:posa .95s .25s var(--sale) both}
 @media (min-width:1729px) and (orientation:landscape){.heroe h1{--t:min(44*var(--v)/var(--em),12.8*var(--v),(25svh - var(--lin)*1.5svh)/(.36 + .64*var(--lin)))}}
 
 /* Teléfonos bajos: el texto de la copa se compacta y deja sitio a los envases */
-@media (orientation:portrait) and (max-height:640px){.cine .nota{padding-top:44px;gap:10px}.cata{font-size:clamp(21px,7.2vw,25px)}#copa h2{font-size:25px}}
+@media (orientation:portrait) and (max-height:640px){.cine .nota{padding-top:44px;gap:10px}.cata{font-size:clamp(20px,6.6vw,24px)}#copa h2{font-size:21px}}
