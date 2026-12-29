@@ -25,7 +25,8 @@ header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanc
 .saludo .lee{margin-top:12px;font-size:clamp(17px,2.5*var(--v),22px);line-height:1.5;max-width:27em}
 .charla{position:relative;margin:26px 0 0 var(--m)}
 .marco{position:relative;overflow:hidden;height:clamp(190px,28svh,420px);background:#3b3a2c}
-.marco img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:center 25%}
+.marco::after{content:"";position:absolute;inset:0 0 auto;height:140px;pointer-events:none;background:linear-gradient(180deg,rgba(27,26,52,.42),rgba(27,26,52,.16) 55%,transparent)}
+.marco img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:center 20%}
 .carta{padding:30px var(--m) clamp(56px,9svh,96px)}
 
 /* Formulario */
@@ -118,7 +119,7 @@ header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanc
   #t1,#t3{font-size:clamp(52px,min(9.3*var(--v),17svh),230px);margin-left:-.02em}
   .saludo .lee{margin-top:clamp(6px,1.2svh,18px);font-size:clamp(17px,1.3*var(--v),32px)}
   #t2,#canales h2{font-size:clamp(25px,2.05*var(--v),52px)}
-  .marco img{object-position:center 25%}
+  .marco img{object-position:center 20%}
   #inicio.hecho #gracias{grid-row:1/3;align-self:center;padding-top:84px;padding-bottom:84px}#inicio.hecho .marco{height:100svh}
   header.tinta .abre{color:var(--blanco)}header.tinta .idiomas{--capsula:rgba(27,26,52,.58);--filo:rgba(255,255,255,.5);--letra:var(--blanco);--activo:var(--blanco);--sobre:var(--tinta);--pasa:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 }
