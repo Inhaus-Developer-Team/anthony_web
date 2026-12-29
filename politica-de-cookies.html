@@ -132,14 +132,17 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 
 @keyframes sube{from{transform:translateY(108%)}}
 @keyframes aparece{from{opacity:0;transform:translateY(10px)}}
-.estudio{position:absolute;inset:0;overflow:hidden;container-type:size;background:linear-gradient(100deg,#f3c793 0%,#eab07b 38%,#d8906a 72%,#b96f5c 100%)}
-.estudio .luz{position:absolute;left:-6%;top:-12%;width:92%;height:112%;transform:skewX(-20deg);filter:blur(1.4cqh);opacity:.72;
-  background:linear-gradient(90deg,transparent 47%,#d79468 47% 50%,transparent 50%),linear-gradient(180deg,transparent 48%,#d79468 48% 51%,transparent 51%),linear-gradient(100deg,#ffe9c4,#fbd3a0)}
-.estudio .mesa{position:absolute;inset:78% 0 0;background:linear-gradient(180deg,rgba(255,232,205,.5),rgba(120,52,52,.22))}
+.estudio{position:absolute;inset:0;overflow:hidden;container-type:size;background:#5d6b3a}
+/* El viñedo de nuestro video, algo fuera de foco, y una mesa clara delante donde se apoya la botella */
+.estudio .campo{position:absolute;left:-3%;top:-3%;width:106%;height:106%;max-width:none;object-fit:cover;object-position:50% 40%}
+.estudio .mesa{position:absolute;inset:78% 0 0;background:linear-gradient(180deg,#fbf2e2,#f0dfc5 34%,#dcc4a2);box-shadow:0 -1px 0 rgba(255,250,238,.9),0 -1.4cqh 3cqh rgba(24,34,18,.28)}
+#menu-origen .campo{object-position:66% 40%}#menu-origen .rotulo{top:42cqh}
+.ventana .estudio::before{content:"";position:absolute;z-index:1;inset:0 0 22%;pointer-events:none}
+.ventana .estudio :is(.mesa,.rotulo,.objeto){z-index:1}
 .estudio .rotulo{position:absolute;right:2cqw;top:20cqh;font:300 15cqw/1 var(--titulares);color:#fff3e2;white-space:nowrap}
 .estudio .objeto{position:absolute;left:66%;bottom:12%;height:78%;transform:translateX(-50%)}
 .estudio .objeto img{height:100%;width:auto;max-width:none;position:relative}
-.estudio .objeto .sombra{position:absolute;bottom:.4%;left:12%;height:62%;filter:brightness(0) blur(1.5cqh);opacity:.2;transform-origin:50% 100%;transform:skewX(-62deg) scaleY(.52)}
+.estudio .objeto .sombra{position:absolute;bottom:.4%;left:12%;height:62%;filter:brightness(0) blur(1.5cqh);opacity:.3;transform-origin:50% 100%;transform:skewX(-76deg) scaleY(.13)}
 .estudio .objeto::before{content:"";position:absolute;left:-16%;right:-22%;bottom:-1.4%;height:4%;background:radial-gradient(closest-side,rgba(70,20,30,.55),transparent)}
 /* 01.05 Pie: el cierre se levanta y lo descubre */
 main{position:relative;z-index:1}
@@ -364,6 +367,7 @@ header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanc
 <script type="text/plain" id="r-menu-inicio" data-t="image/jpeg" data-d="1000x1500" data-u="medios/sitio/menu-inicio.jpg"></script>
 <script type="text/plain" id="r-menu-vinos" data-t="image/jpeg" data-d="1000x1296" data-u="medios/sitio/menu-vinos.jpg"></script>
 <script type="text/plain" id="r-menu-contacto" data-t="image/jpeg" data-d="1000x1499" data-u="medios/sitio/menu-contacto.jpg"></script>
+<script type="text/plain" id="r-vinas-h" data-t="image/jpeg" data-u="medios/sitio/vinas-h.jpg"></script>
 <script type="text/plain" id="r-rose-botella" data-t="image/webp" data-d="427x1400" data-u="medios/sitio/rose-botella.webp"></script>
 <script type="text/plain" id="r-logo-blanco" data-t="image/svg+xml" data-u="medios/sitio/logo-blanco.svg"></script>
 <script type="text/plain" id="r-logo-azul" data-t="image/svg+xml" data-u="medios/sitio/logo-azul.svg"></script>

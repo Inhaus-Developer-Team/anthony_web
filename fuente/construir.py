@@ -59,7 +59,7 @@ cab=tramo('<a class="salto','<main id=').replace('href="#inicio" aria-label="Ant
 pie=tramo("<footer>",'<dialog id="ensayo"').replace('href="#inicio"','data-destino="inicio"')
 W=H+"/recursos-vinos/";r2={}
 for f in sorted(glob.glob(W+"*.*")): r2[os.path.splitext(os.path.basename(f))[0]]=f
-for k in ("acceso","menu-inicio","menu-vinos","menu-contacto","rose-botella"): r2[k]=glob.glob(R+k+".*")[0]
+for k in ("acceso","menu-inicio","menu-vinos","menu-contacto","rose-botella","vinas-h"): r2[k]=glob.glob(R+k+".*")[0]
 def s2(k,f): e=os.path.splitext(f)[1];return f'<script type="text/plain" id="r-{k}" data-t="{T[e]}" data-d="%dx%d">{b(f)}</script>'%Image.open(f).size
 rec="\n".join(s2(k,f) for k,f in r2.items())+"\n"+s("logo-blanco")+"\n"+s("logo-azul")
 v=lee("vinos.html").replace("{{PRODUCTOS}}","[\n  "+",\n  ".join(json.dumps(para_js(p),ensure_ascii=False) for p in VINOS)+"\n]").replace("{{PUESTO}}",lee("fichas/puesto.css")).replace("{{VIAJE}}",lee("fichas/viaje.js"))
