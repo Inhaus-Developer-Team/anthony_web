@@ -246,6 +246,7 @@
   },
   {
    "id": "fruit-punch",
+   "videoCopa": "fruit-punch-copa",
    "slug": "fruit-punch",
    "nombre": "Fruit Punch",
    "titulo": ["Fruit", "Punch"],

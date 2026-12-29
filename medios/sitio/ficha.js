@@ -199,6 +199,11 @@ function burbujas(caja) { // pocas, finas y lentas; solo se mueven mientras se v
   return { anda(si) { if (si && !id) { mide(); if (!b.length) b = Array.from({ length: innerWidth < 700 ? 34 : 64 }, () => nace(Math.random() * h)); t0 = performance.now(); id = requestAnimationFrame(pinta); } else if (!si && id) { cancelAnimationFrame(id); id = 0; } }, quita() { cancelAnimationFrame(id); id = 0; c.remove(); } };
 }
 
+function filma(v) { // el fondo de la copa en video: se carga cuando la página ya abrió y solo corre mientras se ve
+  if (!v) return null; v.muted = true; const carga = () => { v.preload = 'auto'; }; if (document.readyState === 'complete') carga(); else addEventListener('load', carga, { once: true });
+  return { anda(si) { if (si === !v.paused) return; if (si) v.play()?.catch(() => {}); else v.pause(); }, quita() { v.pause(); } };
+}
+
 /* ───────── Movimiento ───────── */
 const pedido = deUrl(); if (F.some(f => f.clave === pedido)) elige(pedido, { anima: false, url: false });
 const mm = gsap.matchMedia();
@@ -208,7 +213,7 @@ mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:land
   const sube = t => gsap.timeline({ paused: true }).fromTo(t + ' .lin>i', { yPercent: 112 }, { yPercent: 0, stagger: .1, duration: .95, ease: 'power4.out' });
   if (copa) {
     /* La portada se fija: primero se recorren las presentaciones, una por tramo de scroll; luego el vino se abre en círculo desde la botella y la nota de cata se lee palabra a palabra; al final el nivel del vino baja y descubre la sección siguiente. Igual en computador, tableta y móvil */
-    raiz.classList.add('cine'); const disco = $('#disco'), nota = $('.nota'), puesto = $('.puesto'), b = burbujas(disco), centro = () => ({ x: puesto.offsetLeft, y: puesto.offsetTop + puesto.offsetHeight * .53 });
+    raiz.classList.add('cine'); const disco = $('#disco'), nota = $('.nota'), puesto = $('.puesto'), b = filma($('video.liquido')) || burbujas(disco), centro = () => ({ x: puesto.offsetLeft, y: puesto.offsetTop + puesto.offsetHeight * .53 });
     const claves = F.map(f => f.clave), orden = formato === claves[claves.length - 1] ? claves.reverse() : [formato, ...claves.filter(k => k !== formato)] /* de mayor a menor; si se llega desde el filtro de latas, de la lata hacia arriba */, n = F.length > 1 ? F.length : 0, TRAMO = 64, CIERRE = vertical ? 160 : 190, VACIA = vertical ? 85 : 95, o = 100 * n * TRAMO / CIERRE, v = 100 * VACIA / CIERRE, total = o + 100 + v; // tramos en svh; o es el mismo recorrido en unidades de la línea de tiempo
     /* Botella y lata de la copa: la presentación que se estaba viendo camina hasta su sitio y la otra sale de detrás de ella, siempre sobre la mesa */
     const duo = $('.heroe>.duo'), dz = [...duo.children], ult = F.find(f => f.clave === (n ? orden[n - 1] : formato)).usa, sitio = e => { let x = 0, y = 0, m = e; while (m && m !== heroe) { x += m.offsetLeft; y += m.offsetTop; m = m.offsetParent; } return { x: x + e.offsetWidth / 2, y: y + e.offsetHeight, h: e.offsetHeight }; };
