@@ -20,7 +20,7 @@ main{background:var(--calido);overflow-x:clip}
 .som-pie::before{left:4%;right:2%;bottom:-.8%;height:max(2.2%,7px);background:radial-gradient(closest-side,rgba(34,16,30,.62),rgba(34,16,30,.28) 55%,transparent)}
 .som-pie::after{left:-4%;right:-58%;bottom:-2.2%;height:max(5.4%,14px);background:radial-gradient(closest-side,rgba(52,28,44,.3),rgba(52,28,44,.1) 60%,transparent);transform:rotate(-2deg)}
 
-/* 02.01 Portada: cada vino está de pie sobre su propia franja de luz, que baja por la pared y se dobla en la mesa */
+/* 02.01 Portada: cada vino está de pie sobre su propia franja de luz, que baja desde el borde de la pantalla y se dobla en la mesa. Todos comparten la misma línea de apoyo */
 #inicio{position:relative;z-index:3;min-height:100svh;overflow:visible;display:block;background:none;color:var(--tinta);isolation:auto;--piso:clamp(76px,12svh,190px)}
 #inicio::after{display:none}
 .luces{position:absolute;inset:0;overflow:hidden;background:#FBF6EC}
@@ -28,9 +28,8 @@ main{background:var(--calido);overflow-x:clip}
 .familia,.franjas{position:absolute;right:calc(var(--m)*.8);bottom:var(--piso);height:var(--H);--H:min(69svh,46vw)}
 .f{position:relative;flex:none;height:calc(var(--H)*var(--h));aspect-ratio:var(--a)}
 .franjas .f{height:100%;width:calc(var(--H)*var(--h)*var(--a));aspect-ratio:auto}
-.franjas .f[data-v]{margin-bottom:0}
 .franjas i{position:absolute;left:calc(-.0185*var(--H));right:calc(-.0185*var(--H));background:var(--luz)}
-.franjas .pared{bottom:calc(.035*var(--H));height:130svh;transform-origin:50% 100%;transform:skewX(var(--sesgo,-13deg))}
+.franjas .pared{top:auto;bottom:calc(.035*var(--H));height:130svh;overflow:visible}.franjas .pared::after{display:none}
 .franjas .suelo{top:calc(100% - .035*var(--H) - 1px);height:calc(var(--piso) + .05*var(--H));transform-origin:50% 0;transform:skewX(34deg);background:var(--piso-c)}
 .franjas .f:last-child i{right:-70vw}
 .luces::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--piso) + .035*min(69svh,46vw));background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.1))}
@@ -40,7 +39,6 @@ main{background:var(--calido);overflow-x:clip}
 .f>.e,.f .v,.f .d{position:absolute;inset:0}
 .f img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
 .f.solo-ancha,.f.solo-pano{display:none}
-.f[data-v=lata]{margin-bottom:calc(-.045*var(--H))}.f[data-v=durazno],.f[data-v=celebration]{margin-bottom:calc(.012*var(--H))}
 #inicio .apoyo{position:absolute;z-index:3;left:var(--m);bottom:calc(var(--piso) - 10px);width:calc(100vw - 2*var(--m) - 1.62*min(69svh,46vw) + var(--m)*.2);max-width:25em;font-size:var(--cuerpo)}
 #inicio .apoyo .accion{margin-top:clamp(8px,1.6svh,18px)}
 @media (orientation:landscape) and (min-aspect-ratio:19/10) and (min-height:560px){.f.solo-ancha{display:block}#inicio .apoyo{width:calc(100vw - 2*var(--m) - 1.95*min(69svh,46vw))}}
@@ -49,7 +47,7 @@ main{background:var(--calido);overflow-x:clip}
   #inicio{min-height:max(100svh,calc(var(--alto-t) + var(--HP) + var(--texto)));--HP:min(82vw,41svh);--texto:calc(var(--cuerpo)*7.6 + 92px);--alto-t:calc(84px + 1.62*var(--tf));--tf:min(19.6vw,13.5svh);--piso:var(--texto)}
   .familia,.franjas{--H:var(--HP);right:auto;left:50%;transform:translateX(-50%)}
   .f[data-v=fresa]{display:none}
-  .franjas .f[data-v=lata] i{right:-70vw}
+  .franjas .f[data-v=lata] i{right:-70vw}.franjas .f[data-v=celebration] i{left:-70vw}
   .luces::after{height:calc(var(--piso) + .035*var(--HP))}
   #t1{top:calc(84px + env(safe-area-inset-top,0px));font-size:var(--tf);line-height:.9}#t1 span{display:block;width:max-content}
   #inicio .apoyo{width:auto;right:var(--m);bottom:auto;top:calc(100% - var(--texto) + 34px);max-width:min(26em,100% - 2*var(--m))}
@@ -553,7 +551,6 @@ function vuela() { // la lata y Fresa dejan la portada juntas y se posan en la p
 }
 mm.add({ anchaM: '(min-width:900px) and (min-height:560px) and (orientation:landscape) and (prefers-reduced-motion:no-preference)', resto: '(prefers-reduced-motion:no-preference)' }, c => {
   const { anchaM } = c.conditions;
-  gsap.to('.franjas', { '--sesgo': '0deg', ease: 'none', scrollTrigger: { trigger: portada, start: 'top top', end: 'bottom 20%', scrub: true } });
   gsap.to('#t1', { yPercent: anchaM ? 16 : 10, ease: 'none', scrollTrigger: { trigger: portada, start: 'top top', end: 'bottom top', scrub: true } });
   /* Revelaciones: el scroll las dispara y siempre terminan */
   const alVer = (tl, trigger, start, vuelta = true) => { ScrollTrigger.create({ trigger, start, onEnter: e => e.start < scrollY - innerHeight * .3 ? tl.play().progress(1) : tl.play(), onLeaveBack: () => vuelta && tl.reverse() }); return tl; };

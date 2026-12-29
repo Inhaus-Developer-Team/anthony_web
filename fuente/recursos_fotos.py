@@ -33,6 +33,9 @@ def cierre(): # la foto es vertical: en pantallas anchas el jardín se prolonga 
 def mesa(): # la foto completa: a la derecha se ve la mesa servida; abajo se oscurece apenas para el texto
     L=abre("amigas-brindis-sofa-terraza").crop((60,110,1920,1137)).resize((1920,1060),Z);m=Image.new("L",(192,106));m.putdata([int(225*paso((x/192-.36)/.3)*paso((y/106-.28)/.34)) for y in range(106) for x in range(192)])
     guarda(Image.composite(Image.new("RGB",L.size,(24,22,16)),L,m.resize(L.size,Image.BICUBIC)),"mesa-ancha.jpg",86,OV)
+def lago(): # pregunta de edad: la foto completa; a la izquierda, bajo el texto, el paisaje se prolonga con su propio reflejo
+    a=abre("amigas-picnic-reflejo-lago");W,H_=a.size;x=440
+    b=Image.new("RGB",(W+x,H_));b.paste(a.crop((0,0,x,H_)).transpose(Image.FLIP_LEFT_RIGHT),(0,0));b.paste(a,(x,0));guarda(b,"acceso-lago.jpg",80)
 def sociales(): # 1200 × 630, para WhatsApp y redes
     D=os.environ.get("SALIDA") or H+"/../medios/social/"
     def u(n,a): k=max(1200/a.width,630/a.height);a=a.resize((round(a.width*k),round(a.height*k)),Z);x=(a.width-1200)//2;guarda(a.crop((x,0,x+1200,630)),n+".jpg",86,D)
@@ -40,7 +43,7 @@ def sociales(): # 1200 × 630, para WhatsApp y redes
     u("nuestro-origen",Image.open(H+"/recursos-origen/vinedo-h.jpg").convert("RGB"))
 if __name__=="__main__":
     random.seed(4)
-    foto("brindis-copas-ventana","acceso.jpg",(60,130,1200,1840));foto("tres-botellas-tabla-picada","menu-vinos.jpg",(0,260,1281,1920),1000);foto("dj-amigas-copas-vertical","menu-inicio.jpg",None,1000);foto("amigas-conversando-copas-bar","menu-contacto.jpg",None,1000)
+    lago();foto("tres-botellas-tabla-picada","menu-vinos.jpg",(0,260,1281,1920),1000);foto("dj-amigas-copas-vertical","menu-inicio.jpg",None,1000);foto("amigas-conversando-copas-bar","menu-contacto.jpg",None,1000)
     escena("botellas-velas-atardecer-amigas",(190,110,1010,684),9,"escena-sobremesa.jpg",(150,120,160),.12,(226,217,226),.95,1.08)
     escena("latas-picnic-frutas",(960,240,1920,960),8,"escena-picnic.jpg",(214,120,90),.06,(240,222,200),1.05,1.1)
     escena("brindis-copas-ventana",(0,330,1281,1200),3,"escena-brindis.jpg",(162,185,199),.42,(205,217,225),.55,1.02,(255,232,196))
