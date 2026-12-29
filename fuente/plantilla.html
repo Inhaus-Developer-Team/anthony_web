@@ -393,7 +393,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 .movil #momentos{margin-top:-100svh}
 .movil #momentos .intro{clip-path:ellipse(var(--rx,74%) 100% at 50% 100%)}
-.movil .cols{display:grid;height:calc(100svh + var(--tramo) + var(--abre));touch-action:pan-y pinch-zoom}
+.movil .cols{display:grid;height:calc(100svh + var(--tramo) + var(--abre));touch-action:manipulation}
 .movil .columna,.movil .escenario{display:block;grid-area:1/1;align-self:start;position:sticky;top:0;height:100svh}
 .movil .columna{z-index:3;display:flex;flex-direction:column;padding:calc(100svh - var(--panel,340px) + 6px) var(--m) 0}
 .movil .escenario{z-index:2}
@@ -1013,14 +1013,14 @@ function guionAmplio() {
     const k = aterriza.v, u = 1 - k, t = gsap.ticker.time - t0;
     gsap.set(mora, { transformOrigin: '0 0', x: v0.x * u, y: v0.y * u + Math.sin(t * .8) * 9 * u, scale: 1 + (v0.scaleX - 1) * u, rotation: 4 * u + Math.sin(t * .55) * 1.1 * u, '--s': Math.max(0, k * 4 - 3) });
   };
-  gsap.to(aterriza, { v: 1, ease: 'none', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 108%', end: 'top 3%', scrub: .35 } });
+  if (!fino.matches) aterrizaje(aterriza, pon); else gsap.to(aterriza, { v: 1, ease: 'none', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 108%', end: 'top 3%', scrub: .35 } });
   gsap.fromTo('.sm', { opacity: .17 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top 110%', end: 'top 92%', scrub: true } });
   const vuela = ScrollTrigger.create({ trigger: '.intro', start: 'top bottom', endTrigger: '#cols', end: 'top -20%', onToggle: s => { gsap.ticker[s.isActive ? 'add' : 'remove'](pon); if (!s.isActive) pon(); } });
   if (vuela.isActive) gsap.ticker.add(pon); pon();
 
-  const cierraEscena = escenario(), cierraFin = guionCierre('71.5%');
+  const cierraEscena = escenario(), cierraFin = guionCierre('71.5%'), suelta = arrastre();
   /* Las capas responden al puntero según su profundidad */
-  const fin = () => { gsap.ticker.remove(pon); ScrollTrigger.removeEventListener('refreshInit', recoloca); cierraEscena(); cierraFin(); };
+  const fin = () => { gsap.killTweensOf(aterriza); gsap.ticker.remove(pon); ScrollTrigger.removeEventListener('refreshInit', recoloca); suelta(); cierraEscena(); cierraFin(); };
   if (fino.matches) {
     const capas = [['.toma', 9]].map(([s, k]) => [gsap.quickTo(s, 'x', { duration: 1.1, ease: 'power3' }), gsap.quickTo(s, 'y', { duration: 1.1, ease: 'power3' }), k]);
     const pr = $$('#actores .pie>span>img').map(i => [gsap.quickTo(i, 'x', { duration: .9, ease: 'power3' }), 8]), gr = [['.o-lata img', 13], ['.o-mini img', 5]].map(([s, k]) => [gsap.quickTo(s, 'x', { duration: 1, ease: 'power3' }), gsap.quickTo(s, 'y', { duration: 1, ease: 'power3' }), k]), pp = $$('#hojas .primer').map(i => gsap.quickTo(i, 'x', { duration: 1.2, ease: 'power3' }));
@@ -1041,10 +1041,9 @@ function orbitas(trigger, amplitud, recoge) {
   const T = [['.o-lata', 'p', -.341, .409, .075, 3, 8, .85], ['.o-mini', 'q', .318, -.084, .04, -9, -14, .9]].map(([c, ...r]) => { const e = casa.querySelector(c); return [e, e.querySelector('.som'), ...r]; });
   const pinta = () => { const B = casa.offsetHeight, g = s.g, u = 1 - g; T.forEach(([e, som, k, dx, dy, par, r0, r1, esc]) => {
     gsap.set(e, { x: dx * B * g, y: dy * B * g + par * B * (1 - 2 * s[k]) * amplitud * u, rotation: (r0 + (r1 - r0) * s[k]) * u, scale: 1 + (esc - 1) * g, visibility: g > .99 ? 'hidden' : 'visible' }); gsap.set(som, { opacity: .17 * Math.max(0, 1 - g * 2.5) }); }); };
-  gsap.to(s, { p: 1, ease: 'none', onUpdate: pinta, scrollTrigger: { ...st, scrub: .45 } });
-  gsap.to(s, { q: 1, ease: 'none', onUpdate: pinta, scrollTrigger: { ...st, scrub: .8 } });
+  if (fino.matches) { gsap.to(s, { p: 1, ease: 'none', onUpdate: pinta, scrollTrigger: { ...st, scrub: .45 } }); gsap.to(s, { q: 1, ease: 'none', onUpdate: pinta, scrollTrigger: { ...st, scrub: .8 } }); } else s.p = s.q = .5;
   const lleva = (g, duration, ease) => gsap.to(s, { g, duration, ease, onUpdate: pinta, overwrite: 'auto' });
-  ScrollTrigger.create({ trigger: '#cols', start: recoge, end: 'max', onEnter: () => lleva(1, .75, 'power3.inOut'), onLeaveBack: () => lleva(0, .9, 'power3.out'), onRefresh: pinta });
+  ScrollTrigger.create({ trigger: '#cols', start: fino.matches ? recoge : 'top 64%', end: 'max', onEnter: () => lleva(1, .75, 'power3.inOut'), onLeaveBack: () => lleva(0, .9, 'power3.out'), onRefresh: pinta });
   pinta();
 }
 /* 03 · El desplazamiento elige el momento; la transición siempre llega a su destino, se puede interrumpir y vuelve por donde vino */
@@ -1084,7 +1083,7 @@ function escenario() {
   escenas = ve; ve(ids.indexOf(zona.dataset.activo), true);
   const lee = s => { if (yendo) return; const p = s.progress, n = ids.indexOf(zona.dataset.activo), f = .02; activa(ids[p < UMBRAL[0] + (n > 0 ? -f : f) ? 0 : p < UMBRAL[1] + (n > 1 ? -f : f) ? 1 : 2]); };
   const st = ScrollTrigger.create({ trigger: '#cols', start: 'top top', end: () => '+=' + tramo().largo, onUpdate: lee, onRefresh: lee });
-  gsap.fromTo('#cuadro .fondo', { yPercent: -1.6 }, { yPercent: 1.6, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top bottom', endTrigger: '#cierre', end: 'top top', scrub: 1 } });
+  if (fino.matches) gsap.fromTo('#cuadro .fondo', { yPercent: -1.6 }, { yPercent: 1.6, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top bottom', endTrigger: '#cierre', end: 'top top', scrub: 1 } });
   ScrollTrigger.addEventListener('refresh', abreIris);
   return () => { escenas = null; st.kill(); gsap.killTweensOf(iris); ScrollTrigger.removeEventListener('refresh', abreIris); };
 }
@@ -1116,6 +1115,11 @@ function cabe() {
   raiz.style.setProperty('--hb', Math.min(svh * .56, svh * .93 - t + 8) + 'px');
   return true;
 }
+/* Con el dedo, el navegador mueve la página antes de avisar al código: una pieza que compensa el scroll tiembla. En pantallas táctiles la botella viaja con la página
+   y aterriza en un solo gesto, con su propio tiempo; con ratón sigue ligada al scroll */
+function aterrizaje(k, pon) {
+  ScrollTrigger.create({ trigger: '#cols', start: 'top 60%', end: 'max', onEnter: () => gsap.to(k, { v: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: pon, overwrite: true }), onLeaveBack: () => gsap.to(k, { v: 0, duration: 1, ease: 'power2.inOut', onUpdate: pon, overwrite: true }) });
+}
 function vuelo(hasta) { // Flip mide el hueco de la introducción y lleva la mora hasta la mesa
   const esc = $('#escenario'), mora = $('#actores .pie[data-m=sobremesa] span'), k = { v: 0 }, t0 = gsap.ticker.time;
   const act = $('#actores'), casa = mora.parentNode, desde = () => { const p = casa.style.transform; casa.style.transform = 'none'; act.style.transition = 'none'; act.style.transform = 'none'; esc.style.position = 'relative'; gsap.set(mora, { clearProps: 'transform' }); const v = Flip.fit(mora, '#hueco', { scale: true, getVars: true }); esc.style.position = act.style.transform = act.style.transition = ''; casa.style.transform = p; return v; };
@@ -1123,10 +1127,10 @@ function vuelo(hasta) { // Flip mide el hueco de la introducción y lleva la mor
   const pon = () => { const u = 1 - k.v, t = gsap.ticker.time - t0; gsap.set(mora, { transformOrigin: '0 0', x: v0.x * u, y: v0.y * u + Math.sin(t * .8) * 6 * u, scale: 1 + (v0.scaleX - 1) * u, rotation: 4 * u + Math.sin(t * .55) * u, '--s': Math.max(0, k.v * 4 - 3) }); };
   const mide = () => { v0 = desde(); pon(); };
   ScrollTrigger.addEventListener('refreshInit', mide);
-  gsap.to(k, { v: 1, ease: 'sine.inOut', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 88%', end: hasta, scrub: .3 } });
+  if (!fino.matches) aterrizaje(k, pon); else gsap.to(k, { v: 1, ease: 'sine.inOut', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 88%', end: hasta, scrub: .3 } });
   const z = ScrollTrigger.create({ trigger: '.orbita', start: 'top bottom', endTrigger: '#cols', end: 'top -10%', onToggle: s => { gsap.ticker[s.isActive ? 'add' : 'remove'](pon); if (!s.isActive) pon(); } });
   if (z.isActive) gsap.ticker.add(pon); pon();
-  return () => { gsap.ticker.remove(pon); ScrollTrigger.removeEventListener('refreshInit', mide); };
+  return () => { gsap.killTweensOf(k); gsap.ticker.remove(pon); ScrollTrigger.removeEventListener('refreshInit', mide); };
 }
 function guionMovil() {
   /* 01 y 02 · La cámara se acerca y la escena se abre en círculo a la luz de Italia. Unidades = svh */
@@ -1165,29 +1169,15 @@ function guionMovil() {
   const suelta = arrastre();
   return () => { posa(); suelta(); cierraEscena(); cierraFin(); };
 }
-/* Gesto horizontal en el escenario. El desplazamiento vertical sigue siendo del navegador (touch-action: pan-y) */
+/* Deslizar de lado cambia de momento al soltar el dedo. Nada sigue al dedo mientras se mueve: un gesto vertical algo inclinado es scroll y no sacude la botella */
 function arrastre() {
-  const c = $('#cols'), ids = MOMENTOS.map(m => m.id), img = () => $$(`#actores .pie[data-m=${zona.dataset.activo}]>span>img`);
-  let x0 = 0, y0 = 0, id = null, fijo = false, caja = [], ult = { t: 0, x: 0, v: 0 }, hubo = false;
-  const n = () => ids.indexOf(zona.dataset.activo), quieta = () => { const t = tramo(); return scrollY >= t.top - 2 && scrollY <= t.top + t.largo + 2; };
-  const baja = e => { hubo = false; if (e.pointerType === 'mouse' || !e.isPrimary || !quieta() || e.clientX < 24 || e.clientX > innerWidth - 24) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; fijo = false; ult = { t: e.timeStamp, x: x0, v: 0 }; };
-  const va = e => {
-    if (e.pointerId !== id) return; const dx = e.clientX - x0, dy = e.clientY - y0;
-    if (!fijo) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.3) return; fijo = hubo = true; caja = img(); gsap.killTweensOf(caja); }
-    const t = e.timeStamp, tope = (dx > 0 && n() === 0) || (dx < 0 && n() === ids.length - 1);
-    if (e.clientX !== ult.x) ult = { v: (e.clientX - ult.x) / Math.max(t - ult.t, 8) * 1000, x: e.clientX, t };
-    gsap.set(caja, { x: tope ? dx * .2 : dx }); // el producto es el dedo; en los extremos ofrece resistencia
-  };
-  const sube = e => {
-    if (e.pointerId !== id) return; id = null; if (!fijo) return;
-    const dx = e.clientX - x0, v = e.timeStamp - ult.t > 50 ? 0 : ult.v, s = Math.sign(dx), sig = ids[n() - s];
-    const pasa = e.type !== 'pointercancel' && sig && v * s > -200 && (Math.abs(dx) > innerWidth * .28 || v * s > 450);
-    gsap.to(caja, { x: 0, duration: pasa ? .7 : .4, ease: pasa ? 'power2.inOut' : 'back.out(1.3)' });
-    if (pasa) irA(sig);
-  };
-  const clic = e => { if (hubo) { hubo = false; e.preventDefault(); e.stopPropagation(); } }; // arrastrar no es tocar
-  const L = [['pointerdown', baja], ['pointermove', va], ['pointerup', sube], ['pointercancel', sube]]; L.forEach(([k, f]) => c.addEventListener(k, f, { passive: true })); c.addEventListener('click', clic, true);
-  return () => { L.forEach(([k, f]) => c.removeEventListener(k, f)); c.removeEventListener('click', clic, true); };
+  const c = $('#cols'), ids = MOMENTOS.map(m => m.id); let x0 = null, y0 = 0, s0 = 0;
+  const baja = e => { const t = e.touches[0]; x0 = e.touches.length > 1 || t.clientX < 24 || t.clientX > innerWidth - 24 ? null : t.clientX; y0 = t.clientY; s0 = scrollY; };
+  const sube = e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, r = tramo(); x0 = null;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 2 || Math.abs(scrollY - s0) > 12 || scrollY < r.top - 2 || scrollY > r.top + r.largo + 2) return;
+    const sig = ids[ids.indexOf(zona.dataset.activo) - Math.sign(dx)]; if (sig) irA(sig); };
+  const nada = () => x0 = null; c.addEventListener('touchstart', baja, { passive: true }); c.addEventListener('touchend', sube, { passive: true }); c.addEventListener('touchcancel', nada);
+  return () => { c.removeEventListener('touchstart', baja); c.removeEventListener('touchend', sube); c.removeEventListener('touchcancel', nada); };
 }
 function guionFlujo() {
   /* Horizontal bajo, texto ampliado: el relato en flujo normal con movimientos cortos */

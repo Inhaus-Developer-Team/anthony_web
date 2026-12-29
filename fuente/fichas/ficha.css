@@ -45,7 +45,7 @@ h1 span{padding:.09em .06em .05em 0;margin:-.09em 0 -.05em -.02em}
 .unica{margin-top:clamp(6px,1.4svh,18px)}
 
 /* Tomas: el producto y sus fotografías comparten el mismo lado de la escena */
-.tomas{position:absolute;inset:0;touch-action:pan-y pinch-zoom}
+.tomas{position:absolute;inset:0;touch-action:manipulation}
 .producto{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity .3s}
 .cursor{position:absolute;inset:0}
 .envase{transform-origin:50% 100%}

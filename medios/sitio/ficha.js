@@ -136,9 +136,11 @@ if (T.length > 1) {
   mando.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); ve(foto + d, d); } });
   let x0 = null, y1 = 0; // deslizar en horizontal cambia la foto; en vertical, la página se mueve con normalidad
   const zona = e => !e.target.closest('a,button') && (y => innerWidth < innerHeight ? y < T[1].offsetTop + T[1].offsetHeight && y > T[1].offsetTop : e.clientX > innerWidth * .54)(e.clientY - heroe.getBoundingClientRect().top);
-  heroe.addEventListener('pointerdown', e => { x0 = zona(e) ? e.clientX : null; y1 = e.clientY; }); heroe.addEventListener('pointercancel', () => x0 = null);
-  heroe.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 44 && Math.abs(d) > Math.abs(e.clientY - y1) * 1.4) ve(foto + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
-  heroe.style.touchAction = 'pan-y pinch-zoom'; heroe.addEventListener('dragstart', e => e.preventDefault());
+  const pasa = (x, y) => { if (x0 === null) return; const d = x - x0; x0 = null; if (Math.abs(d) > 44 && Math.abs(d) > Math.abs(y - y1) * 1.8) ve(foto + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); };
+  heroe.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = e.touches.length < 2 && zona({ target: e.target, clientX: t.clientX, clientY: t.clientY }) ? t.clientX : null; y1 = t.clientY; }, { passive: true }); heroe.addEventListener('touchend', e => pasa(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true }); heroe.addEventListener('touchcancel', () => x0 = null);
+  heroe.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; x0 = zona(e) ? e.clientX : null; y1 = e.clientY; });
+  heroe.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') pasa(e.clientX, e.clientY); });
+  heroe.addEventListener('dragstart', e => e.preventDefault());
 }
 
 /* ───────── Regreso a la colección: mismo filtro, misma altura y mismo vino ───────── */
@@ -235,7 +237,7 @@ mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:land
   }
   { /* El frío: la cifra aparece tras el vaho y se vuelve nítida */
     alVer(sube('#servir').fromTo($$('.grados'), { filter: 'blur(22px)', opacity: 0, scale: 1.04 }, { filter: 'blur(0px)', opacity: 1, scale: 1, transformOrigin: '0 60%', duration: 1.15, ease: 'power3.out', clearProps: 'filter' }, .1).fromTo('.alc,.notas,#servir h3,.reco,.sello', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'power2.out' }, .15), '.frio', cine ? () => cine.nota() : 'top 72%');
-    $$('.pz').forEach(z => { const k = z.classList.contains('pz-b') ? 7 : 12; gsap.fromTo(z, { y: () => innerHeight * k / 100 }, { y: () => -innerHeight * k / 260, ease: 'none', scrollTrigger: { trigger: '.detalle', start: () => `top+=${cine ? cine.px() : 0} bottom`, end: () => `bottom+=${cine ? cine.px() : 0} top`, scrub: true, invalidateOnRefresh: true } }); }); // la lata y la botella avanzan a distinto ritmo, como dos planos
+    $$('.pz').forEach(z => { const k = (z.classList.contains('pz-b') ? 7 : 12) * (fino.matches ? 1 : .35); gsap.fromTo(z, { y: () => innerHeight * k / 100 }, { y: () => -innerHeight * k / 260, ease: 'none', scrollTrigger: { trigger: '.detalle', start: () => `top+=${cine ? cine.px() : 0} bottom`, end: () => `bottom+=${cine ? cine.px() : 0} top`, scrub: true, invalidateOnRefresh: true } }); }); // la lata y la botella avanzan a distinto ritmo, como dos planos
   }
   alVer(gsap.timeline({ paused: true }).fromTo('#momento .lin>i', { yPercent: 112 }, { yPercent: 0, stagger: .1, duration: .95, ease: 'power4.out' }, 0).fromTo('.verso h2,.verso .lee', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .7, stagger: .12, ease: 'power2.out' }, .25), '#momento', amplia ? 'top 55%' : 'top 40%');
   gsap.fromTo('.escena', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#momento', start: 'top bottom', end: 'top top', scrub: true } });
