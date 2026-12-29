@@ -35,7 +35,7 @@ h1 span{padding:.09em .06em .05em 0;margin:-.09em 0 -.05em -.02em}
 /* Presentaciones: todas a la vista; al bajar se recorren solas y la línea de cada una se llena. También se pueden tocar */
 .opciones{display:flex;gap:clamp(12px,1.1vw,26px);margin-top:clamp(6px,1.4svh,18px)}
 .opciones button{position:relative;flex:none;min-width:clamp(104px,9.4vw,230px);padding:4px 6px clamp(10px,1.5svh,18px) 0;text-align:left;white-space:nowrap}
-.opciones button::before,.opciones i{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(28,26,52,.34)}
+.opciones button::before,.opciones i{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(27,26,52,.34)}
 .opciones i{height:3px;background:var(--tinta);transform:scaleX(var(--p,0));transform-origin:0 50%}.opciones [aria-pressed=true]{--p:1}
 .formato small,.formato b{display:block}.formato small{font-size:clamp(15px,1.04vw,23px);font-weight:500;line-height:1.3}
 .formato b{font:500 clamp(25px,min(2.1vw,4.2svh),54px)/1.2 var(--lectura);letter-spacing:-.02em;transform-origin:0 100%}.formato em{font-style:normal;font-size:.62em;letter-spacing:0}
@@ -235,7 +235,7 @@ html:not(.llega) .entra .envase{animation:posa .95s .25s var(--sale) both}
 @keyframes cae-luz{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes posa{from{opacity:0;transform:translateY(-6%) rotate(-1.6deg)}}
 @media (prefers-reduced-motion:reduce){canvas{display:none}}
-@media (orientation:landscape){header.tinta.sobre .abre{color:var(--blanco)}header.tinta.sobre .idiomas{--capsula:rgba(28,26,52,.58);--filo:rgba(255,255,255,.5);--letra:var(--blanco);--activo:var(--blanco);--sobre:var(--tinta);--pasa:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+@media (orientation:landscape){header.tinta.sobre .abre{color:var(--blanco)}header.tinta.sobre .idiomas{--capsula:rgba(27,26,52,.58);--filo:rgba(255,255,255,.5);--letra:var(--blanco);--activo:var(--blanco);--sobre:var(--tinta);--pasa:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 @media (orientation:landscape) and (max-width:899px){.mando{right:6px}.mando span{min-width:3.6em}}
 /* Teléfonos pequeños en horizontal */
 @media (orientation:landscape) and (max-width:699px){.ruta-m [aria-current] span,.mando span{display:none}.mando{right:0}.cabeza-o{grid-template-columns:minmax(0,1fr);gap:10px}.cabeza-o .lee{max-width:27em}.texto-o{--h3:25px;padding-left:14px;padding-right:10px}.ficha-o{font-size:14px}}

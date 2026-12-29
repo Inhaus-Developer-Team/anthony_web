@@ -5,7 +5,7 @@
 <title>Nuestro origen · Anthony Vino Frizzante</title>
 <meta name="claude:search" content="Página Nuestro origen de Anthony Vino Frizzante, un sitio editorial en español. Una entrada en cámara lenta al viñedo en Italia, una reflexión sobre el dolce far niente, una galería inmersiva que se acerca de las hileras a los racimos, la reseña del enólogo, una escena de burbujas interactiva y un cierre que lleva a los vinos.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1C1A34">
+<meta name="theme-color" content="#1B1A34">
 <style>
 {{CSS_COMUN}}
 
@@ -136,7 +136,7 @@ main .lin{width:max-content;padding-right:.06em}
 /* 04.06 Reconocimientos: solo existe cuando CONFIG.reconocimientos tiene datos */
 #reconocimientos{padding:clamp(72px,13svh,160px) var(--m);background:var(--calido);display:grid;gap:22px}
 #reconocimientos ul{list-style:none;padding:0;margin-top:3vw}
-#reconocimientos li{display:grid;grid-template-columns:minmax(64px,120px) 1fr auto;gap:8px 5vw;align-items:center;padding:26px 0;border-top:1px solid rgba(28,26,52,.22)}
+#reconocimientos li{display:grid;grid-template-columns:minmax(64px,120px) 1fr auto;gap:8px 5vw;align-items:center;padding:26px 0;border-top:1px solid rgba(27,26,52,.22)}
 #reconocimientos li img{width:100%}
 @media (max-width:699px){#reconocimientos li{grid-template-columns:72px 1fr}#reconocimientos li .accion{grid-column:2}}
 
@@ -470,7 +470,7 @@ const mm = gsap.matchMedia();
 mm.add({ viva: '(prefers-reduced-motion:no-preference) and (min-height:600px)', quieta: '(prefers-reduced-motion:no-preference) and (max-height:599px)', v: '(orientation:portrait)' }, c => {
   const { viva, v } = c.conditions; if (!c.conditions.viva && !c.conditions.quieta) return;
   raiz.classList.toggle('vivo', viva);
-  const credo = $$('.credo b'), claroA = 'rgba(28,26,52,.62)', tinta = 'rgb(28,26,52)';
+  const credo = $$('.credo b'), claroA = 'rgba(27,26,52,.62)', tinta = 'rgb(27,26,52)';
   if (viva) {
     const pl = $('.plancha');
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#entrada', start: 'top top', end: 'bottom bottom', scrub: .35, onUpdate: s => { P.entrada = s.progress; pide(); } }, onUpdate() { const p = this.progress(); pl.classList.toggle('lista', p > .5); $('.portada').classList.toggle('quieta', p > .24); } });
@@ -479,7 +479,7 @@ mm.add({ viva: '(prefers-reduced-motion:no-preference) and (min-height:600px)', 
       .to('.portada .apoyo', { opacity: 0, duration: 10 }, 5).to('#t1', { opacity: 0, duration: 12 }, 11)
       .to('#velo1', { opacity: 0, duration: 20 }, 10)
       .fromTo(pl, { opacity: 0 }, { opacity: 1, duration: 21, ease: 'sine.inOut' }, 21)
-      .fromTo('.negro', { opacity: 0 }, { opacity: .4, duration: 14 }, 22).to('.negro', { opacity: 1, duration: 12 }, 41).fromTo('#t2', { '--l': '#000000' }, { '--l': '#1C1A34', duration: 8 }, 45)
+      .fromTo('.negro', { opacity: 0 }, { opacity: .4, duration: 14 }, 22).to('.negro', { opacity: 1, duration: 12 }, 41).fromTo('#t2', { '--l': '#000000' }, { '--l': '#1B1A34', duration: 8 }, 45)
       .fromTo('.credo', { opacity: 0 }, { opacity: 1, duration: 5 }, 43)
       .fromTo('.instante', { opacity: 0 }, { opacity: 1, duration: 9 }, 34).fromTo('.instante', { clipPath: 'inset(0% 0% 86% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 22, ease: 'power1.inOut' }, 34).fromTo('.instante img', { scale: 1.22 }, { scale: 1, duration: 50, ease: 'power1.out' }, 34)
       .fromTo(credo, { color: claroA }, { color: tinta, duration: 3, stagger: 1.25 }, 56).to({}, { duration: 1 }, 99);

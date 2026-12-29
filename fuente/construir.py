@@ -129,8 +129,8 @@ def social(p): # imagen para compartir: el mismo vino, sobre su propia luz
     c=p["color"];a=Image.new("RGB",(1200,630),c["fondo"]);g=ImageDraw.Draw(a);g.polygon([(700,-10),(1010,-10),(1090,540),(780,540)],fill=c["luz"]);g.polygon([(780,540),(1090,540),(1180,640),(870,640)],fill=c["luz"])
     x=next(x for x in FORM(p) if CLAVE(x)==inicial(p));e=Image.open(V+x["imagen"]+"-s.webp").convert("RGBA");h=540 if x["formato"]=="botella" else 430;e=e.resize((round(e.width*h/e.height),h),Image.LANCZOS)
     b=Image.new("RGBA",a.size,(0,0,0,0));ImageDraw.Draw(b).ellipse((930-e.width*.6,575,930+e.width*.8,602),fill=(40,20,34,120));from PIL import ImageFilter;b=b.filter(ImageFilter.GaussianBlur(9));a.paste(b,(0,0),b);a.paste(e,(930-e.width//2,590-h),e)
-    t=min(190,600/em(p["titulo"]));y=315-(t*.95*len(p["titulo"]))/2;g.text((80,y-46),"Anthony",font=ImageFont.truetype(L+"MontecatiniPro-Normale.ttf",44),fill="#1C1A34")
-    for l in p["titulo"]: g.text((78,y),l,font=ImageFont.truetype(L+"MontecatiniPro-NormaleLight.ttf",int(t)),fill="#1C1A34",features=["-liga","-dlig","-calt"] if __import__("PIL.features",fromlist=["x"]).check("raqm") else None);y+=t*.95
+    t=min(190,600/em(p["titulo"]));y=315-(t*.95*len(p["titulo"]))/2;g.text((80,y-46),"Anthony",font=ImageFont.truetype(L+"MontecatiniPro-Normale.ttf",44),fill="#1B1A34")
+    for l in p["titulo"]: g.text((78,y),l,font=ImageFont.truetype(L+"MontecatiniPro-NormaleLight.ttf",int(t)),fill="#1B1A34",features=["-liga","-dlig","-calt"] if __import__("PIL.features",fromlist=["x"]).check("raqm") else None);y+=t*.95
     a.save(S+f'medios/social/{p["slug"]}.jpg',quality=88)
 for p in VINOS:
     F_=FORM(p);n0=inicial(p);c=p["color"];nom=esc(p["nombre"]);tit="Anthony "+p["nombre"];base=next(x for x in F_ if CLAVE(x)==n0)
