@@ -86,7 +86,7 @@ function entra(animado) {
   if (animado && !quieto.matches) { acceso.classList.add('sale'); setTimeout(() => acceso.hidden = true, 800); } else acceso.hidden = true;
 }
 $('#si').onclick = () => { recuerda(true); entra(true); $('#contenido').focus({ preventScroll: true }); };
-$('#no').onclick = () => vista(true); $('#corregir').onclick = () => { vista(false); $('#no').focus(); };
+$('#no').onclick = () => { recuerda(false); vista(true); }; $('#corregir').onclick = () => { location.href = $('header .logo').href; }; // el inicio vuelve a preguntar la edad
 acceso.addEventListener('keydown', e => cicla(acceso, e));
 
 

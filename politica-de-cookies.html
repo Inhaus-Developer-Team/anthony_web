@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="cf097b8e21">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='cf097b8e21'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="e6195ac9e3">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='e6195ac9e3'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Política de cookies | Anthony Vino Frizzante</title>
 <meta name="description" content="Qué guarda tu navegador al visitar el sitio de Anthony, para qué sirve y cómo puedes borrarlo.">
 <meta name="robots" content="noindex,follow">
@@ -298,7 +298,7 @@ header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanc
     <div id="restringido" hidden>
       <h2 id="acceso-r">Acceso restringido</h2>
       <p class="lee" id="acceso-rp">El contenido de Anthony está reservado para personas de 18 años o más.</p>
-      <button class="accion" id="corregir"><span>Corregir mi respuesta</span></button>
+      <button class="accion" id="corregir"><span>Regresar al inicio</span></button>
     </div>
   </div>
 </section>
@@ -460,7 +460,7 @@ function entra(animado) {
   if (animado && !quieto.matches) { acceso.classList.add('sale'); setTimeout(() => acceso.hidden = true, 800); } else acceso.hidden = true;
 }
 $('#si').onclick = () => { recuerda(true); entra(true); $('#contenido').focus({ preventScroll: true }); };
-$('#no').onclick = () => vista(true); $('#corregir').onclick = () => { vista(false); $('#no').focus(); };
+$('#no').onclick = () => { recuerda(false); vista(true); }; $('#corregir').onclick = () => { location.href = $('header .logo').href; }; // el inicio vuelve a preguntar la edad
 acceso.addEventListener('keydown', e => cicla(acceso, e));
 
 

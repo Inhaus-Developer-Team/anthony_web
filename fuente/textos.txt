@@ -18,7 +18,7 @@ Sí, tengo 18 años o más || Yes, I’m 18 or older || Sì, ho 18 anni o più
 No, soy menor de 18 || No, I’m under 18 || No, ho meno di 18 anni
 Acceso restringido || Restricted access || Accesso riservato
 El contenido de Anthony está reservado para personas de 18 años o más. || Anthony’s content is reserved for people aged 18 or older. || I contenuti di Anthony sono riservati a chi ha 18 anni o più.
-Corregir mi respuesta || Change my answer || Correggi la risposta
+Regresar al inicio || Back to home || Torna alla home
 Ir al contenido || Skip to content || Vai al contenuto
 Inicio || Home || Home
 Nuestros vinos || Our wines || I nostri vini

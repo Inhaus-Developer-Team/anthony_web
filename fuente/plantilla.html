@@ -562,7 +562,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
     <div id="restringido" hidden>
       <h2 id="acceso-r">Acceso restringido</h2>
       <p class="lee" id="acceso-rp">El contenido de Anthony está reservado para personas de 18 años o más.</p>
-      <button class="accion" id="corregir"><span>Corregir mi respuesta</span></button>
+      <button class="accion" id="corregir"><span>Regresar al inicio</span></button>
     </div>
   </div>
 </section>
@@ -942,7 +942,7 @@ function entra(animado) {
   marcha();
 }
 $('#si').onclick = () => { recuerda(true); entra(true); $('#contenido').focus({ preventScroll: true }); };
-$('#no').onclick = () => vista(true); $('#corregir').onclick = () => { vista(false); $('#no').focus(); };
+$('#no').onclick = () => { recuerda(false); vista(true); }; $('#corregir').onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); vista(false); }; // ya es el inicio: vuelve la pregunta
 acceso.addEventListener('keydown', e => cicla(acceso, e));
 
 /* ───────── Panel de ensayo ───────── */
