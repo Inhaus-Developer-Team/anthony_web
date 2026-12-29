@@ -23,7 +23,7 @@
 @media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36*var(--v),34px);--cta:clamp(17px,1.2*var(--v),27px)}}
 /* Letra en escritorio: hasta 1728 px (portátil) crece con el ancho; desde ahí se queda en la medida de un portátil grande, y solo vuelve a crecer en monitores muy anchos */
 :root{--v:1vw}
-@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(9.6*var(--v),20svh)}.texto2 h2{max-width:6.5em}}
+@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(7.8*var(--v),12svh)}.texto2 h2{max-width:6.5em}}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a,button,label{touch-action:manipulation}
@@ -217,15 +217,13 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 
 /* 01.04 Cierre: la sobremesa continúa. Una sola fotografía, nítida y con el borde limpio, junto al azul liso de la marca: sin degradados ni fondos añadidos */
 #cierre{position:relative}
-.ultima{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;--alto:68px;--fh:127vw;padding:var(--alto) var(--m) calc(var(--bajo,0px) + 28px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:var(--blanco)}
-.encuadre{position:absolute;z-index:-2;top:0;left:0;right:0;height:var(--fh);overflow:hidden}.lienzo,.lienzo>div{position:absolute;inset:0}
+.ultima{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;--alto:88px;--fh:90vw;--ft:calc(var(--alto) + var(--tt)*1.92 + 30px);padding:var(--alto) var(--m) calc(var(--bajo,0px) + 28px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:var(--blanco)}
+.encuadre{position:absolute;z-index:-2;top:var(--ft);left:0;right:0;height:var(--fh);overflow:hidden}.lienzo,.lienzo>div{position:absolute;inset:0}
 .lienzo>div{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
-.encuadre img{position:absolute;right:0;top:0;width:110vw;height:auto;max-width:none}
-#t4{min-height:calc(var(--fh) - var(--alto))}
+.encuadre img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:63% 42%}.encuadre .toda{display:none}
+#t4{min-height:calc(var(--ft) - var(--alto) + var(--fh))}.ruta:first-child{margin-top:10px}
 @media (orientation:portrait){.ruta:first-child .hilo{display:none}} /* ahí la línea es el borde de la foto */
 @media (min-width:700px) and (orientation:portrait){.ruta .hilo{display:none}}
-/* En vertical el titular va sobre el jardín de la foto, apenas en sombra */
-.ultima::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(var(--alto) + var(--tt)*2.7);pointer-events:none;background:linear-gradient(180deg,rgba(18,24,20,.56),rgba(18,24,20,.44) 58%,transparent)}
 .ultima{box-shadow:0 3px 0 var(--tinta)}.ultima{--tt:clamp(40px,13.4vw,150px)}#t4{font-size:var(--tt);line-height:.96}
 .rutas{display:grid}
 .ruta{position:relative;display:block;text-decoration:none;padding:18px 0 6px}
@@ -233,17 +231,15 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 .ruta h3{font-size:clamp(26px,8.2*var(--v),56px)}
 .ruta .lee{margin:8px 0 2px}
 .ruta:focus-visible{outline-offset:6px}
-@media (min-width:700px) and (orientation:portrait){.rutas{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,112px)}.ruta{padding-top:clamp(18px,2.2svh,30px)}}
-@media (min-width:700px) and (orientation:portrait){.ultima{--tt:12.4vw;--fh:107.2vw}.encuadre img{width:100vw;top:-8.35vw}.ruta h3{font-size:clamp(29px,3.95*var(--v),48px)}}
+@media (min-width:700px) and (orientation:portrait){.rutas{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,112px)}.ruta{padding-top:clamp(22px,3.2svh,44px)}}
+@media (min-width:700px) and (orientation:portrait){.ultima{--tt:11.4vw;--fh:min(66.6vw,58svh)}.encuadre .cerca{display:none}.encuadre .toda{display:block}.ruta:first-child{margin-top:0}.ruta h3{font-size:clamp(29px,3.95*var(--v),48px)}}
 @media (orientation:landscape){
   /* En horizontal, dos mitades: titular y caminos sobre azul liso; la foto, a todo el alto, a la derecha */
-  .encuadre{left:57vw;height:auto;bottom:0}.encuadre img{right:0;top:0;width:122%;height:100%;object-fit:cover;object-position:100% 50%}
-  .ultima::before{content:none}
-  .ultima{justify-content:space-between;gap:clamp(28px,6svh,90px);padding-top:clamp(76px,9svh,110px);padding-bottom:clamp(20px,4.2svh,48px)}
-  #t4{min-height:0}.rutas{width:calc(57vw - var(--m) - clamp(32px,4.4vw,110px))}.ruta{padding-top:clamp(14px,2vh,26px)}.ruta+.ruta{margin-top:clamp(8px,1.6svh,24px)}
-  .ultima{--tt:calc((50.5vw - var(--m))/5.5)}
-  #t4{margin-top:max(0px,calc(26svh - 1.45*var(--tt) - clamp(76px,9svh,110px)))}
-  .ruta h3{font-size:clamp(28px,min(2.9*var(--v),5.2svh),72px)}
+  .ultima{--fw:max(43vw,72svh)}.encuadre img{object-position:75% 42%}.encuadre{left:auto;top:0;width:var(--fw);height:auto;bottom:0}.ruta:first-child{margin-top:0}
+  .ultima{justify-content:space-between;gap:clamp(40px,9svh,130px);padding-top:clamp(88px,13.6svh,190px);padding-bottom:clamp(20px,4.2svh,48px)}
+  #t4{min-height:0}.rutas{width:calc(100vw - var(--fw) - var(--m) - clamp(28px,4.4vw,110px))}.ruta{padding-top:clamp(16px,2.7svh,36px)}.ruta+.ruta{margin-top:clamp(8px,1.6svh,24px)}
+  .ultima{--tt:min((42.5vw - var(--m))/5.5,11.4svh)}
+  .ruta h3{font-size:clamp(26px,min(2.6*var(--v),4.5svh),66px)}
 }
 @media (hover:hover) and (pointer:fine){ /* el encuadre se inclina apenas hacia el camino señalado */
   .ultima:has(.ruta:first-child:hover) .lienzo>div{transform:scale(1.035) translateX(1.1%)}
@@ -483,12 +479,12 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 /* Teléfono en horizontal: texto y producto lado a lado, alternando el lado */
 @media (orientation:landscape) and (max-height:559px){
-  h2{font-size:56px}#momentos .intro h2{font-size:58px}#t4{font-size:58px}h3{font-size:38px}
+  h2{font-size:56px}#momentos .intro h2{font-size:58px}h3{font-size:38px}
   #origen,.momento{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0}
   #origen>.texto2,.momento .texto{padding:24px var(--m)}
   .ventana,.momento .cuadro{height:100svh}
   .momento:nth-child(even) .texto{order:-1}.momento:nth-child(odd) .texto{order:0}
-    .ultima{padding-top:84px;gap:96px}
+    .ultima{--fw:51.5vw;padding-top:84px;gap:44px}
   .momento .pie{height:90%}.momento .h-mora{--h:94%}.momento .h-lata{--h:78%}.momento .h-celebration{--h:93%}.momento .h-mini{--h:59%}
   .ventana .rotulo{font-size:17cqw;right:auto;left:4cqw}.ventana .objeto{left:76%}
 }
@@ -642,7 +638,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 <section id="cierre" class="scene" aria-labelledby="t4">
   <div class="ultima" id="ultima">
-    <div class="encuadre" aria-hidden="true"><div class="lienzo"><div><img data-r="cierre-mesa" alt=""></div></div></div>
+    <div class="encuadre" aria-hidden="true"><div class="lienzo"><div><img class="cerca" data-r="cierre-terraza" alt=""><img class="toda" data-r="cierre-terraza-toda" alt=""></div></div></div>
     <h2 id="t4"><span class="lin"><i>Celebra </i></span><span class="lin"><i>lo cotidiano</i></span></h2>
     <div class="rutas">
       <a class="ruta" data-destino="vinos"><i class="hilo"></i><h3>Descubre tu sabor</h3><p class="lee">¿Te gustan los frutos rojos o prefieres las notas tropicales? Recorre la colección y elige tu favorito.</p><span class="accion"><span>Explorar vinos</span><svg aria-hidden="true"><use href="#f"/></svg></span></a>
@@ -734,8 +730,7 @@ const CAMPOS = [
   ['celebration-mini', 'Celebration mini', /celebration.*(mini|187)|mini.*celebration/],
   ['celebration-botella', 'Celebration botella', /celebration/],
   ['escena-brindis', 'Escena de brindis', /brindis/],
-  ['cierre-ancha', 'Cierre horizontal', /cierre.*(horizontal|ancha)|mesa.*horizontal/],
-  ['cierre-mesa', 'Cierre vertical', /cierre|mesa/]
+  ['cierre-terraza', 'Cierre', /cierre|terraza/], ['cierre-terraza-toda', 'Cierre, foto completa', /cierre-toda/]
 ];
 
 /* ───────── Recursos ───────── */

@@ -22,7 +22,8 @@ def escena(n,caja,blur,sale,tinte,fuerza,mesa,sat=1,bri=1,luz=(255,226,180)): # 
     guarda(Image.composite(ImageChops.multiply(im,Image.new("RGB",(S,S),(120,105,130))),im,m),sale,82)
 def primer(n,caja,sale,w,blur): # detalle muy cercano, fuera de foco
     f=abre(n).crop(caja);f=f.resize((w,round(f.height*w/f.width)),Z).filter(G(blur));m=Image.new("L",f.size,0);ImageDraw.Draw(m).ellipse((w*.16,f.height*.16,w*.84,f.height*.84),fill=255);f.putalpha(m.filter(G(w*.075)));guarda(f,sale,80)
-def cierre(): guarda(abre("botellas-mesa-tabla-quesos"),"cierre-mesa.jpg",86) # la foto tal cual, vertical y sin retoques
+def cierre(): # la terraza con amigas; el archivo viene apagado (su blanco es gris), así que solo se le devuelve la luz
+    a=abre("reunion-amigas-terraza-botellas").point(lambda v:min(255,round(v*1.3)));guarda(a.crop((875,0,1905,1280)),"cierre-terraza.jpg",88);guarda(a,"cierre-terraza-toda.jpg",84)
 def mesa(): # la foto completa: a la derecha se ve la mesa servida; abajo se oscurece apenas para el texto
     L=abre("amigas-brindis-sofa-terraza").crop((60,110,1920,1137)).resize((1920,1060),Z);m=Image.new("L",(192,106));m.putdata([int(225*paso((x/192-.36)/.3)*paso((y/106-.28)/.34)) for y in range(106) for x in range(192)])
     guarda(Image.composite(Image.new("RGB",L.size,(24,22,16)),L,m.resize(L.size,Image.BICUBIC)),"mesa-ancha.jpg",86,OV)
