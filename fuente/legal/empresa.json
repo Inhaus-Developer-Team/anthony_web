@@ -7,8 +7,7 @@
  "actualizado": "28 de diciembre de 2026",
  "revisado": false,
  "redes": [
-  {"id": "instagram", "nombre": "Instagram", "url": ""},
-  {"id": "facebook", "nombre": "Facebook", "url": ""},
-  {"id": "tiktok", "nombre": "TikTok", "url": ""}
+  {"id": "instagram", "nombre": "Instagram", "url": "https://www.instagram.com/anthonyvinosec/"},
+  {"id": "facebook", "nombre": "Facebook", "url": "https://www.facebook.com/Anthony.vinosec/"}
  ]
 }

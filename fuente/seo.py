@@ -43,7 +43,7 @@ def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_asci
 def cabeza(u,ruta,d,extra=()):
     """Metadatos comunes. u: dirección pública con barra final; ruta: la de la página dentro del sitio."""
     raiz="../"*ruta.count("/");url=u+("" if ruta=="index.html" else ruta);im=f'{u}medios/social/{d["social"]}.jpg'
-    org={"@type":"Organization","@id":u+"#marca","name":MARCA,"url":u,"logo":u+"medios/sitio/icono-512.png"}
+    org={"@type":"Organization","@id":u+"#marca","name":MARCA,"url":u,"logo":u+"medios/sitio/icono-512.png",**({"sameAs":R} if (R:=[x["url"] for x in EMPRESA["redes"] if x["url"]]) else {})}
     web={"@type":"WebSite","@id":u+"#sitio","name":MARCA,"alternateName":"Anthony Frizzante","url":u,"inLanguage":"es","publisher":{"@id":u+"#marca"}}
     pag={"@type":d["tipo"],"@id":url+"#pagina","url":url,"name":d["titulo"],"description":d["descripcion"],"inLanguage":"es","isPartOf":{"@id":u+"#sitio"},"about":{"@id":u+"#marca"},"primaryImageOfPage":{"@type":"ImageObject","url":im,"width":1200,"height":630}}
     g=[org,web,pag]

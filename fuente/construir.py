@@ -85,7 +85,7 @@ for k in ("acceso","menu-inicio","menu-vinos","menu-contacto"): r4[k]=glob.glob(
 for k in re.findall(r'data-r="([\w-]+)"',cab+est+tramo("<svg hidden>",'<div id="sitio">')+pie): r4.setdefault(k,None)
 rec=[s2(k,f) if f else s(k) if k in r else s2(k,r2[k]) for k,f in r4.items() if k not in("logo-blanco","logo-azul")]+[s("logo-blanco"),s("logo-azul")]
 prod="{\n    "+",\n    ".join(f"'{p['slug']}': "+json.dumps({"nombre":p["nombre"],"formatos":[CLAVE(x) for x in FORM(p)]},ensure_ascii=False) for p in VINOS)+"\n  }"
-k=open(H+"/contacto.html",encoding="utf-8").read()
+k=open(H+"/contacto.html",encoding="utf-8").read().replace("{{CANALES}}",json.dumps([{"texto":x["nombre"],"url":x["url"]} for x in seo.EMPRESA["redes"] if x["url"]],ensure_ascii=False))
 for a,x in (("CSS_COMUN",css),("ACCESO",tramo("<svg hidden>",'<div id="sitio">')),("CABECERA",cab),("PIE",pie),("JS_COMUN",comun4),("PRODUCTOS",prod)): k=k.replace("{{"+a+"}}",x)
 k=re.sub(r"\{\{([\w-]+\.ttf)\}\}",lambda m:"data:font/ttf;base64,"+b(next(q for q in (H+"/marca/"+m[1],) if os.path.exists(q))),k).replace("{{RECURSOS}}","\n".join(rec))
 publica("contacto.html",k)
