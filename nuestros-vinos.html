@@ -31,7 +31,10 @@
   --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--curva:cubic-bezier(.22,.7,.2,1);
   color-scheme:light;
 }
-@media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36vw,34px);--cta:clamp(17px,1.2vw,27px)}}
+@media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36*var(--v),34px);--cta:clamp(17px,1.2*var(--v),27px)}}
+/* Letra en escritorio: hasta 1728 px (portátil) crece con el ancho; desde ahí se queda en la medida de un portátil grande, y solo vuelve a crecer en monitores muy anchos */
+:root{--v:1vw}
+@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(9.6*var(--v),20svh)}.texto2 h2{max-width:6.5em}}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a,button,label{touch-action:manipulation}
@@ -40,9 +43,9 @@ body{background:var(--calido);color:var(--tinta);font:400 17px/1.6 var(--lectura
 body.fijo{overflow:hidden}
 img,video{display:block;max-width:100%}
 h1,h2,h3{font-family:var(--titulares);font-weight:300;line-height:1.02;letter-spacing:-.005em;text-wrap:balance}
-h1{font-size:clamp(56px,min(10vw,21svh),224px);line-height:.94}
-h2{font-size:clamp(40px,min(7.8vw,15svh),144px)}
-h3{font-size:clamp(32px,3.5vw,54px);font-weight:400;line-height:1.05}
+h1{font-size:clamp(56px,min(10*var(--v),21svh),224px);line-height:.94}
+h2{font-size:clamp(40px,min(7.8*var(--v),15svh),144px)}
+h3{font-size:clamp(32px,3.5*var(--v),54px);font-weight:400;line-height:1.05}
 p{max-width:min(46ch,100%);text-wrap:pretty}
 .lee{max-width:25em;font-size:var(--cuerpo);line-height:1.55}
 /* Línea de titular: máscara propia y salto deliberado */
@@ -116,7 +119,7 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 #menu .cierra{min-height:44px;min-width:44px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:12px}
 #menu .cierra svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.3}
 #menu ul{list-style:none;padding:112px var(--m) 40px;align-self:center;display:grid;gap:4px}
-#menu li a{display:inline-block;padding:8px 0;font:300 clamp(40px,5.4vw,80px)/1.05 var(--titulares);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 92%/0 1px no-repeat;transition:background-size .5s var(--curva)}
+#menu li a{display:inline-block;padding:8px 0;font:300 clamp(40px,5.4*var(--v),80px)/1.05 var(--titulares);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 92%/0 1px no-repeat;transition:background-size .5s var(--curva)}
 #menu li a:focus-visible,#menu li a:active{background-size:100% 1px}
 @media (hover:hover) and (pointer:fine){#menu li a:hover,footer nav a:hover{background-size:100% 1px}}
 #menu .foto{position:relative;overflow:hidden;min-height:38svh;background:var(--tinta)}
@@ -144,7 +147,7 @@ main{position:relative;z-index:1}
 @media (min-width:700px) and (min-height:760px) and (prefers-reduced-motion:no-preference){footer{position:sticky;bottom:0}}
 footer{box-shadow:0 -2px 0 var(--tinta);background:var(--tinta);color:var(--blanco);padding:clamp(64px,8vw,120px) var(--m) 36px}
 footer .logo{width:clamp(190px,24vw,340px)}
-footer .lema{font:300 clamp(26px,2.6vw,38px)/1.15 var(--titulares);margin-top:26px}
+footer .lema{font:300 clamp(26px,2.6*var(--v),38px)/1.15 var(--titulares);margin-top:26px}
 footer nav{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 clamp(28px,9vw,80px);margin:40px 0 34px}footer nav ul{list-style:none;padding:0;margin:0}footer nav a{white-space:nowrap}
 .redes{display:flex;gap:10px;margin-top:26px}
 .redes :is(a,button){width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.42);border-radius:50%;color:var(--blanco);transition:background-color .2s,color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
@@ -175,7 +178,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 #acceso::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,26,52,.35),var(--tinta) 46%)}
 #acceso .panel{position:relative;z-index:2;align-self:end;padding:32px var(--m) 40px;outline:none}
 #acceso .logo{width:clamp(150px,15vw,220px);margin-bottom:clamp(28px,5svh,56px)}
-#acceso h2{font-size:clamp(40px,5vw,72px)}
+#acceso h2{font-size:clamp(40px,5*var(--v),72px)}
 #acceso .lee{margin:18px 0 20px}
 #acceso .panel div{display:grid;justify-items:start;gap:6px}
 /* Las respuestas son botones: lleno para entrar, con contorno para la negativa */
@@ -204,7 +207,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
   #menu .foto img.cubre{object-position:50% 22%!important}
   #menu .foto::after{content:"";z-index:2;inset:0;position:absolute;background:linear-gradient(180deg,rgba(27,26,52,.62),transparent 110px)}
   #menu ul{grid-area:2/1/3/3;padding:22px var(--m) 14px;gap:0;overflow:auto;overscroll-behavior:contain;touch-action:pinch-zoom}
-  #menu li a{font-size:clamp(40px,11.6vw,68px);padding:7px 0;display:block;width:fit-content}
+  #menu li a{font-size:clamp(40px,11.6*var(--v),68px);padding:7px 0;display:block;width:fit-content}
   #menu>.idiomas{display:flex;grid-area:3/1;justify-self:start;align-self:start;margin:14px 0 calc(20px + env(safe-area-inset-bottom,0px)) var(--m)}
   #menu .cierra{grid-area:3/2;margin-right:var(--m);padding:8px 0 calc(14px + env(safe-area-inset-bottom,0px));min-height:52px;font-size:16px;box-sizing:content-box}
 }
@@ -224,17 +227,17 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 #previa{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;width:100%;max-width:none;border:0;padding:28px var(--m) 28px;background:var(--tinta);color:var(--blanco)}
 #previa::backdrop{background:rgba(27,26,52,.35)}
 #previa .fila{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between}
-#previa h2{font-size:clamp(32px,4vw,56px)}
+#previa h2{font-size:clamp(32px,4*var(--v),56px)}
 #previa p{margin-top:8px}
 #previa[open]{animation:aparece .3s ease-out}
 
 /* Ultrawide: cabecera, selector, idioma y pie crecen con la pantalla */
-@media (min-width:2200px) and (orientation:landscape){
+@media (min-width:3000px) and (orientation:landscape){
   header{height:124px}header .logo{width:clamp(200px,8.6vw,320px)}
   .util,footer .idiomas{zoom:1.45}
-  .ir button{font-size:clamp(30px,1.5vw,54px);min-height:72px}
+  .ir button{font-size:clamp(30px,1.5*var(--v),54px);min-height:72px}
   #pausa{font-size:20px}
-  footer .logo{width:min(17vw,620px)}footer .lema{font-size:min(1.9vw,70px)}footer .base{font-size:clamp(18px,.75vw,26px)}
+  footer .logo{width:min(17vw,620px)}footer .lema{font-size:min(1.9*var(--v),70px)}footer .base{font-size:clamp(18px,.75*var(--v),26px)}
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -322,7 +325,8 @@ main{background:var(--calido);overflow-x:clip}
 }
 @media (orientation:portrait) and (max-height:620px){#inicio{--HP:min(82vw,33svh);--tf:min(17.6vw,13.5svh)}}
 @media (orientation:landscape) and (min-aspect-ratio:23/10) and (min-height:560px){#t1{font-size:21.5svh}}
-@media (orientation:landscape) and (max-height:559px){#inicio{min-height:max(100svh,360px);--piso:44px}#t1{top:64px;font-size:min(11.4vw,21.5svh)}#inicio .apoyo{font-size:16px;line-height:1.45}}
+@media (min-width:1729px) and (orientation:landscape){#t1{font-size:min(11.65*var(--v),21.5svh)}}
+@media (orientation:landscape) and (max-height:559px){#inicio{min-height:max(100svh,360px);--piso:44px}#t1{top:64px;font-size:min(11.4*var(--v),21.5svh)}#inicio .apoyo{font-size:16px;line-height:1.45}}
 /* Entrada: la luz cae, los vinos se posan uno tras otro y el titular sube */
 .entra #t1 i{animation:sube .9s .1s var(--curva) both}
 .entra .franjas .f i{animation:cae-luz .9s calc(var(--n)*70ms) var(--va) both}
@@ -336,18 +340,18 @@ main{background:var(--calido);overflow-x:clip}
 /* 02.02 Filtros */
 #coleccion{position:relative;z-index:1}
 .titulo2{padding:clamp(72px,13svh,150px) var(--m) clamp(24px,5svh,56px)}
-.titulo2 h2{font-size:clamp(42px,min(6.7vw,14svh),170px)}
+.titulo2 h2{font-size:clamp(42px,min(6.7*var(--v),14svh),170px)}
 .barra-f{position:sticky;top:0;z-index:2;height:var(--barra);background:var(--calido);padding:0 var(--m);transition:transform .45s var(--curva)}
 .barra-f.fija{z-index:10}
 .barra-f.baja-cab{transform:translateY(84px)}
 .filtros{position:relative;display:flex;height:100%;gap:clamp(28px,3.4vw,84px);border-bottom:1px solid rgba(27,26,52,.24)}
-.filtros button{height:100%;min-width:44px;font:500 clamp(17px,1.3vw,30px)/1 var(--lectura);color:var(--tinta);white-space:nowrap}
+.filtros button{height:100%;min-width:44px;font:500 clamp(17px,1.3*var(--v),30px)/1 var(--lectura);color:var(--tinta);white-space:nowrap}
 .filtros button span{display:inline-block;opacity:.66;transition:opacity .2s ease,transform .16s var(--sale)}
 .filtros [aria-pressed=true] span{opacity:1}.filtros button:active span{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.filtros button:hover span{opacity:1}}
 .filtros button:focus-visible{outline:0}.filtros button:focus-visible span{outline:2px solid currentColor;outline-offset:5px}
 .filtros .raya{position:absolute;left:0;bottom:-2px;width:100px;height:3px;background:var(--tinta);transform-origin:0 0;transition:transform .42s var(--va)}
-@media (max-width:480px){.filtros{gap:0;justify-content:space-between}.filtros button{font-size:clamp(16px,4.4vw,18px)}}
+@media (max-width:480px){.filtros{gap:0;justify-content:space-between}.filtros button{font-size:clamp(16px,4.4*var(--v),18px)}}
 
 /* 02.03 Colección: tarjetas cortas con lo esencial. El envase, el nombre, las presentaciones y el enlace; lo demás vive en cada ficha */
 .malla{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--hueco:clamp(12px,1.4vw,28px);gap:var(--hueco);padding:clamp(20px,2.4vw,44px) var(--m) clamp(48px,8svh,110px);--B:clamp(270px,min(45svh,26vw),720px);--aire:clamp(26px,4svh,56px);--lata:.62;--mini:.58}
@@ -369,11 +373,11 @@ main{background:var(--calido);overflow-x:clip}
 .haz::after{top:calc(var(--B) + var(--aire) - .035*var(--B) - 1px);bottom:-40px;transform-origin:50% 0;transform:skewX(34deg);opacity:.75}
 .haz i{position:absolute;inset:calc(var(--B) + var(--aire) - .035*var(--B)) 0 0;background:rgba(255,255,255,.26)}
 /* Nombre arriba; debajo, el enlace a la izquierda y las presentaciones a la derecha, en la misma línea */
-.dato{--px:clamp(20px,1.75vw,44px);--h3:clamp(32px,min(2.9vw,6.2svh),76px);flex:1;display:grid;grid-template:auto 1fr/1fr auto;align-items:end;gap:clamp(10px,1.8svh,24px) 16px;padding:clamp(20px,3svh,40px) var(--px) clamp(20px,2.6svh,36px)}
+.dato{--px:clamp(20px,1.75vw,44px);--h3:clamp(32px,min(2.9*var(--v),6.2svh),76px);flex:1;display:grid;grid-template:auto 1fr/1fr auto;align-items:end;gap:clamp(10px,1.8svh,24px) 16px;padding:clamp(20px,3svh,40px) var(--px) clamp(20px,2.6svh,36px)}
 .dato h3{grid-column:1/-1;font-weight:300}
 .dato h3 small{display:block;font-size:calc(var(--h3)*.44);font-weight:400;line-height:1.1;margin-bottom:.16em}
 .dato h3 span{display:block;font-size:var(--h3);line-height:.98;letter-spacing:-.01em}
-.dato .ficha{grid-area:2/2;font-size:clamp(15px,1.06vw,24px);line-height:1.4;font-weight:500;text-align:right;max-width:none}
+.dato .ficha{grid-area:2/2;font-size:clamp(15px,1.06*var(--v),24px);line-height:1.4;font-weight:500;text-align:right;max-width:none}
 .dato .ficha span{display:block;white-space:nowrap}.dato .ficha span[hidden]{display:none}
 .dato .ficha i{font-style:normal}.dato .ficha i+i{margin-left:.2em;padding-left:.46em;background:linear-gradient(currentColor,currentColor) 0 56%/1px .82em no-repeat}
 /* En los teléfonos más angostos no caben en una línea: cada tamaño ocupa la suya */
@@ -414,7 +418,7 @@ main{background:var(--calido);overflow-x:clip}
 .vino.solo .sitio-v{grid-area:1/2;height:100%;min-height:calc(var(--B) + 40px)}
 .vino.solo .pies{bottom:clamp(46px,8svh,110px)}
 .vino.solo .dato{grid-area:1/1;align-self:center;padding-left:var(--m);display:flex;flex-direction:column;align-items:flex-start}
-.vino.solo .dato{--h3:clamp(52px,min(6.6vw,15svh),180px)}
+.vino.solo .dato{--h3:clamp(52px,min(6.6*var(--v),15svh),180px)}
 .vino.solo .dato .cata{font-size:var(--cuerpo)}
 .vino.solo .dato .accion{align-self:flex-start;margin-top:12px}
 .vino.solo .haz{--pl:calc(clamp(46px,8svh,110px) + .035*var(--B))}
@@ -425,7 +429,7 @@ main{background:var(--calido);overflow-x:clip}
 /* Tableta y móvil */
 @media (orientation:portrait),(max-width:899px){
   .malla{grid-template-columns:repeat(2,minmax(0,1fr));--B:clamp(260px,min(36svh,46vw),620px)}
-  .dato{--h3:clamp(32px,4.8vw,54px);--px:clamp(18px,2.8vw,34px)}.dato .ficha{font-size:clamp(15px,1.9vw,19px)}
+  .dato{--h3:clamp(32px,4.8vw,54px);--px:clamp(18px,2.8vw,34px)}.dato .ficha{font-size:clamp(15px,1.9*var(--v),19px)}
   .vino.solo{--B:min(64svh,84vw);display:flex;flex-direction:column;align-items:stretch;min-height:0}
   .vino.solo .sitio-v{height:calc(var(--B) + 56px);min-height:0}.vino.solo .pies{bottom:0}
   .vino.solo .haz{--pl:0px}.vino.solo .haz::before{left:calc(50% - .42*var(--B));width:calc(.84*var(--B));height:calc(var(--B) + 116px - .035*var(--B));bottom:auto}
@@ -449,7 +453,7 @@ main{background:var(--calido);overflow-x:clip}
   .vino:not(.solo).der .dato{padding:20px 4px 20px 18px}
   .vino:not(.solo) .dato h3 small{font-size:calc(var(--h3)*.5)}
   .vino:not(.solo) .dato>*{align-self:flex-start}
-  .vino:not(.solo) .dato .ficha{text-align:left;font-size:clamp(14.5px,4vw,17px)}
+  .vino:not(.solo) .dato .ficha{text-align:left;font-size:clamp(14.5px,4*var(--v),17px)}
   .vino.par.der:not(.solo) .p-l{order:-1}
 }
 @media (orientation:landscape) and (max-height:559px){.malla{--B:max(220px,58svh);--aire:22px}.vino.solo{--B:max(300px,84svh);min-height:0}.vino.solo .sitio-v{min-height:calc(var(--B) + 60px)}.vino.solo .pies{bottom:20px}.vino.solo .haz{--pl:calc(20px + .035*var(--B))}.vino:not(.solo) .dato{--h3:32px}}
@@ -463,16 +467,16 @@ main{background:var(--calido);overflow-x:clip}
 .escena::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(18,20,10,.6),rgba(18,20,10,.46) 34%,transparent 58%),linear-gradient(0deg,rgba(18,20,10,.34),transparent 46%)}
 .velo{position:absolute;z-index:1;left:0;right:0;top:0;height:150%;background:linear-gradient(0deg,transparent,#1d1c12 33%);transform:translateY(-101%);pointer-events:none}
 .doble .verso{position:absolute;z-index:2;left:57.5%;right:var(--m);bottom:clamp(30px,min(9svh,5.4vw),110px)}
-.doble h2{font-size:min((42.5vw - var(--m))/6.05,22svh);line-height:.98;white-space:nowrap}
+.doble h2{font-size:min((42.5*var(--v) - var(--m))/6.05,22svh);line-height:.98;white-space:nowrap}
 .doble .verso p{margin-top:clamp(12px,2.6svh,32px);max-width:25em}
 @media (orientation:portrait){
   .doble{height:172vw;max-height:none}
   .escena .ancha{display:none}.escena .alta{display:block;top:-2%;height:104%;object-position:50% 0}
   .escena::after{background:linear-gradient(0deg,rgba(18,16,10,.62),rgba(18,16,10,.4) 34%,transparent 52%)}
   .doble .verso{left:var(--m);bottom:clamp(30px,8vw,80px)}
-  .doble h2{font-size:min(16.6vw,150px)}
+  .doble h2{font-size:min(16.6*var(--v),150px)}
 }
-@media (orientation:portrait) and (min-width:700px){.doble{height:150vw}.doble h2{font-size:13.4vw}}
+@media (orientation:portrait) and (min-width:700px){.doble{height:150vw}.doble h2{font-size:calc(13.4*var(--v))}}
 
 footer{position:relative}
 /* 02.05 Cierre: los colores se recogen hacia arriba y la familia se enciende sobre el azul */
@@ -480,7 +484,7 @@ footer{position:relative}
 .telon{position:absolute;inset:0 0 auto;height:100%;z-index:3;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;pointer-events:none}
 .telon i{background:var(--c);transform-origin:0 0;transform:scaleY(0);margin-right:-1px}
 .dice{display:grid;padding:clamp(88px,13svh,170px) var(--m) 0;gap:clamp(18px,3svh,36px)}
-#cierre h2{font-size:clamp(50px,min(16.2vw,12svh),130px);line-height:.96}
+#cierre h2{font-size:clamp(50px,min(16.2*var(--v),12svh),130px);line-height:.96}
 /* «your Anthony» e «il tuo Anthony» son más largos que «tu Anthony» */
 :lang(en) #t4 .lin{font-size:.78em}:lang(it) #t4 .lin{font-size:.75em}
 #cierre .dice .accion{margin-top:6px}
@@ -495,7 +499,7 @@ footer{position:relative}
 @media (max-width:699px) and (orientation:portrait){.telon .gr{display:none}}
 @media (min-width:900px) and (orientation:landscape){
   .dice{grid-template-columns:1fr auto;align-items:end;column-gap:6vw}
-  #cierre h2{font-size:min(10.4vw,20svh)}
+  #cierre h2{font-size:min(10.4*var(--v),20svh)}
   .dice .lado{padding-bottom:1.1vw;max-width:22em}
 }
 @media (orientation:landscape) and (max-height:559px){.dice{grid-template-columns:1fr auto;align-items:end;padding-top:64px}#cierre h2{font-size:58px}.friso{--F:min(230px,30vw)}}
