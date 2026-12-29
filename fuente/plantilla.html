@@ -17,7 +17,7 @@
   --lectura:"General Sans",Arial,sans-serif;
   --tinta:#1B1A34;--blanco:#FFFFFF;--lavanda:#AA95DB;--gris:#E6E6E6;--calido:#F8F6F2;
   --oro:#8A704C;--bruma:#A2B9C7;
-  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);
+  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);--ease-ed:cubic-bezier(0.22,1,0.36,1);
   color-scheme:light;
 }
 @media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36*var(--v),34px);--cta:clamp(17px,1.2*var(--v),27px)}}
@@ -51,8 +51,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .frase,.lema,#menu li a,h1,h2,h3{font-variant-ligatures:none!important}
 /* Enlace de texto: línea fina y flecha de trazo */
 .accion{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500;font-size:var(--cta);text-decoration:none;cursor:pointer}
-.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--curva)}
-.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .4s var(--curva)}
+.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size 260ms var(--ease-ed),color 260ms var(--ease-ed)}
+.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform 380ms var(--ease-ed),opacity 260ms var(--ease-ed)}
 .accion svg.baja{width:12px;height:20px}
 @media (hover:hover) and (pointer:fine){.accion:hover span,a:hover .accion span{animation:traza .7s var(--curva)}.accion:hover svg,a:hover .accion svg{animation:pasa .6s var(--curva)}.accion:hover svg.baja{animation-name:cae}}
 
@@ -61,7 +61,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 @keyframes cae{45%{transform:translateY(14px);opacity:0}46%{transform:translateY(-12px);opacity:0}}
 
 /* Respuesta al dedo: inmediata al apoyar, suave al soltar */
-.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:opacity .16s ease-out,transform .16s cubic-bezier(.23,1,.32,1)}
+.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:color 260ms var(--ease-ed),background-color 280ms var(--ease-ed),border-color 260ms var(--ease-ed),opacity 260ms var(--ease-ed),transform 380ms var(--ease-ed)}
 .accion:active,a:active .accion{transform:scale(.97)}
 .accion:active span,a:active .accion span{background-size:62% 1px;transition-duration:.12s}
 .accion:active svg,a:active .accion svg{transform:translateX(7px);transition-duration:.12s}
@@ -177,7 +177,7 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 /* 01.03 Momentos */
 #momentos{position:relative;z-index:1;overflow-x:clip}
 #hojas{pointer-events:none}
-#momentos .cols{background:var(--calido);transition:background-color .6s linear}
+#momentos .cols{background:var(--calido);transition:background-color 480ms var(--ease-ed)}
 /* Sol de media tarde sobre el muro: la misma luz de la escena de Italia, en el tono de la mora */
 .sol{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
 .sol i{position:absolute;inset:-12% -30% -12% -6%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent 0 7%,#e9e0f7 9% 37%,transparent 39% 43%,#e9e0f7 45% 76%,transparent 78%)}
@@ -200,12 +200,12 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 /* Selector editorial: una línea fina y un trazo que se desliza sobre ella */
 .ir{display:none;position:relative;gap:clamp(24px,2.6vw,52px);border-bottom:1px solid rgba(27,26,52,.24)}
 .ir button{position:relative;min-height:52px;min-width:44px;font:400 clamp(20px,1.65*var(--v),30px)/1 var(--titulares);font-variant-ligatures:none;color:var(--tinta)}
-.ir button span{opacity:.62;transition:opacity .25s ease-out,transform .16s ease-out!important}.ir [aria-current] span{opacity:1}
+.ir button span{opacity:.62;transition:color 260ms var(--ease-ed),opacity 260ms var(--ease-ed),transform 260ms var(--ease-ed)!important}.ir [aria-current] span{opacity:1}
 @media (hover:hover) and (pointer:fine){.ir button:hover span{opacity:1}}
 .ir .raya{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--acento)}
 #momentos[data-activo=sobremesa],[data-m=sobremesa]{--acento:#7A62B5}#momentos[data-activo=picnic] .ir,[data-m=picnic]{--acento:#C22F47}#momentos[data-activo=brindis] .ir,[data-m=brindis]{--acento:var(--oro)}
 .cuadro{position:relative;height:min(118vw,86svh);overflow:hidden;background:#F1EDF7}[data-m=picnic] .cuadro{background:#FAEBE6}[data-m=brindis] .cuadro{background:#E6EDF1}
-.cuadro .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
+.cuadro .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .pie{position:absolute;left:50%;top:0;height:80%;width:100%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:4.5%}
 .pie>span{position:relative;height:var(--h);flex:none}
 /* Contacto: un núcleo oscuro justo bajo la base y una sombra larga que cae hacia el lado contrario a la luz */
@@ -245,7 +245,7 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 @media (hover:hover) and (pointer:fine){ /* el encuadre se inclina apenas hacia el camino señalado */
   .ultima:has(.ruta:first-child:hover) .encuadre>div{transform:scale(1.035) translateX(1.1%)}
   .ultima:has(.ruta:last-child:hover) .encuadre>div{transform:scale(1.035) translateX(-1.1%)}
-  .ruta h3,.ruta .lee{transition:opacity .35s}.rutas:hover .ruta:not(:hover) :is(h3,.lee){opacity:.72}
+  .ruta h3,.ruta .lee{transition:opacity 260ms var(--ease-ed)}.rutas:hover .ruta:not(:hover) :is(h3,.lee){opacity:.72}
 }
 
 /* 01.05 Pie: el cierre se levanta y lo descubre */
@@ -284,7 +284,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 /* Primer plano desenfocado */
 .primer{position:absolute;pointer-events:none;width:46%;height:auto;max-width:none;right:-16%;bottom:-9%;opacity:.95}
-.primer[data-m=picnic]{right:auto;left:-14%;bottom:-4%}.primer[data-m=brindis]{width:62%;right:-24%;bottom:-14%}
+.primer[data-m=picnic]{right:auto;left:-14%;bottom:-4%}.primer[data-m=brindis]{display:none;width:62%;right:-24%;bottom:-14%}
 .pal{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .05em .1em 0;margin:-.12em -.05em -.1em 0}.pal>i{display:inline-block;font-style:normal}
 
 /* Composición de «¿Qué plan tienes hoy?»: horizontal y vertical */
@@ -356,7 +356,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
   .cols .columna{grid-area:1/1;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:4svh 2vw 0 var(--m);z-index:3}
   .escenario{display:block;grid-area:1/2;position:sticky;top:0;height:100svh;z-index:2}
   .escenario .cuadro{height:100%;isolation:isolate}
-  .escenario .fondo{height:108%;top:-4%;object-position:50% 77%}
+  .escenario .fondo{height:108%;top:-4%;object-position:center}
   .actores{position:absolute;inset:0;clip-path:inset(-300% 0 0 0)}
   .actores .pie{left:0;transform:none;height:84%}
   .ir{display:flex;margin-bottom:clamp(26px,5svh,56px)}
@@ -414,7 +414,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 .movil .escenario{z-index:2}
 .movil .escenario .cuadro,.movil .actores{height:calc(100svh - var(--panel,300px))}
 .movil .escenario .cuadro{isolation:isolate}
-.movil .escenario .fondo{height:112%;top:-6%;object-position:50% 84%}
+.movil .escenario .fondo{height:112%;top:-6%;object-position:center}
 .movil .actores{position:absolute;inset:0 0 auto;clip-path:inset(-300% 0 0 0)}
 /* Al volver a subir aparece la cabecera: el producto se retira un paso para no quedar debajo */
 .movil #actores{transform-origin:50% 92%;transition:transform .45s var(--curva)}

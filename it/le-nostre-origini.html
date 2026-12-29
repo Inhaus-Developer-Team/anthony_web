@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="6277810931">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='6277810931'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="578914e3c7">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='578914e3c7'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Le nostre origini: un vigneto in Italia | Anthony Frizzante</title>
 <meta name="description" content="Entra nel vigneto di Anthony in Italia, avvicinati all’uva e scopri cosa rende frizzante un vino e cosa significa dolce far niente.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -29,7 +29,7 @@
   --lectura:"General Sans",Arial,sans-serif;
   --tinta:#1B1A34;--blanco:#FFFFFF;--lavanda:#AA95DB;--gris:#E6E6E6;--calido:#F8F6F2;
   --oro:#8A704C;--bruma:#A2B9C7;
-  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);
+  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);--ease-ed:cubic-bezier(0.22,1,0.36,1);
   color-scheme:light;
 }
 @media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36*var(--v),34px);--cta:clamp(17px,1.2*var(--v),27px)}}
@@ -63,8 +63,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .frase,.lema,#menu li a,h1,h2,h3{font-variant-ligatures:none!important}
 /* Enlace de texto: línea fina y flecha de trazo */
 .accion{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500;font-size:var(--cta);text-decoration:none;cursor:pointer}
-.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--curva)}
-.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .4s var(--curva)}
+.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size 260ms var(--ease-ed),color 260ms var(--ease-ed)}
+.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform 380ms var(--ease-ed),opacity 260ms var(--ease-ed)}
 .accion svg.baja{width:12px;height:20px}
 @media (hover:hover) and (pointer:fine){.accion:hover span,a:hover .accion span{animation:traza .7s var(--curva)}.accion:hover svg,a:hover .accion svg{animation:pasa .6s var(--curva)}.accion:hover svg.baja{animation-name:cae}}
 
@@ -73,7 +73,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 @keyframes cae{45%{transform:translateY(14px);opacity:0}46%{transform:translateY(-12px);opacity:0}}
 
 /* Respuesta al dedo: inmediata al apoyar, suave al soltar */
-.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:opacity .16s ease-out,transform .16s cubic-bezier(.23,1,.32,1)}
+.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:color 260ms var(--ease-ed),background-color 280ms var(--ease-ed),border-color 260ms var(--ease-ed),opacity 260ms var(--ease-ed),transform 380ms var(--ease-ed)}
 .accion:active,a:active .accion{transform:scale(.97)}
 .accion:active span,a:active .accion span{background-size:62% 1px;transition-duration:.12s}
 .accion:active svg,a:active .accion svg{transform:translateX(7px);transition-duration:.12s}
@@ -261,7 +261,7 @@ main{background:var(--calido);overflow-x:clip}
 header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanco{opacity:0}
 .toma{position:absolute;inset:0;overflow:hidden}
 .toma>*,.cam>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.toma video{opacity:0;transition:opacity .6s ease-out}.toma video.lista{opacity:1}
+.toma video{opacity:0;transition:opacity 500ms var(--ease-ed)}.toma video.lista{opacity:1}
 /* Safari une letras (CC, TO, RI) aunque haya interletraje: se desactiva para que el nombre y los titulares se lean igual en todos los navegadores */
 *{font-variant-ligatures:none!important}
 .pausa{min-height:44px;min-width:44px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
@@ -298,7 +298,7 @@ main .lin{width:max-content;padding-right:.06em}
 .credo em{font:400 1.42em/1 var(--titulares);letter-spacing:.005em;white-space:nowrap;margin:0 .04em}
 .credo b{font-weight:inherit}
 .instante{overflow:hidden;position:relative;width:62vw;aspect-ratio:4/5;justify-self:end;margin-right:calc(var(--m)*-1)}
-.instante img{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+.instante img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 #t1 .t-m,#t2 .t-m{display:block}#t1 .t-d,#t2 .t-d{display:none}
 @media (min-width:900px) and (orientation:landscape){
   #t1 .t-m,#t2 .t-m{display:none}#t1 .t-d,#t2 .t-d{display:block}
@@ -330,8 +330,8 @@ main .lin{width:max-content;padding-right:.06em}
 .mandos{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:6px 24px}
 .lugar{font:400 clamp(20px,1.7*var(--v),34px)/1 var(--titulares);font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
 .flechas{display:flex;gap:clamp(4px,3vw,48px)}
-.flechas button{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:500;font-size:var(--cta);transition:opacity .25s}
-.flechas svg{width:26px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .4s var(--sale)}
+.flechas button{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:500;font-size:var(--cta);transition:color 260ms var(--ease-ed),opacity 260ms var(--ease-ed)}
+.flechas svg{width:26px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform 380ms var(--ease-ed)}
 .flechas [data-va="-1"] svg{transform:scaleX(-1)}
 .flechas span{padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
 .flechas [aria-disabled=true]{opacity:.38;cursor:default}
@@ -344,7 +344,7 @@ main .lin{width:max-content;padding-right:.06em}
 #enologo{position:relative;background:var(--calido);padding:clamp(64px,11svh,150px) 0 clamp(72px,13svh,170px)}
 .autor{position:relative;--fw:74vw;--fh:112vw;--fx:26vw;--fy:0px;--nx:var(--m);--ny:66vw;--n:clamp(54px,19.6vw,150px)}
 .retrato{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);overflow:hidden;background:#3c4527}
-.retrato img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:62% 50%}
+.retrato img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:center}
 .retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(var(--sombra),.5) 62%,rgba(var(--sombra),.42) 84%,rgba(var(--sombra),.2))}
 .nombre{font:300 var(--n)/.95 var(--titulares);letter-spacing:-.005em;white-space:nowrap}
 #t4{position:absolute;left:var(--nx);top:var(--ny);margin:0}
@@ -525,7 +525,7 @@ main .lin{width:max-content;padding-right:.06em}
 
 <section id="enologo" aria-labelledby="t4"><div class="autor">
   <h2 id="t4" class="nombre"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></h2>
-  <figure class="retrato" id="retrato"><img id="retrato-img" alt=""><div class="nombre b" aria-hidden="true"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></div></figure>
+  <figure class="retrato" id="retrato"><img id="retrato-img" alt="" data-todo-reemplazo="foto-real-antonio-maccieri"><div class="nombre b" aria-hidden="true"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></div></figure>
   <div class="resena"><p class="cargo">Enologo italiano</p><p class="lee">Il suo lavoro cerca l’equilibrio tra frutta, dolcezza e bollicine.</p></div>
 </div></section>
 
@@ -611,7 +611,7 @@ main .lin{width:max-content;padding-right:.06em}
 <script type="text/plain" id="r-copa-h" data-t="image/jpeg" data-d="2400x1208" data-u="../medios/sitio/copa-h.jpg?v=14f069"></script>
 <script type="text/plain" id="r-copa-t" data-t="image/jpeg" data-d="1400x1905" data-u="../medios/sitio/copa-t.jpg?v=4e8332"></script>
 <script type="text/plain" id="r-copa-v" data-t="image/jpeg" data-d="1085x2356" data-u="../medios/sitio/copa-v.jpg?v=2fd4ec"></script>
-<script type="text/plain" id="r-enologo" data-t="image/webp" data-d="1120x1680" data-u="../medios/sitio/enologo.webp?v=ce90aa"></script>
+<script type="text/plain" id="r-enologo" data-t="image/webp" data-d="1281x1920" data-u="../medios/sitio/enologo.webp?v=86f9e3"></script>
 <script type="text/plain" id="r-g1-h" data-t="image/webp" data-d="1920x1080" data-u="../medios/sitio/g1-h.webp?v=1d00e5"></script>
 <script type="text/plain" id="r-g1-v" data-t="image/webp" data-d="900x1600" data-u="../medios/sitio/g1-v.webp?v=b5c5d2"></script>
 <script type="text/plain" id="r-g2-h" data-t="image/webp" data-d="1920x1080" data-u="../medios/sitio/g2-h.webp?v=d9672a"></script>
@@ -622,7 +622,7 @@ main .lin{width:max-content;padding-right:.06em}
 <script type="text/plain" id="r-g4-v" data-t="image/webp" data-d="900x1600" data-u="../medios/sitio/g4-v.webp?v=7e066e"></script>
 <script type="text/plain" id="r-g5-h" data-t="image/webp" data-d="1920x1080" data-u="../medios/sitio/g5-h.webp?v=115922"></script>
 <script type="text/plain" id="r-g5-v" data-t="image/webp" data-d="900x1600" data-u="../medios/sitio/g5-v.webp?v=d92866"></script>
-<script type="text/plain" id="r-sobremesa" data-t="image/webp" data-d="1200x1600" data-u="../medios/sitio/sobremesa.webp?v=f157bc"></script>
+<script type="text/plain" id="r-sobremesa" data-t="image/webp" data-d="1281x1920" data-u="../medios/sitio/sobremesa.webp?v=082f7f"></script>
 <script type="text/plain" id="r-vinedo-h" data-t="image/jpeg" data-d="1920x1080" data-u="../medios/sitio/vinedo-h.jpg?v=ab4bb4"></script>
 <script type="text/plain" id="r-vinedo-v" data-t="image/jpeg" data-d="720x1280" data-u="../medios/sitio/vinedo-v.jpg?v=3c97bc"></script>
 <script type="text/plain" id="r-acceso-lago" data-t="image/jpeg" data-d="2360x1281" data-u="../medios/sitio/acceso-lago.jpg?v=d974db"></script>

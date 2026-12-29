@@ -42,8 +42,8 @@ def sociales(): # 1200 × 630, para WhatsApp y redes
 if __name__=="__main__":
     random.seed(4)
     lago();foto("tres-botellas-tabla-picada","menu-vinos.jpg",(0,260,1281,1920),1000);foto("dj-amigas-copas-vertical","menu-inicio.jpg",None,1000);foto("amigas-conversando-copas-bar","menu-contacto.jpg",None,1000)
-    escena("botellas-velas-atardecer-amigas",(190,110,1010,684),9,"escena-sobremesa.jpg",(150,120,160),.12,(226,217,226),.95,1.08)
-    escena("latas-picnic-frutas",(960,240,1920,960),8,"escena-picnic.jpg",(214,120,90),.06,(240,222,200),1.05,1.1)
-    escena("brindis-copas-ventana",(0,330,1281,1200),3,"escena-brindis.jpg",(162,185,199),.42,(205,217,225),.55,1.02,(255,232,196))
-    primer("tres-botellas-tabla-picada",(560,1180,960,1500),"primer-sobremesa.webp",600,8);primer("latas-picnic-frutas",(40,560,400,960),"primer-picnic.webp",600,9);primer("amigas-brindis-sofa-terraza",(1660,190,1920,380),"primer-brindis.webp",700,9)
+    escena("botellas-mesa-tabla-quesos",(0,500,1281,1400),9,"escena-sobremesa.jpg",(150,120,160),.12,(226,217,226),.95,1.08)
+    escena("picnic-lago-atardecer-amigas",(0,0,1920,1280),8,"escena-picnic.jpg",(214,120,90),.06,(240,222,200),1.05,1.1)
+    escena("amigas-dj-musica-terraza",(0,0,1920,1281),3,"escena-brindis.jpg",(162,185,199),.42,(205,217,225),.55,1.02,(255,232,196))
+    primer("botella-mora-750ml-mano",(410,700,710,940),"primer-sobremesa.webp",600,10);primer("latas-picnic-frutas",(40,560,400,960),"primer-picnic.webp",600,9);primer("amigas-brindis-sofa-terraza",(1660,190,1920,380),"primer-brindis.webp",700,9)
     cierre();mesa();sociales()
