@@ -374,6 +374,9 @@ main{background:var(--calido);overflow-x:clip}
 .dato h3 span{display:block;font-size:var(--h3);line-height:.98;letter-spacing:-.01em}
 .dato .ficha{grid-area:2/2;font-size:clamp(15px,1.06vw,24px);line-height:1.4;font-weight:500;text-align:right;max-width:none}
 .dato .ficha span{display:block;white-space:nowrap}.dato .ficha span[hidden]{display:none}
+.dato .ficha i{font-style:normal}.dato .ficha i+i{margin-left:.2em;padding-left:.46em;background:linear-gradient(currentColor,currentColor) 0 56%/1px .82em no-repeat}
+/* En los teléfonos más angostos no caben en una línea: cada tamaño ocupa la suya */
+@media (max-width:359px) and (orientation:portrait){.dato .ficha i+i{display:block;margin:0;padding:0;background:none}.dato .ficha i+i::before{content:"Botella "}}
 .dato .cata,.dato .ficha .vol{display:none}
 .dato .accion{grid-area:2/1;justify-self:start;white-space:nowrap}
 .dato .ficha,.dato .accion{align-self:last baseline}
@@ -724,8 +727,8 @@ $('#familia').innerHTML = PORTADA.map((p, n) => f(p, n, `<span class="e"><span c
 $('#franjas').querySelectorAll('.f').forEach((e, n) => e.style.setProperty('--luz', `color-mix(in srgb,${color(PORTADA[n][0]).luz} 30%,${color(PORTADA[n][0]).fondo})`));
 
 const num = ml => ml.toLocaleString('es-CO', { useGrouping: 'always' });
-function formatos(p) { // «Botella 750 y 1.500 ml · Lata 250 ml»
-  return [['botella', 'Botella'], ['lata', 'Lata']].map(([k, n]) => { const m = p.presentaciones.filter(x => x.ok && x.formato === k).map(x => num(x.ml)); return m.length && `<span data-de="${k}s">${n} ${m.join(' y ')} ml</span>`; }).filter(Boolean).join('');
+function formatos(p) { // «Botella 750 ml | 1.500 ml» y, debajo, «Lata 250 ml»: cada tamaño es una presentación, con su unidad
+  return [['botella', 'Botella'], ['lata', 'Lata']].map(([k, n]) => { const m = p.presentaciones.filter(x => x.ok && x.formato === k).map(x => `<i>${num(x.ml)} ml</i>`); return m.length && `<span data-de="${k}s">${n} ${m.join(' ')}</span>`; }).filter(Boolean).join('');
 }
 const pieza = (c, k, alt) => k ? `<span class="${c} som-pie" style="--a:${prop(k)}"><span class="alza">${img(k, alt)}</span></span>` : '';
 const tarjeta = p => `<article class="vino" id="v-${p.id}" data-id="${p.id}">

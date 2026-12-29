@@ -172,7 +172,7 @@ for p in VINOS:
         for x in vs:
             a_=med(x["imagen"]);al=.62 if x["formato"]=="lata" else .58 if x["ml"]<750 else 1
             pi+=f'<span class="envase{" lata" if x["formato"]=="lata" else ""}" style="--a:{a_[0]/a_[1]:.4f};--h:{al}">'+fig(x["imagen"]+"-s",f'{txt(x)} de Anthony {q["nombre"]}',(" data-i" if x is y else "")+' loading="lazy"')+"</span>"
-        fo2="".join(f'<span>{NOM[k_]} {" y ".join(num(x["ml"]) for x in FORM(q) if x["formato"]==k_)} ml</span>' for k_ in ("botella","lata") if any(x["formato"]==k_ for x in FORM(q)))
+        fo2="".join(f'<span>{NOM[k_]} {" ".join("<i>"+num(x["ml"])+" ml</i>" for x in FORM(q) if x["formato"]==k_)}</span>' for k_ in ("botella","lata") if any(x["formato"]==k_ for x in FORM(q)))
         re_+=f'<a class="otro{" par" if len(vs)>1 else ""}" href="{q["slug"]}.html" data-v="{q["slug"]}" aria-label="Ver Anthony {esc(q["nombre"])}" style="--fondo:{q["color"]["fondo"]};--luz:{q["color"]["luz"]};--acento:{q["color"]["principal"]}"><div class="pone">{pi}</div><div class="texto-o"><h3><small>Anthony </small>{esc(q["nombre"])}</h3><p class="ficha-o">{fo2}</p><span class="accion" aria-hidden="true"><span>Ver vino</span>{FL.format("")}</span></div></a>'
     datos={"p":{"slug":p["slug"],"nombre":p["nombre"],"color":c,"conjunto":p.get("conjunto",False),"inicial":n0,"formatos":[{"clave":CLAVE(x),"texto":txt(x),"usa":CLAVE(x if x["imagen"] else base)} for x in F_]},"otros":ot}
     cl=" ".join(x for x in ("conjunto" if p.get("conjunto") else "","sola" if len(F_)==1 and F_[0]["formato"]=="lata" else "","tinte" if c.get("tinte") else "") if x)
