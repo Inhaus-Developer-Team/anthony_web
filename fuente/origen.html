@@ -199,6 +199,12 @@ main .lin{width:max-content;padding-right:.06em}
 .vivo #final.une .liquido{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .vivo #final.une .dentro{height:100svh;min-height:0}
 .vivo #final.une .brinda{height:auto}
+/* Safari deja ver una franja por debajo de 100lvh: lo fijado se pinta 100 px más allá, sin cambiar el recorrido */
+@media (orientation:portrait){
+  .vivo #entrada .escena,.vivo #final.une .escena,.vivo #vinedo .fijo-v{overflow:visible;clip-path:inset(0 0 -100px 0)}
+  .vivo #inicio,.vivo .plancha,.vivo #final.une #elaboracion,.vivo #final.une #cierre{bottom:-100px}
+  .vivo .visor{bottom:auto;height:calc(100lvh + 100px)}.vivo .mandos{bottom:calc(100lvh - 100svh + 122px + env(safe-area-inset-bottom))}
+}
 .quieta{pointer-events:none!important}
 </style>
 </head>
@@ -483,7 +489,7 @@ mm.add({ viva: '(prefers-reduced-motion:no-preference) and (min-height:600px)', 
 
     if ($('#final').classList.contains('une')) {
       const el = $('#elaboracion'), li = $('.liquido'), ci = $('#cierre'), en = () => { const [x, y] = botella(); return `${x}px ${y}px`; }; // el macro se recoge en la botella dorada
-      const o = { r: 0 }, R = () => Math.hypot(innerWidth, innerHeight) * .86;
+      const o = { r: 0 }, R = () => Math.hypot(innerWidth, innerHeight + (vertical.matches ? 100 : 0)) * .86;
       const t7 = lineas('#t7 .lin>i').fromTo('.brinda .lee,.brinda .accion', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .7, stagger: .1, ease: 'power2.out' }, .3); let ya = false;
       gsap.fromTo(el, { '--rim': '50vw' }, { '--rim': '0vw', ease: 'none', scrollTrigger: { trigger: '#final', start: 'top 92%', end: 'top 4%', scrub: true } });
       gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#final', start: 'top top', end: 'bottom bottom', scrub: .35, invalidateOnRefresh: true, onUpdate: s => { P.final = s.progress; pide(); gas.prisa(limita(Math.abs(s.getVelocity()) / 1400, 0, 2.2)); } },

@@ -28,5 +28,7 @@
 }
 @media (orientation:landscape) and (max-height:559px){.puesto,.viaje,.heroe{--alt:max(230px,70svh);--piso:30px;--px:64%}}
 @media (orientation:landscape) and (max-width:699px){.puesto,.viaje,.heroe{--px:74%}}
+/* En el teléfono la botella ocupa lo que sobra tras los textos: al fijarse la portada, el título ya salió por arriba y el producto empieza bajo la cabecera */
+@media (orientation:portrait) and (max-width:699px){.puesto,.viaje,.heroe{--alt:min(max(212px,100svh - 352px),132vw)}}
 /* Viaje */
 .viaje{position:fixed;inset:0;height:100svh;z-index:18;overflow:hidden;background:var(--fondo);pointer-events:none}

@@ -85,7 +85,9 @@ header:has(:focus-visible){transform:none}
 .idiomas button::before{content:"";position:absolute;z-index:-1;inset:6px 0;border-radius:16px;transition:background-color .2s}
 .idiomas [aria-current]{color:var(--sobre)}.idiomas [aria-current]::before{background:var(--activo)}
 .idiomas button:focus-visible{outline-offset:-5px;border-radius:20px}
-header.claro .idiomas,header.tinta .idiomas,#menu .idiomas{--capsula:transparent;--filo:rgba(28,26,52,.5);--letra:var(--tinta);--activo:var(--tinta);--sobre:var(--blanco);--pasa:rgba(28,26,52,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Un texto pasa por debajo: la cabecera toma fondo para que el logo no se cruce con las letras */
+header.cruza.cruza{background:var(--fondo,var(--calido));color:var(--tinta)}header.cruza.cruza .azul{opacity:1}header.cruza.cruza .blanco{opacity:0}header.cruza.cruza.cruza .abre{color:var(--tinta)}
+header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#menu .idiomas{--capsula:transparent;--filo:rgba(28,26,52,.5);--letra:var(--tinta);--activo:var(--tinta);--sobre:var(--blanco);--pasa:rgba(28,26,52,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (hover:hover) and (pointer:fine){.idiomas button:not([aria-current]):hover::before{background:var(--pasa)}}
 /* Botón de menú: tres líneas */
 .abre{width:44px;height:44px;display:flex;align-items:center;justify-content:flex-end}
@@ -372,18 +374,20 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 .movil{--bajo:calc(100lvh - 100svh)}
 .movil .viaje{position:relative;height:345svh}
 .movil #ancla-origen{position:absolute;top:117svh}
-.movil .fija{position:sticky;top:0;height:100lvh;overflow:hidden;background:#17130e}
-.movil #viaje #inicio,.movil #viaje #origen{position:absolute;inset:0;min-height:0}
+/* Safari deja ver una franja por debajo de 100lvh: lo fijado se pinta --mas píxeles más allá, sin cambiar el recorrido */
+.movil{--mas:100px}
+.movil .fija{position:sticky;top:0;height:100lvh;clip-path:inset(0 0 calc(-1*var(--mas)) 0);background:#17130e;box-shadow:0 var(--mas) 0 #17130e}
+.movil #viaje #inicio,.movil #viaje #origen{position:absolute;inset:0;min-height:0}.movil #viaje #origen{bottom:calc(-1*var(--mas))}.movil #viaje #inicio{overflow:hidden}
 .movil .portada{padding-bottom:calc(var(--bajo) + 28px)}
 .movil #origen{clip-path:circle(var(--r,0px) at var(--cx,48%) var(--cy,42%));background:#f3c793}
-.movil .sombra-fin{position:absolute;inset:0;background:var(--tinta);opacity:0;pointer-events:none}
+.movil .sombra-fin{position:absolute;inset:0 0 calc(-1*var(--mas));background:var(--tinta);opacity:0;pointer-events:none}
 .movil #origen>.texto2{position:absolute;inset:0 0 auto;z-index:2;padding:calc(max(80px,10svh) + env(safe-area-inset-top,0px)) var(--m) 0}
 .movil #origen .lee{margin:18px 0 8px}
 .movil .ventana{position:absolute;inset:0;height:auto}
-.movil .ventana .estudio .rotulo{right:auto;left:var(--m);top:calc(100svh - 21svh - 8cqw);font-size:13.5cqw}
-.movil .ventana .estudio .objeto{left:78%;bottom:calc(var(--bajo) + 7svh);height:var(--hb,46svh)}
+.movil .ventana .estudio .rotulo{right:auto;left:var(--m);top:calc(100svh - 21svh - 14.4cqw);font-size:12.4cqw;font-weight:400;color:#A2492F}
+.movil .ventana .estudio .objeto{left:78%;bottom:calc(var(--bajo) + 7svh + var(--mas));height:var(--hb,46svh)}
 .movil .ventana .estudio .mesa{inset:calc(100svh - 21svh) 0 0}
-.movil .ventana .estudio .luz{filter:none;will-change:transform}
+.movil .ventana .estudio .luz{filter:none;will-change:transform;background:linear-gradient(90deg,transparent 47%,#f0bf8c 47% 50%,transparent 50%),linear-gradient(100deg,#ffe9c4,#fbd3a0)}
 .movil #origen.foto{color:var(--blanco)}
 .movil #origen.foto .velo{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,30,.82) 40%,rgba(20,18,30,.5) 62%,transparent 84%)}
 
@@ -1124,7 +1128,7 @@ function vuelo(hasta) { // Flip mide el hueco de la introducción y lleva la mor
 }
 function guionMovil() {
   /* 01 y 02 · La cámara se acerca y la escena se abre en círculo a la luz de Italia. Unidades = svh */
-  const org = $('#origen'), r = () => { const w = innerWidth, h = Math.max(innerHeight, alto('100lvh')); return Math.hypot(w * .52, h * .58) + 6; };
+  const org = $('#origen'), r = () => { const w = innerWidth, h = Math.max(innerHeight, alto('100lvh')) + 100; return Math.hypot(w * .52, h * .58) + 6; };
   const luz = [...parte($('#origen>.texto2 .lee'))], pal = parte($('#t2'));
   gsap.set(pal, { yPercent: 115 }); gsap.set([luz, '#origen>.texto2 .accion'], { opacity: 0 });
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: viaje, start: 'top top', end: 'bottom bottom', scrub: .3, invalidateOnRefresh: true } })
@@ -1138,6 +1142,7 @@ function guionMovil() {
     .fromTo('.ventana .objeto', { xPercent: -50, scale: 1.45, transformOrigin: '50% 92%' }, { xPercent: -50, scale: 1, duration: 80, ease: 'power2.out' }, 26)
     .fromTo('.ventana .rotulo', { x: '46vw' }, { x: 0, duration: 104, ease: 'power1.out' }, 26)
     .fromTo('.ventana .luz', { x: '-18vw', skewX: -20 }, { x: '12vw', skewX: -20, duration: 190 }, 26)
+    .fromTo('.fija', { backgroundColor: '#17130e' }, { backgroundColor: '#f3c793', duration: 2 }, 88)
     .fromTo(pal, { yPercent: 115 }, { yPercent: 0, duration: 15, ease: 'power3.out', stagger: 2.6 }, 74)
     .fromTo(luz, { opacity: 0 }, { opacity: 1, duration: 5, stagger: 20 / luz.length }, 82)
     .fromTo('#origen>.texto2 .accion', { opacity: 0 }, { opacity: 1, duration: 9 }, 100)
@@ -1204,7 +1209,7 @@ const topes = () => { const t = PARTES.map(s => scrollY + $(s).getBoundingClient
 addEventListener('scroll', () => { clearTimeout(tLugar); tLugar = setTimeout(() => { if (innerWidth !== ancho) return; const t = topes(), n = Math.max(0, t.findLastIndex(y => scrollY >= y - 2)); lugar = { n, f: n < 4 ? (scrollY - t[n]) / Math.max(1, t[n + 1] - t[n]) : 0 }; }, 120); }, { passive: true });
 function vuelve() { if (!lugar || !scrollY) return; const t = topes(), { n, f } = lugar; scrollTo({ top: n < 4 ? t[n] + f * (t[n + 1] - t[n]) : raiz.scrollHeight, behavior: 'instant' }); }
 function elige(gira) { // se decide por ancho, orientación y preferencias; nunca por la barra del navegador
-  guion?.revert(); guion = null; if (gira) gsap.set('.fija *,.dicho *,.orbita *,#momentos .pie,#momentos .pie *,#momentos .fondo,#momentos .primer,.ultima,.ultima *,.intro', { clearProps: 'transform,translate,rotate,scale,opacity,visibility,clipPath' }); raiz.classList.remove('movil'); raiz.classList.toggle('escena', amplio.matches); ancho = innerWidth;
+  guion?.revert(); guion = null; if (gira) gsap.set('.fija,.fija *,.dicho *,.orbita *,#momentos .pie,#momentos .pie *,#momentos .fondo,#momentos .primer,.ultima,.ultima *,.intro', { clearProps: 'transform,translate,rotate,scale,opacity,visibility,clipPath,backgroundColor' }); raiz.classList.remove('movil'); raiz.classList.toggle('escena', amplio.matches); ancho = innerWidth;
   modo = amplio.matches ? 'amplio' : quieto.matches ? 'quieto' : apto.matches && cabe() ? 'movil' : 'flujo';
   if (modo === 'movil') guion = gsap.context(guionMovil); else if (modo === 'amplio') guion = gsap.context(guionAmplio); else if (modo === 'flujo') guion = gsap.context(() => { guionFlujo(); barrido(); });
   mideCierre(); if (guion) ScrollTrigger.refresh(); pide(); if (gira) { vuelve(); ScrollTrigger.update(); }

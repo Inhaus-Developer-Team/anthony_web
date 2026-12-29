@@ -96,7 +96,9 @@ html:not(.cine) .vino-d{display:none}
 .cine .reposo{position:relative;z-index:4;margin-top:calc(-100lvh - var(--vac,0)*1svh);background:var(--calido)}.cine .reposo::after{content:"";display:block;height:calc(var(--vac,0)*1svh)}
 .cine .reposo #servir{position:sticky;top:0}
 .heroe.vacia{background:none;pointer-events:none}.vacia>:not(.vino-d,.tomas),.vacia .mando{visibility:hidden}
-@media (orientation:portrait){.vacia .producto{visibility:hidden}}
+@media (orientation:portrait){.vacia .producto{visibility:hidden}
+  /* Safari deja ver una franja por debajo de 100lvh: la portada fijada se pinta 100 px más allá */
+  .cine .heroe{overflow:visible;clip-path:inset(0 0 -100px 0)}.cine :is(.pared,.vino-d){bottom:-100px}.cine .pared{--mesa:calc(100% - var(--arriba) - var(--tit) - .965*var(--alt))}}
 @media (orientation:landscape){.cine .heroe{padding-bottom:calc(clamp(20px,3.4svh,56px) + var(--barra))}.cine .puesto{bottom:calc(var(--piso) + var(--barra))}.cine .pared{--mesa:calc(var(--piso) + .035*var(--alt) + var(--barra))}.cine .mando{bottom:calc(clamp(8px,2svh,30px) + var(--barra))}}
 .cine .nota{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4svh,46px);padding:84px 0 40px var(--m);width:67vw;visibility:hidden}
 
@@ -185,8 +187,11 @@ footer{position:relative;z-index:4}
   #servir{display:flex;flex-direction:column;gap:clamp(34px,5svh,60px);min-height:0;padding:clamp(56px,9svh,110px) 0 0}
   .frio{align-self:stretch;margin:0 var(--m)}.notas,.reco{font-size:clamp(17px,2.4vw,22px)}#servir h3,.alc{font-size:clamp(17px,2.4vw,22px)}
   .frio{position:static}.consumo{display:block;max-width:none}.sello{position:absolute;right:calc(var(--m) - 6px);top:clamp(44px,7.4svh,96px);width:clamp(70px,22vw,150px)}
-  .detalle{position:relative;width:100%;height:min(118vw,82svh);margin-top:-6px;overflow:hidden}
-  .pz{--H:min(150cqh,176cqw)}.uno .pz-b{--H:min(170cqh,198cqw)}.uno .pz-l{--al:min(122cqh,150cqw)}
+  /* En vertical los envases se ven completos, con aire antes de la fotografía siguiente */
+  .detalle{position:relative;width:100%;height:min(122vw,74svh);margin-top:-6px;overflow:hidden}
+  .pz{--H:78cqh;transform:rotate(9deg);transform-origin:50% 50%}.pz-b{left:calc(62cqw - var(--al)*var(--a)/2);bottom:14cqh}
+  .pz-l{--al:calc(var(--H)*.66);left:calc(30cqw - var(--al)*var(--a)/2);bottom:14cqh}.pz-m{--al:calc(var(--H)*.6);left:calc(32cqw - var(--al)*var(--a)/2);bottom:14cqh}
+  .uno .pz-b{--H:79cqh;left:calc(52cqw - var(--al)*var(--a)/2);bottom:13cqh}.uno .pz-l{--al:72cqh;left:calc(50cqw - var(--al)*var(--a)/2);bottom:15cqh}
   .grados{font-size:min(29vw,24svh)}
   .grados.larga{font-size:min(24.6vw,24svh)}
   .cata{font-size:clamp(27px,min(9.1vw,5.6svh),78px);line-height:1.12}

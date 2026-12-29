@@ -95,7 +95,9 @@ header:has(:focus-visible){transform:none}
 .idiomas button::before{content:"";position:absolute;z-index:-1;inset:6px 0;border-radius:16px;transition:background-color .2s}
 .idiomas [aria-current]{color:var(--sobre)}.idiomas [aria-current]::before{background:var(--activo)}
 .idiomas button:focus-visible{outline-offset:-5px;border-radius:20px}
-header.claro .idiomas,header.tinta .idiomas,#menu .idiomas{--capsula:transparent;--filo:rgba(28,26,52,.5);--letra:var(--tinta);--activo:var(--tinta);--sobre:var(--blanco);--pasa:rgba(28,26,52,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Un texto pasa por debajo: la cabecera toma fondo para que el logo no se cruce con las letras */
+header.cruza.cruza{background:var(--fondo,var(--calido));color:var(--tinta)}header.cruza.cruza .azul{opacity:1}header.cruza.cruza .blanco{opacity:0}header.cruza.cruza.cruza .abre{color:var(--tinta)}
+header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#menu .idiomas{--capsula:transparent;--filo:rgba(28,26,52,.5);--letra:var(--tinta);--activo:var(--tinta);--sobre:var(--blanco);--pasa:rgba(28,26,52,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (hover:hover) and (pointer:fine){.idiomas button:not([aria-current]):hover::before{background:var(--pasa)}}
 /* Botón de menú: tres líneas */
 .abre{width:44px;height:44px;display:flex;align-items:center;justify-content:flex-end}
@@ -427,6 +429,12 @@ main .lin{width:max-content;padding-right:.06em}
 .vivo #final.une .liquido{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .vivo #final.une .dentro{height:100svh;min-height:0}
 .vivo #final.une .brinda{height:auto}
+/* Safari deja ver una franja por debajo de 100lvh: lo fijado se pinta 100 px más allá, sin cambiar el recorrido */
+@media (orientation:portrait){
+  .vivo #entrada .escena,.vivo #final.une .escena,.vivo #vinedo .fijo-v{overflow:visible;clip-path:inset(0 0 -100px 0)}
+  .vivo #inicio,.vivo .plancha,.vivo #final.une #elaboracion,.vivo #final.une #cierre{bottom:-100px}
+  .vivo .visor{bottom:auto;height:calc(100lvh + 100px)}.vivo .mandos{bottom:calc(100lvh - 100svh + 122px + env(safe-area-inset-bottom))}
+}
 .quieta{pointer-events:none!important}
 </style>
 </head>
@@ -738,6 +746,10 @@ $$('.idiomas').forEach(g => {
   g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
   g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
 });
+{ const zona = [...cab.querySelectorAll('.logo,.idiomas,.abre')], rg = document.createRange(); let id = 0; // con la cabecera transparente, busca si algún texto de la página queda debajo del logo o de los botones
+  const cruce = () => { id = 0; if (cab.matches('.claro,.sube')) return cab.classList.remove('cruza'); const h = cab.offsetHeight, z = zona.map(e => e.getBoundingClientRect());
+    cab.classList.toggle('cruza', $$('main :is(h1,h2,h3,p,li,a,button,label)').some(e => { const c = e.getBoundingClientRect(); if (c.top > h - 12 || c.bottom < 8 || !c.width) return false; rg.selectNodeContents(e); const r = rg.getBoundingClientRect(); return r.width > 2 && r.top < h - 14 && r.bottom > 10 && z.some(q => r.left < q.right && r.right > q.left) && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); })); };
+  const pideC = () => { if (!id) id = requestAnimationFrame(() => requestAnimationFrame(cruce)); /* después de que la página decida el color */ }; addEventListener('scroll', pideC, { passive: true }); addEventListener('resize', pideC); }
 addEventListener('scroll', () => cab.classList.toggle('en-pie', $('main').getBoundingClientRect().bottom < 50), { passive: true }); // sobre el pie, la cabecera lleva fondo para no encimarse con sus enlaces
 $$('.sabores a,.formatos a').forEach(a => { if (a.pathname === location.pathname && !a.search) a.setAttribute('aria-current', 'page'); });
 $$('[data-red]').forEach(b => b.onclick = () => { if (CONFIG.previsualizarDestinos) muestra(b.dataset.red, 'Perfil pendiente', b); }); // redes sin dirección todavía (fuente/legal/empresa.json)
@@ -884,7 +896,7 @@ mm.add({ viva: '(prefers-reduced-motion:no-preference) and (min-height:600px)', 
 
     if ($('#final').classList.contains('une')) {
       const el = $('#elaboracion'), li = $('.liquido'), ci = $('#cierre'), en = () => { const [x, y] = botella(); return `${x}px ${y}px`; }; // el macro se recoge en la botella dorada
-      const o = { r: 0 }, R = () => Math.hypot(innerWidth, innerHeight) * .86;
+      const o = { r: 0 }, R = () => Math.hypot(innerWidth, innerHeight + (vertical.matches ? 100 : 0)) * .86;
       const t7 = lineas('#t7 .lin>i').fromTo('.brinda .lee,.brinda .accion', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .7, stagger: .1, ease: 'power2.out' }, .3); let ya = false;
       gsap.fromTo(el, { '--rim': '50vw' }, { '--rim': '0vw', ease: 'none', scrollTrigger: { trigger: '#final', start: 'top 92%', end: 'top 4%', scrub: true } });
       gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#final', start: 'top top', end: 'bottom bottom', scrub: .35, invalidateOnRefresh: true, onUpdate: s => { P.final = s.progress; pide(); gas.prisa(limita(Math.abs(s.getVelocity()) / 1400, 0, 2.2)); } },
