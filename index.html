@@ -192,15 +192,15 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 /* Sol de media tarde sobre el muro: la misma luz de la escena de Italia, en el tono de la mora */
 .sol{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
 .sol i{position:absolute;inset:-12% -30% -12% -6%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent 0 7%,#e9e0f7 9% 37%,transparent 39% 43%,#e9e0f7 45% 76%,transparent 78%)}
-.sm,.o-lata .som,.o-mini .som{filter:brightness(0) blur(calc(1.5*var(--u)));opacity:.17}
-.orbita .o img{height:100%;width:auto;max-width:none;position:relative}.o .som{position:absolute!important;left:0;top:0;translate:calc(5*var(--u)) calc(4.5*var(--u))}
-/* Un solo grupo: la caja es la botella de Mora y los otros dos se colocan y se miden con ella. --cerca los junta un poco más en vertical */
+/* Los tres de pie en una misma línea, sobre la misma mesa. Todo se mide con la botella de Mora (--B); --aire es la separación entre ellos */
 .grupo{height:var(--B);aspect-ratio:393/1300}
-.grupo>*{position:absolute;max-width:none}
-.hueco,.sm,.o-mora{left:0;top:0;height:100%;aspect-ratio:393/1300}
-.o-mora{rotate:4deg}
-.o-lata{height:55%;left:calc(124% - var(--cerca,0%));top:1%;rotate:10deg}
-.o-mini{height:48%;left:calc(-95% + var(--cerca,0%));top:51%;rotate:-8deg}
+.grupo>*{position:absolute;bottom:0}
+.hueco,.o-mora{left:0;height:100%;aspect-ratio:393/1300}
+.o-mora{z-index:2}
+.o-lata{left:calc(100% + var(--aire));height:58%;aspect-ratio:324/900}
+.o-mini{right:calc(100% + var(--aire));height:60%;aspect-ratio:239/850}
+.o img{position:relative;z-index:1;display:block;width:100%;height:100%;max-width:none}
+.orbita .mesa{left:0;right:0;bottom:0;background:linear-gradient(180deg,#e3d8f3,#ece4f8 40%,#F1EDF7);box-shadow:0 -1px 0 rgba(255,255,255,.85)}
 #momentos .intro{background:var(--calido);padding:clamp(80px,11vw,160px) var(--m) clamp(56px,7vw,104px)}
 #momentos .intro .lee{margin:24px 0 12px}
 .escenario{display:none}
@@ -220,9 +220,9 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 .pie{position:absolute;left:50%;top:0;height:80%;width:100%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:4.5%}
 .pie>span{position:relative;height:var(--h);flex:none}
 /* Contacto: un núcleo oscuro justo bajo la base y una sombra larga que cae hacia el lado contrario a la luz */
-.pie>span::before,.pie>span::after{opacity:var(--s,1);content:"";position:absolute}
-.pie>span::before{left:2%;right:0;bottom:-.9%;height:max(2.4%,8px);background:radial-gradient(closest-side,rgba(34,16,30,.72),rgba(34,16,30,.34) 55%,transparent)}
-.pie>span::after{left:-6%;right:-64%;bottom:-2.4%;height:max(6%,18px);background:radial-gradient(closest-side,rgba(var(--tono,52,28,44),.4),rgba(var(--tono,52,28,44),.14) 60%,transparent);transform:rotate(-2deg)}
+.pie>span::before,.pie>span::after,.o::before,.o::after{opacity:var(--s,1);content:"";position:absolute}
+.pie>span::before,.o::before{left:2%;right:0;bottom:-.9%;height:max(2.4%,8px);background:radial-gradient(closest-side,rgba(34,16,30,.72),rgba(34,16,30,.34) 55%,transparent)}
+.pie>span::after,.o::after{left:-6%;right:-64%;bottom:-2.4%;height:max(6%,18px);background:radial-gradient(closest-side,rgba(var(--tono,52,28,44),.4),rgba(var(--tono,52,28,44),.14) 60%,transparent);transform:rotate(-2deg)}
 .pie img{height:100%;width:auto;max-width:none;object-fit:contain;position:relative;z-index:1}
 .h-mora{--h:85%}.h-mora{--tono:96,14,42}.h-lata{--h:71%}.h-mini{--h:52.5%}.h-celebration{--h:82.5%}
 
@@ -302,31 +302,34 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 /* Composición de «¿Qué plan tienes hoy?»: horizontal y vertical */
 @media (orientation:landscape){
-  /* ¿Qué plan tienes hoy? 45/55: texto a la izquierda, triángulo de productos a la derecha, los dos sobre el mismo eje */
-  #momentos .intro{position:relative;min-height:104svh;padding:0;--u:min(1svh,.62vw)}
-  .intro .dicho{position:relative;z-index:1;margin-left:var(--m);width:42vw;min-height:104svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  /* ¿Qué plan tienes hoy? 45/55: texto a la izquierda y los tres productos en línea a la derecha, sobre la mesa */
+  #momentos .intro{position:relative;padding:0}
+  .tablado{position:relative;min-height:100svh}
+  .intro .dicho{position:relative;z-index:1;margin-left:var(--m);width:42vw;min-height:100svh;padding-bottom:12svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
   .intro h2{font-size:clamp(68px,min(7.7*var(--v),17.5svh),236px)}
   #momentos .intro .lee{margin:clamp(22px,3.4svh,38px) 0 clamp(10px,1.6svh,18px)}
   .orbita{display:block;position:absolute;inset:0;pointer-events:none}
   .orbita>*{position:absolute;max-width:none}
   .orbita .sol{left:38vw;right:0;top:0;bottom:0}
-  .grupo{--B:calc(84*var(--u));left:calc(71.5vw - .17*var(--B));top:calc(52svh - .5*var(--B))}
+  .orbita.meta{top:auto;height:100svh}
+  .orbita .mesa{height:23svh}
+  .grupo{--B:min(74svh,50vw);--aire:calc(.13*var(--B));left:calc(71vw - .151*var(--B));bottom:11svh}
 }
 @media (orientation:portrait){
-#momentos .intro{position:relative;padding:max(11svh,84px) var(--m) 60svh;}
+#momentos .intro{position:relative;padding:0}
+.tablado{position:relative;min-height:100svh;padding:max(11svh,84px) var(--m) 60svh}
 .intro h2{font-size:clamp(56px,min(18.4*var(--v),12svh),170px)}
 #momentos .intro .lee{margin:16px 0 4px;max-width:min(100%,max(22em,358px))}
-.orbita{display:block;position:absolute;inset:auto 0 0;height:60svh;pointer-events:none;--u:min(1svh,2.05vw)}
+.orbita{display:block;position:absolute;inset:auto 0 0;height:60svh;pointer-events:none}
+.orbita .mesa{height:15svh}
 .orbita>*{position:absolute;max-width:none}
 .orbita .sol{inset:-4svh 0 0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
-.grupo{--B:min(51svh,97vw);--cerca:3%;left:calc(50% - .148*var(--B));top:4svh}
+.grupo{--B:min(49svh,98vw);--aire:calc(.07*var(--B));left:calc(50% - .171*var(--B));bottom:7svh}
 }
-.escena .grupo>:is(.o-mora,.o){display:none}
-/* En las escenas, la lata y Celebration viajan dentro de la botella de Mora: comparten su movimiento y no pueden separarse */
-.actores .o{position:absolute;display:block;max-width:none;z-index:0;rotate:none;--u:min(1svh,.62vw);will-change:transform}
-.actores .o img{height:100%;width:auto;max-width:none;position:relative;z-index:0}
-.actores .o-lata{left:130%;top:-2.4%}.actores .o-mini{left:-77%;top:52.4%}
-@media (orientation:portrait){.actores .o{--u:min(1svh,1.9vw)}}
+/* En las escenas, la mesa se queda fija mientras la lata y Celebration se deslizan hasta quedar detrás de la Mora. --hi: alto del escenario */
+.escena #momentos .intro{background:none}
+.escena .intro::after{content:"";display:block;height:72svh}
+.escena .tablado{position:sticky;top:min(0px,calc(100svh - var(--hi,0px)));background:var(--calido)}
 /* Ultrawide: cabecera, selector, idioma y pie crecen con la pantalla */
 @media (min-width:3000px) and (orientation:landscape){
   header{height:124px}header .logo{width:clamp(200px,8.6vw,320px)}
@@ -355,7 +358,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
   #origen:has(>.texto2 .accion:focus-visible) .ventana .accion{outline:2px solid currentColor;outline-offset:5px}
 
   #momentos{margin-top:-100svh}
-  #momentos .intro{min-height:112svh;clip-path:ellipse(var(--rx,74%) 100% at 50% 100%)}
+  .tablado{clip-path:ellipse(var(--rx,74%) 100% at 50% 100%)}
 
   /* Sobremesa, picnic, brindis. 43/57 y un solo bloque editorial que no cambia de sitio */
   .cols{display:grid;grid-template-columns:43vw 57vw;height:calc(100svh + var(--tramo) + var(--abre))}
@@ -413,7 +416,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 .movil #origen.foto .velo{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,30,.82) 40%,rgba(20,18,30,.5) 62%,transparent 84%)}
 
 .movil #momentos{margin-top:-100svh}
-.movil #momentos .intro{clip-path:ellipse(var(--rx,74%) 100% at 50% 100%)}
+.movil .tablado{clip-path:ellipse(var(--rx,74%) 100% at 50% 100%)}
 .movil .cols{display:grid;height:calc(100svh + var(--tramo) + var(--abre));touch-action:manipulation}
 .movil .columna,.movil .escenario{display:block;grid-area:1/1;align-self:start;position:sticky;top:0;height:100svh}
 .movil .columna{z-index:3;display:flex;flex-direction:column;padding:calc(100svh - var(--panel,340px) + 6px) var(--m) 0}
@@ -619,16 +622,17 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 <section id="momentos" class="scene" data-activo="sobremesa" aria-labelledby="t3">
   <div class="intro">
-    <div class="dicho">
+    <div class="tablado"><div class="dicho">
       <h2 id="t3"><span class="lin"><i>¿Qué plan </i></span><span class="lin"><i>tienes hoy?</i></span></h2>
       <p class="lee">Una cena en casa, un picnic o un brindis por una buena noticia. Elige cómo compartir tu Anthony.</p>
       <a href="nuestros-vinos.html" class="accion" data-destino="vinos"><span>Explora nuestros vinos</span><svg aria-hidden="true"><use href="#f"/></svg></a>
     </div>
     <div class="orbita" aria-hidden="true">
       <div class="sol"><i></i></div>
-      <div class="grupo"><span class="hueco" id="hueco"></span><img class="sm" data-r="mora-botella" alt=""><img class="o-mora" data-r="mora-botella" alt="">
-      <span class="o o-mini" data-depth="2"><img class="som" data-r="celebration-mini" alt=""><img data-r="celebration-mini" alt=""></span><span class="o o-lata" data-depth="4"><img class="som" data-r="fresa-lata" alt=""><img data-r="fresa-lata" alt=""></span></div>
-    </div>
+      <div class="mesa"></div>
+      <div class="grupo"><span class="o o-mini"><img data-r="celebration-mini" alt=""></span><span class="o o-lata"><img data-r="fresa-lata" alt=""></span><span class="o o-mora"><img data-r="mora-botella" alt=""></span></div>
+    </div></div>
+    <div class="orbita meta" aria-hidden="true"><div class="grupo"><span class="hueco" id="hueco"></span></div></div>
   </div>
   <div class="cols" id="cols">
     <div class="columna"><div class="ir" id="ir" role="group" aria-label="Ir a un momento"></div><div class="pila" id="columna"></div></div>
@@ -818,7 +822,6 @@ const fondo = m => `<img class="fondo" data-depth="0" data-m="${m.id}" data-r="$
 $('#columna').innerHTML = MOMENTOS.map(m => `<article class="momento" data-m="${m.id}" id="${m.id}"><div class="cuadro">${fondo(m)}${piezas(m, true)}${primer(m)}</div><div class="texto"><h3>${m.titulo.map(l => `<span class="lin"><i>${l} </i></span>`).join('')}</h3><p class="lee">${m.texto}</p><a class="accion" data-destino="${m.destino}"><span>${m.accion}</span>${flecha}</a></div></article>`).join('');
 $('#cuadro').innerHTML = MOMENTOS.map(fondo).join('');
 $('#actores').innerHTML = MOMENTOS.map(m => piezas(m)).join(''); $('#hojas').innerHTML = MOMENTOS.map(primer).join('');
-$('#actores .pie[data-m=sobremesa]>span').insertAdjacentHTML('beforeend', [...$$('.grupo .o')].map(o => o.outerHTML).join(''));
 $('#ir').innerHTML = MOMENTOS.map(m => `<button data-ir="${m.id}"><span>${m.control}</span></button>`).join('');
 $('#copia').innerHTML = $('#origen>.texto2').innerHTML.replace(/ id="t2"/, '').replace(/<a [^>]*>/, '<span class="accion">').replace('</a>', '</span>');
 $('#menu-origen').append($('.estudio').cloneNode(true));
@@ -1076,11 +1079,10 @@ function guionAmplio() {
   tl.fromTo(['#origen>.texto2 .accion', '#copia .accion'], { opacity: 0 }, { opacity: 1, duration: 10 }, 104);
 
   /* Arco de mantel entre secciones */
-  gsap.fromTo('.intro', { '--rx': '66%' }, { '--rx': '330%', ease: 'power2.in', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'top 4%', scrub: true } });
+  gsap.fromTo('.tablado', { '--rx': '66%' }, { '--rx': '1200%', ease: 'power4.in', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'top 4%', scrub: true } });
   gsap.fromTo('#t3 .lin>i', { yPercent: 112 }, { yPercent: 0, stagger: .3, ease: 'power3.out', scrollTrigger: { trigger: '.intro', start: 'top 62%', end: 'top 8%', scrub: .4 } });
   gsap.fromTo('.dicho>:not(h2)', { opacity: 0, y: 34 }, { opacity: 1, y: 0, stagger: .2, ease: 'power2.out', scrollTrigger: { trigger: '.intro', start: 'top 46%', end: 'top 14%', scrub: .3 } });
-  /* Triángulo: la mora manda; la lata, más cerca, corre más que Celebration, al fondo */
-  orbitas('.intro', 1, 'top 50%');
+  reune();
 
   /* 03 · Flip mide el hueco de la introducción y lleva la botella hasta la línea de la mesa */
   const esc = $('#escenario'), A = m => `#actores .pie[data-m=${m}]`, F = m => `#cuadro .fondo[data-m=${m}]`, P = m => `#hojas .primer[data-m=${m}]`;
@@ -1088,23 +1090,20 @@ function guionAmplio() {
   const casa = mora.parentNode, desde = () => { const p = casa.style.transform; casa.style.transform = 'none'; esc.style.position = 'relative'; gsap.set(mora, { clearProps: 'transform' }); const v = Flip.fit(mora, '#hueco', { scale: true, getVars: true }); esc.style.position = ''; casa.style.transform = p; return v; };
   let v0 = desde(); const aterriza = { v: 0 };
   const recoloca = () => { v0 = desde(); pon(); }; ScrollTrigger.addEventListener('refreshInit', recoloca);
-  const t0 = gsap.ticker.time;
-  const pon = () => { // vuela con un balanceo leve que se apaga al apoyarse
-    const k = aterriza.v, u = 1 - k, t = gsap.ticker.time - t0;
-    gsap.set(mora, { transformOrigin: '0 0', x: v0.x * u, y: v0.y * u + Math.sin(t * .8) * 9 * u, scale: 1 + (v0.scaleX - 1) * u, rotation: 4 * u + Math.sin(t * .55) * 1.1 * u, '--s': Math.max(0, k * 4 - 3) });
+  const pon = () => { // deja la mesa ya sola, se inclina apenas en el camino y se apoya en la sobremesa
+    const k = aterriza.v, u = 1 - k;
+    gsap.set(mora, { transformOrigin: '0 0', x: v0.x * u, y: v0.y * u, scale: 1 + (v0.scaleX - 1) * u, rotation: Math.sin(Math.PI * k) * 2.5, '--s': Math.max(0, 1 - k * 5, k * 4 - 3) });
   };
-  if (!fino.matches) aterrizaje(aterriza, pon); else gsap.to(aterriza, { v: 1, ease: 'none', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 108%', end: 'top 3%', scrub: .35 } });
-  gsap.fromTo('.sm', { opacity: .17 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top 110%', end: 'top 92%', scrub: true } });
-  const vuela = ScrollTrigger.create({ trigger: '.intro', start: 'top bottom', endTrigger: '#cols', end: 'top -20%', onToggle: s => { gsap.ticker[s.isActive ? 'add' : 'remove'](pon); if (!s.isActive) pon(); } });
-  if (vuela.isActive) gsap.ticker.add(pon); pon();
+  if (!fino.matches) aterrizaje(aterriza, pon); else gsap.to(aterriza, { v: 1, ease: 'none', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 95%', end: 'top 3%', scrub: .35 } });
+  pon();
 
   const cierraEscena = escenario(), cierraFin = guionCierre('71.5%'), suelta = arrastre();
   /* Las capas responden al puntero según su profundidad */
-  const fin = () => { gsap.killTweensOf(aterriza); gsap.ticker.remove(pon); ScrollTrigger.removeEventListener('refreshInit', recoloca); suelta(); cierraEscena(); cierraFin(); };
+  const fin = () => { gsap.killTweensOf(aterriza); ScrollTrigger.removeEventListener('refreshInit', recoloca); suelta(); cierraEscena(); cierraFin(); };
   if (fino.matches) {
     const capas = [['.toma', 9]].map(([s, k]) => [gsap.quickTo(s, 'x', { duration: 1.1, ease: 'power3' }), gsap.quickTo(s, 'y', { duration: 1.1, ease: 'power3' }), k]);
-    const pr = $$('#actores .pie>span>img').map(i => [gsap.quickTo(i, 'x', { duration: .9, ease: 'power3' }), 8]), gr = [['.o-lata img', 13], ['.o-mini img', 5]].map(([s, k]) => [gsap.quickTo(s, 'x', { duration: 1, ease: 'power3' }), gsap.quickTo(s, 'y', { duration: 1, ease: 'power3' }), k]), pp = $$('#hojas .primer').map(i => gsap.quickTo(i, 'x', { duration: 1.2, ease: 'power3' }));
-    const f = ev => { const x = ev.clientX / innerWidth - .5, y = ev.clientY / innerHeight - .5; if (scrollY < innerHeight) capas.forEach(([a, b, k]) => { a(-x * k * 2); b(-y * k); }); else { gr.forEach(([a, b, k]) => { a(x * k); b(y * k); }); pr.forEach(([a, k]) => a(x * k)); pp.forEach(a => a(-x * 34)); } };
+    const pr = $$('#actores .pie>span>img,.o-mora img').map(i => [gsap.quickTo(i, 'x', { duration: .9, ease: 'power3' }), 8]), pp = $$('#hojas .primer').map(i => gsap.quickTo(i, 'x', { duration: 1.2, ease: 'power3' }));
+    const f = ev => { const x = ev.clientX / innerWidth - .5, y = ev.clientY / innerHeight - .5; if (scrollY < innerHeight) capas.forEach(([a, b, k]) => { a(-x * k * 2); b(-y * k); }); else { pr.forEach(([a, k]) => a(x * k)); pp.forEach(a => a(-x * 34)); } };
     addEventListener('pointermove', f, { passive: true });
     return () => { removeEventListener('pointermove', f); fin(); };
   }
@@ -1112,18 +1111,15 @@ function guionAmplio() {
 }
 
 /* ───────── Piezas comunes a escritorio y móvil ───────── */
-function orbitas(trigger, amplitud, recoge) {
-  const st = { trigger, start: 'top bottom', end: 'bottom top', invalidateOnRefresh: true };
-  gsap.fromTo('.sol i', { x: '-9vw' }, { x: '9vw', ease: 'none', scrollTrigger: { ...st, scrub: 1 } });
-  /* Compañía de la mora: todo se mide con su altura (B). El parallax es de pocos puntos; antes de posarse, la lata y Celebration
-     se recogen detrás de ella. Ese gesto siempre termina: al detener el scroll se ven los tres juntos o la botella sola */
-  const casa = $('#actores .pie[data-m=sobremesa]>span'), s = { p: 0, q: 0, g: 0 };
-  const T = [['.o-lata', 'p', -.341, .409, .075, 3, 8, .85], ['.o-mini', 'q', .318, -.084, .04, -9, -14, .9]].map(([c, ...r]) => { const e = casa.querySelector(c); return [e, e.querySelector('.som'), ...r]; });
-  const pinta = () => { const B = casa.offsetHeight, g = s.g, u = 1 - g; T.forEach(([e, som, k, dx, dy, par, r0, r1, esc]) => {
-    gsap.set(e, { x: dx * B * g, y: dy * B * g + par * B * (1 - 2 * s[k]) * amplitud * u, rotation: (r0 + (r1 - r0) * s[k]) * u, scale: 1 + (esc - 1) * g, visibility: g > .99 ? 'hidden' : 'visible' }); gsap.set(som, { opacity: .17 * Math.max(0, 1 - g * 2.5) }); }); };
-  if (fino.matches) { gsap.to(s, { p: 1, ease: 'none', onUpdate: pinta, scrollTrigger: { ...st, scrub: .45 } }); gsap.to(s, { q: 1, ease: 'none', onUpdate: pinta, scrollTrigger: { ...st, scrub: .8 } }); } else s.p = s.q = .5;
-  const lleva = (g, duration, ease) => gsap.to(s, { g, duration, ease, onUpdate: pinta, overwrite: 'auto' });
-  ScrollTrigger.create({ trigger: '#cols', start: fino.matches ? recoge : 'top 64%', end: 'max', onEnter: () => lleva(1, .75, 'power3.inOut'), onLeaveBack: () => lleva(0, .9, 'power3.out'), onRefresh: pinta });
+/* Tres en línea que se vuelven uno: con la escena fija, la lata y Celebration se deslizan sobre la mesa hasta quedar detrás de la Mora. Solo se mueven de lado,
+   dentro de la escena fija, así que nada compensa el scroll y nada tiembla. Ya sola, la botella de la escena siguiente toma su lugar justo encima */
+function reune() {
+  gsap.fromTo('.sol i', { x: '-9vw' }, { x: '9vw', ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+  const intro = $('.intro'), mora = $('.o-mora'), sola = $('#actores .pie[data-m=sobremesa]>span'), par = [$('.o-mini'), $('.o-lata')], s = { g: 0, uno: false }, medio = e => e.offsetLeft + e.offsetWidth / 2;
+  const pinta = () => { const { g, uno } = s, ve = si => ({ visibility: si ? 'visible' : 'hidden' });
+    par.forEach(e => gsap.set(e, { x: (medio(mora) - medio(e)) * g, scale: 1 - .2 * g, transformOrigin: '50% 100%', '--s': 1 - g, ...ve(g < .995) })); gsap.set(mora, ve(!uno)); gsap.set(sola, ve(uno)); };
+  gsap.to(s, { g: 1, ease: 'sine.inOut', onUpdate: pinta, scrollTrigger: { trigger: intro, start: () => `top+=${$('.tablado').offsetHeight - innerHeight + innerHeight * .08} top`, end: () => `bottom-=${innerHeight * .1} bottom`, scrub: true, invalidateOnRefresh: true, onRefresh: pinta } });
+  ScrollTrigger.create({ trigger: intro, start: 'bottom 97%', end: 'max', onToggle: e => { s.uno = e.isActive; pinta(); }, onRefresh: e => { s.uno = e.isActive; pinta(); } });
   pinta();
 }
 /* 03 · El desplazamiento elige el momento; la transición siempre llega a su destino, se puede interrumpir y vuelve por donde vino */
@@ -1201,16 +1197,15 @@ function aterrizaje(k, pon) {
   ScrollTrigger.create({ trigger: '#cols', start: 'top 60%', end: 'max', onEnter: () => gsap.to(k, { v: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: pon, overwrite: true }), onLeaveBack: () => gsap.to(k, { v: 0, duration: 1, ease: 'power2.inOut', onUpdate: pon, overwrite: true }) });
 }
 function vuelo(hasta) { // Flip mide el hueco de la introducción y lleva la mora hasta la mesa
-  const esc = $('#escenario'), mora = $('#actores .pie[data-m=sobremesa] span'), k = { v: 0 }, t0 = gsap.ticker.time;
+  const esc = $('#escenario'), mora = $('#actores .pie[data-m=sobremesa] span'), k = { v: 0 };
   const act = $('#actores'), casa = mora.parentNode, desde = () => { const p = casa.style.transform; casa.style.transform = 'none'; act.style.transition = 'none'; act.style.transform = 'none'; esc.style.position = 'relative'; gsap.set(mora, { clearProps: 'transform' }); const v = Flip.fit(mora, '#hueco', { scale: true, getVars: true }); esc.style.position = act.style.transform = act.style.transition = ''; casa.style.transform = p; return v; };
   let v0 = desde();
-  const pon = () => { const u = 1 - k.v, t = gsap.ticker.time - t0; gsap.set(mora, { transformOrigin: '0 0', x: v0.x * u, y: v0.y * u + Math.sin(t * .8) * 6 * u, scale: 1 + (v0.scaleX - 1) * u, rotation: 4 * u + Math.sin(t * .55) * u, '--s': Math.max(0, k.v * 4 - 3) }); };
+  const pon = () => { const u = 1 - k.v; gsap.set(mora, { transformOrigin: '0 0', x: v0.x * u, y: v0.y * u, scale: 1 + (v0.scaleX - 1) * u, rotation: Math.sin(Math.PI * k.v) * 2.5, '--s': Math.max(0, 1 - k.v * 5, k.v * 4 - 3) }); };
   const mide = () => { v0 = desde(); pon(); };
   ScrollTrigger.addEventListener('refreshInit', mide);
-  if (!fino.matches) aterrizaje(k, pon); else gsap.to(k, { v: 1, ease: 'sine.inOut', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 88%', end: hasta, scrub: .3 } });
-  const z = ScrollTrigger.create({ trigger: '.orbita', start: 'top bottom', endTrigger: '#cols', end: 'top -10%', onToggle: s => { gsap.ticker[s.isActive ? 'add' : 'remove'](pon); if (!s.isActive) pon(); } });
-  if (z.isActive) gsap.ticker.add(pon); pon();
-  return () => { gsap.killTweensOf(k); gsap.ticker.remove(pon); ScrollTrigger.removeEventListener('refreshInit', mide); };
+  if (!fino.matches) aterrizaje(k, pon); else gsap.to(k, { v: 1, ease: 'sine.inOut', onUpdate: pon, scrollTrigger: { trigger: '#cols', start: 'top 95%', end: hasta, scrub: .3 } });
+  pon();
+  return () => { gsap.killTweensOf(k); ScrollTrigger.removeEventListener('refreshInit', mide); };
 }
 function guionMovil() {
   /* 01 y 02 · La cámara se acerca y la escena se abre en círculo a la luz de Italia. Unidades = svh */
@@ -1237,11 +1232,10 @@ function guionMovil() {
     .to('.sombra-fin', { opacity: .42, duration: 100 }, 145);
 
   /* Arco entre secciones, titular que se arma en diagonal y botellas en órbita */
-  gsap.fromTo('.intro', { '--rx': '78%' }, { '--rx': '420%', ease: 'power2.in', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'top 6%', scrub: true } });
+  gsap.fromTo('.tablado', { '--rx': '78%' }, { '--rx': '1200%', ease: 'power4.in', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'top 6%', scrub: true } });
   gsap.fromTo('#t3 .lin>i', { yPercent: 112 }, { yPercent: 0, stagger: .25, ease: 'power3.out', scrollTrigger: { trigger: '.intro', start: 'top 72%', end: 'top 26%', scrub: .3 } });
   gsap.fromTo('.dicho>:not(h2)', { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: .2, ease: 'power2.out', scrollTrigger: { trigger: '.intro', start: 'top 56%', end: 'top 22%', scrub: .25 } });
-  orbitas('.orbita', .7, 'top 44%');
-  gsap.fromTo('.sm', { opacity: .17 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#cols', start: 'top 94%', end: 'top 74%', scrub: true } });
+  reune();
   const posa = vuelo('top 2%');
   ScrollTrigger.create({ trigger: '#cols', start: 'top top', endTrigger: '#cierre', end: 'top top', toggleClass: { targets: zona, className: 'fijado' } });
 
@@ -1281,12 +1275,12 @@ const topes = () => { const t = PARTES.map(s => scrollY + $(s).getBoundingClient
 addEventListener('scroll', () => { clearTimeout(tLugar); tLugar = setTimeout(() => { if (innerWidth !== ancho) return; const t = topes(), n = Math.max(0, t.findLastIndex(y => scrollY >= y - 2)); lugar = { n, f: n < 4 ? (scrollY - t[n]) / Math.max(1, t[n + 1] - t[n]) : 0 }; }, 120); }, { passive: true });
 function vuelve() { if (!lugar || !scrollY) return; const t = topes(), { n, f } = lugar; scrollTo({ top: n < 4 ? t[n] + f * (t[n + 1] - t[n]) : raiz.scrollHeight, behavior: 'instant' }); }
 function elige(gira) { // se decide por ancho, orientación y preferencias; nunca por la barra del navegador
-  guion?.revert(); guion = null; if (gira) gsap.set('.fija,.fija *,.dicho *,.orbita *,#momentos .pie,#momentos .pie *,#momentos .fondo,#momentos .primer,.ultima,.ultima *,.intro', { clearProps: 'transform,translate,rotate,scale,opacity,visibility,clipPath,backgroundColor' }); raiz.classList.remove('movil'); raiz.classList.toggle('escena', amplio.matches); ancho = innerWidth;
+  guion?.revert(); guion = null; if (gira) gsap.set('.fija,.fija *,.dicho *,.orbita *,#momentos .pie,#momentos .pie *,#momentos .fondo,#momentos .primer,.ultima,.ultima *,.tablado', { clearProps: 'transform,translate,rotate,scale,opacity,visibility,clipPath,backgroundColor' }); raiz.classList.remove('movil'); raiz.classList.toggle('escena', amplio.matches); ancho = innerWidth;
   modo = amplio.matches ? 'amplio' : quieto.matches ? 'quieto' : apto.matches && cabe() ? 'movil' : 'flujo';
   if (modo === 'movil') guion = gsap.context(guionMovil); else if (modo === 'amplio') guion = gsap.context(guionAmplio); else if (modo === 'flujo') guion = gsap.context(() => { guionFlujo(); barrido(); });
   mideCierre(); if (guion) ScrollTrigger.refresh(); pide(); if (gira) { vuelve(); ScrollTrigger.update(); }
 }
-function mideCierre() { const u = $('#ultima'); raiz.style.setProperty('--hu', enEscena() ? u.offsetHeight + 'px' : '0px'); }
+function mideCierre() { raiz.style.setProperty('--hi', $('.tablado').offsetHeight + 'px'); const u = $('#ultima'); raiz.style.setProperty('--hu', enEscena() ? u.offsetHeight + 'px' : '0px'); }
 elige();
 const esperado = () => amplio.matches ? 'amplio' : quieto.matches ? 'quieto' : apto.matches ? 'movil' : 'flujo';
 const reelige = gsap.delayedCall(.2, () => { if (innerWidth !== ancho || modo !== esperado()) elige(true); }).pause();
