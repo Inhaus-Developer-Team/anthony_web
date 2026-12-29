@@ -78,13 +78,12 @@ h1 span{padding:.09em .06em .05em 0;margin:-.09em 0 -.05em -.02em}
 .tinte .liquido{mix-blend-mode:multiply}
 .vino-d::after,.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 82% 24%,rgba(255,255,255,.16),transparent),linear-gradient(90deg,color-mix(in srgb,var(--vino) 62%,transparent),transparent 72%)}
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-/* Botella y lata, rectas y apoyadas en una mesa dentro del mismo vino: --dh es el alto de la botella, --sb la línea de apoyo y --mas lo que se pinta por debajo de la pantalla */
+/* Botella y lata, rectas y apoyadas con su sombra dentro del mismo vino, sin franja de mesa: --dh es el alto de la botella, --sb la línea de apoyo y --mas lo que se pinta por debajo de la pantalla */
 .heroe,#copa{--dh:min(79svh,49vw,1300px);--sb:clamp(54px,10svh,150px);--mas:0px}.cine .heroe{--mas:var(--barra)}
 .duo{position:absolute;z-index:4;left:81.5%;bottom:calc(var(--sb) + var(--mas));height:var(--dh);transform:translateX(-50%);display:flex;align-items:flex-end;gap:calc(.05*var(--dh));pointer-events:none}
 .duo .dz{position:relative;left:auto;flex:none;height:calc(var(--dh)*var(--h));transform-origin:50% 100%}
 .duo .dz::before{left:-3%;right:-5%;bottom:-1%;height:max(3%,10px);background:radial-gradient(closest-side,rgba(0,0,0,.78),rgba(0,0,0,.4) 55%,transparent)}
 .duo .dz::after{left:-10%;right:-72%;bottom:-3%;height:max(7.5%,20px);background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.16) 58%,transparent)}
-.suelo{position:absolute;left:0;right:0;bottom:0;height:calc(var(--sb) + var(--mas) + .04*var(--dh));background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border-top:1px solid rgba(255,255,255,.16)}
 .heroe>.duo,.cine .duo.quieto,.cine .duo-ve .puesto{visibility:hidden}.cine .duo-ve>.duo{visibility:visible}
 html:not(.cine) .duo:not(.quieto){display:none}
 #copa{position:relative;z-index:3;color:var(--sobre)}
