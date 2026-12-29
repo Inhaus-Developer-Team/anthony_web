@@ -436,6 +436,7 @@ main .lin{width:max-content;padding-right:.06em}
 @media (orientation:portrait){
   .vivo #entrada .escena,.vivo #final.une .escena,.vivo #vinedo .fijo-v{overflow:visible;clip-path:inset(0 0 -100px 0)}
   .vivo #inicio,.vivo .plancha,.vivo #final.une #elaboracion,.vivo #final.une #cierre{bottom:-100px}
+  .vivo footer{position:relative;z-index:2} /* el pie va por encima de esa franja: si no, la foto le tapa el logotipo */
   .vivo .visor{bottom:auto;height:calc(100lvh + 100px)}.vivo .mandos{bottom:calc(100lvh - 100svh + 122px + env(safe-area-inset-bottom))}
 }
 .quieta{pointer-events:none!important}

@@ -362,7 +362,7 @@ const lista = k => PRODUCTOS.filter(p => k === 'todos' || p.filtros.includes(k))
 function marca() { // el trazo se desliza hasta la opción activa
   const b = $(`#filtros [data-f=${filtro}]`), r = $('#filtros .raya'); if (b) r.style.transform = `translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth / 100})`;
 }
-const envaseDe = (p, k) => k === 'latas' || !p.fotos.botella ? 'lata-250' : 'botella-750'; // con qué presentación se abre su ficha
+const envaseDe = (p, k) => k === 'latas' || !p.fotos.botella ? 'lata-250' : p.inicial; // con qué presentación se abre su ficha: la más grande, o la lata si se filtró por latas
 function coloca(k) { // qué vinos se ven y con qué envase; las columnas las decide la hoja de estilos
   const ids = lista(k).map(p => p.id); malla.dataset.k = k;
   cartas.forEach(c => {
@@ -372,7 +372,7 @@ function coloca(k) { // qué vinos se ven y con qué envase; las columnas las de
     c.classList.toggle('solo', k === 'celebration');
     c.classList.toggle('lata', !p.fotos.botella || k === 'latas');
     c.classList.toggle('par', !!p.fotos.mini || (k === 'todos' && !!p.fotos.botella && p.presentaciones.some(x => x.ok && x.formato === 'lata')));
-    c.classList.toggle('der', i % 2 === 1); c.querySelector('a[data-ficha]').href = p.ficha + '?formato=' + envaseDe(p, k);
+    c.classList.toggle('der', i % 2 === 1); c.querySelector('a[data-ficha]').href = p.ficha + (envaseDe(p, k) === p.inicial ? '' : '?formato=' + envaseDe(p, k));
     c.classList.toggle('media', ancha.matches && k !== 'celebration' && ids.length % 3 === 2 && i >= ids.length - 2);
     c.classList.toggle('fila-entera', ancha.matches && k !== 'celebration' && i === ids.length - 1 && i % 3 === 0);
   });

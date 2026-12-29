@@ -9,11 +9,18 @@ r["logo-blanco"]=[T[".svg"],b(L+"Anthony_LogotipoPositivo.svg")];r["logo-azul"]=
 DATOS=json.load(open(H+"/productos.json",encoding="utf-8"));VINOS=DATOS["productos"];lee=lambda f:open(H+"/"+f,encoding="utf-8").read()
 CLAVE=lambda x:f'{x["formato"]}-{x["ml"]}'.replace(".","-")
 FORM=lambda p:[x for x in p["presentaciones"] if x["ok"]]
+ORDEN=lambda p:sorted(FORM(p),key=lambda x:-x["ml"]) # en las fichas, de la presentación más grande a la más pequeña
+def inicial(p): return CLAVE(ORDEN(p)[0]) # con cuál se abre la ficha
+def muestra(p): return next((x for x in FORM(p) if x.get("principal")),FORM(p)[0]) # la que representa al vino en tarjetas y al compartir
 def em(t): # ancho del nombre en la tipografía de titulares, para darle el mayor cuerpo posible sin desbordar
     from PIL import ImageFont
     return round(max(ImageFont.truetype(L+"MontecatiniPro-NormaleLight.ttf",1000).getlength(x) for x in t)/1000+.08,3)
+def razon(p): # proporción del envase con el que se abre la ficha, si no es el que muestra la tarjeta
+    x=ORDEN(p)[0]
+    if x is muestra(p) or not x["imagen"]: return {}
+    w,h=Image.open(H+"/../medios/vinos/"+x["imagen"]+".webp").size;return {"razon":round(w/h,4)}
 def para_js(p): # solo lo que necesita el navegador: las notas internas de revisión no salen de productos.json
-    return {"id":p["id"],"slug":p["slug"],"nombre":p["nombre"],"titulo":p["titulo"],"em":em(p["titulo"]),"descripcion":p["descripcion"],"categoria":p["categoria"],"filtros":p["filtros"],"alcohol":p["alcohol"],"presentaciones":[{"formato":x["formato"],"ml":x["ml"],"ok":True} for x in FORM(p)],"fotos":{"botella":None,"lata":None,"mini":None,**p["fotos"]},"color":p["color"],"ficha":f'vinos/{p["slug"]}.html',"imagenes":{CLAVE(x):x["imagen"] for x in FORM(p) if x["imagen"]},"conjunto":p.get("conjunto",False),"sola":len(FORM(p))==1 and FORM(p)[0]["formato"]=="lata"}
+    return {"id":p["id"],"slug":p["slug"],"nombre":p["nombre"],"titulo":p["titulo"],"em":em(p["titulo"]),"descripcion":p["descripcion"],"categoria":p["categoria"],"filtros":p["filtros"],"alcohol":p["alcohol"],"presentaciones":[{"formato":x["formato"],"ml":x["ml"],"ok":True} for x in ORDEN(p)],"fotos":{"botella":None,"lata":None,"mini":None,**p["fotos"]},"color":p["color"],"ficha":f'vinos/{p["slug"]}.html',"imagenes":{CLAVE(x):x["imagen"] for x in FORM(p) if x["imagen"]},"inicial":inicial(p),**razon(p),"conjunto":p.get("conjunto",False),"sola":len(FORM(p))==1 and FORM(p)[0]["formato"]=="lata"}
 def d(k): # medidas de cada imagen, para reservar su sitio antes de que cargue
     p=next(iter(glob.glob(R+k+".webp")),None);return ' data-d="%dx%d"'%Image.open(p).size if p else ""
 s=lambda k:f'<script type="text/plain" id="r-{k}" data-t="{r[k][0]}"{d(k)}>{r[k][1]}</script>'
@@ -123,20 +130,19 @@ FL='<svg{} aria-hidden="true"><use href="#f"/></svg>'
 def claro(k,y): # ¿necesita texto blanco encima? mira la luz de la foto donde van la cabecera o los controles
     i=Image.open(V+k+".webp").convert("L");w,h=i.size;return "1" if i.crop((int(w*.5),int(h*y),w,int(h*(y+.12)))).resize((1,1),Image.BOX).getpixel((0,0))<128 else "0"
 porid={p["id"]:p for p in VINOS}
-def inicial(p): return CLAVE(next((x for x in FORM(p) if x.get("principal")),FORM(p)[0]))
 def social(p): # imagen para compartir: el mismo vino, sobre su propia luz
     from PIL import ImageDraw,ImageFont
     c=p["color"];a=Image.new("RGB",(1200,630),c["fondo"]);g=ImageDraw.Draw(a);g.polygon([(700,-10),(1010,-10),(1090,540),(780,540)],fill=c["luz"]);g.polygon([(780,540),(1090,540),(1180,640),(870,640)],fill=c["luz"])
-    x=next(x for x in FORM(p) if CLAVE(x)==inicial(p));e=Image.open(V+x["imagen"]+"-s.webp").convert("RGBA");h=540 if x["formato"]=="botella" else 430;e=e.resize((round(e.width*h/e.height),h),Image.LANCZOS)
+    x=muestra(p);e=Image.open(V+x["imagen"]+"-s.webp").convert("RGBA");h=540 if x["formato"]=="botella" else 430;e=e.resize((round(e.width*h/e.height),h),Image.LANCZOS)
     b=Image.new("RGBA",a.size,(0,0,0,0));ImageDraw.Draw(b).ellipse((930-e.width*.6,575,930+e.width*.8,602),fill=(40,20,34,120));from PIL import ImageFilter;b=b.filter(ImageFilter.GaussianBlur(9));a.paste(b,(0,0),b);a.paste(e,(930-e.width//2,590-h),e)
     t=min(190,600/em(p["titulo"]));y=315-(t*.95*len(p["titulo"]))/2;g.text((80,y-46),"Anthony",font=ImageFont.truetype(L+"MontecatiniPro-Normale.ttf",44),fill="#1B1A34")
     for l in p["titulo"]: g.text((78,y),l,font=ImageFont.truetype(L+"MontecatiniPro-NormaleLight.ttf",int(t)),fill="#1B1A34",features=["-liga","-dlig","-calt"] if __import__("PIL.features",fromlist=["x"]).check("raqm") else None);y+=t*.95
     a.save(S+f'medios/social/{p["slug"]}.jpg',quality=88)
 for p in VINOS:
-    F_=FORM(p);n0=inicial(p);c=p["color"];nom=esc(p["nombre"]);tit="Anthony "+p["nombre"];base=next(x for x in F_ if CLAVE(x)==n0)
+    F_=ORDEN(p);n0=inicial(p);c=p["color"];nom=esc(p["nombre"]);tit="Anthony "+p["nombre"];base=F_[0] if F_[0]["imagen"] else muestra(p);v0=CLAVE(base) # v0: el envase que se ve al abrir
     con=[x for x in F_ if x["imagen"]];env=""
     for x in con:
-        k=CLAVE(x);w,h=med(x["imagen"]);env+=f'<span class="envase{" elegida" if p.get("conjunto") and k==n0 else ""}" data-f="{k}" style="--a:{w/h:.4f}"{"" if p.get("conjunto") or k==n0 else " hidden"}>'+fig(x["imagen"],f'{txt(x)} de {tit}',' fetchpriority="high"' if k==n0 else ' loading="lazy"')+"</span>"
+        k=CLAVE(x);w,h=med(x["imagen"]);env+=f'<span class="envase{" elegida" if p.get("conjunto") and k==v0 else ""}" data-f="{k}" style="--a:{w/h:.4f}"{"" if p.get("conjunto") or k==v0 else " hidden"}>'+fig(x["imagen"],f'{txt(x)} de {tit}',' fetchpriority="high"' if k==v0 else ' loading="lazy"')+"</span>"
     tomas=[(p["slug"] if (V and os.path.exists(V+p["slug"]+"-etiqueta.webp")) else p["id"])+"-etiqueta"];fo=""
     k=tomas[0];fo+=f'<figure class="toma" data-alt="Detalle de la etiqueta" data-b="{claro(k,.86)}" data-c="{claro(k,0)}">'+fig(k,f"Detalle de la etiqueta de {tit}",' loading="lazy"')+"</figure>\n";nt=2
     if len(con)>1 and not p.get("conjunto"):
@@ -166,18 +172,18 @@ for p in VINOS:
     m=p["momento"];w,h=med(m["imagen"]);mo=f'<section id="momento"{" class="+chr(34)+"una"+chr(34) if m.get("una") else ""} data-l="{m["lado"]}" style="--foco:{m["foco"]};--em3:{em(m["titulo"])}" aria-labelledby="t6"><div class="escena"><picture><source media="(orientation:portrait)" srcset="../medios/vinos/{m["imagen"]}-v.webp"><img src="../medios/vinos/{m["imagen"]}.webp" width="{w}" height="{h}" alt="{esc(m["alt"])}" loading="lazy" decoding="async"></picture></div><div class="verso"><h2>Un momento para cada vino</h2><h3 id="t6">'+"".join(f'<span class="lin"><i>{esc(l)} </i></span>' for l in m["titulo"])+f'</h3><p class="lee">{esc(m["texto"])}</p></div></section>\n'
     re_="";ot=[]
     for i in p["relacionados"]:
-        q=porid[i];y=next(x for x in FORM(q) if CLAVE(x)==inicial(q));ot.append({**{k:v for k,v in para_js(q).items() if k in("slug","titulo","em","color","imagenes","conjunto","sola")},"inicial":inicial(q)})
+        q=porid[i];y=muestra(q);ot.append({**{k:v for k,v in para_js(q).items() if k in("slug","titulo","em","color","imagenes","conjunto","sola","inicial","razon")}})
         # la misma tarjeta de Nuestros vinos: botella y lata juntas (o las dos botellas de Celebration), nombre, presentaciones y enlace
         vs=[x for k_ in ("botella-187-5","botella-750","lata-250") for x in FORM(q) if CLAVE(x)==k_ and x["imagen"]];pi=""
         for x in vs:
             a_=med(x["imagen"]);al=.62 if x["formato"]=="lata" else .58 if x["ml"]<750 else 1
             pi+=f'<span class="envase{" lata" if x["formato"]=="lata" else ""}" style="--a:{a_[0]/a_[1]:.4f};--h:{al}">'+fig(x["imagen"]+"-s",f'{txt(x)} de Anthony {q["nombre"]}',(" data-i" if x is y else "")+' loading="lazy"')+"</span>"
-        fo2="".join(f'<span>{NOM[k_]} {" ".join("<i>"+num(x["ml"])+" ml</i>" for x in FORM(q) if x["formato"]==k_)}</span>' for k_ in ("botella","lata") if any(x["formato"]==k_ for x in FORM(q)))
+        fo2="".join(f'<span>{NOM[k_]} {" ".join("<i>"+num(x["ml"])+" ml</i>" for x in ORDEN(q) if x["formato"]==k_)}</span>' for k_ in ("botella","lata") if any(x["formato"]==k_ for x in FORM(q)))
         re_+=f'<a class="otro{" par" if len(vs)>1 else ""}" href="{q["slug"]}.html" data-v="{q["slug"]}" aria-label="Ver Anthony {esc(q["nombre"])}" style="--fondo:{q["color"]["fondo"]};--luz:{q["color"]["luz"]};--acento:{q["color"]["principal"]}"><div class="pone">{pi}</div><div class="texto-o"><h3><small>Anthony </small>{esc(q["nombre"])}</h3><p class="ficha-o">{fo2}</p><span class="accion" aria-hidden="true"><span>Ver vino</span>{FL.format("")}</span></div></a>'
     datos={"p":{"slug":p["slug"],"nombre":p["nombre"],"color":c,"conjunto":p.get("conjunto",False),"inicial":n0,"formatos":[{"clave":CLAVE(x),"texto":txt(x),"usa":CLAVE(x if x["imagen"] else base)} for x in F_]},"otros":ot}
     cl=" ".join(x for x in ("conjunto" if p.get("conjunto") else "","sola" if len(F_)==1 and F_[0]["formato"]=="lata" else "","tinte" if c.get("tinte") else "") if x)
     u=U;z=lee("fichas/ficha.html");tf=" y ".join(x for x in ("botella","lata") if any(y["formato"]==x for y in F_))
-    ds={"titulo":f'Anthony {p["nombre"]} | Vino frizzante en {tf}',"descripcion":p["descripcion"]+" "+(f'{p["alcohol"]} % vol. ' if p["alcohol"] else "")+frase(p),"social":p["slug"],"alt":f'{txt(base)} de {tit}',"tipo":"ItemPage","nombre":tit,"miga":[("Nuestros vinos",u+"nuestros-vinos.html")]}
+    ds={"titulo":f'Anthony {p["nombre"]} | Vino frizzante en {tf}',"descripcion":p["descripcion"]+" "+(f'{p["alcohol"]} % vol. ' if p["alcohol"] else "")+frase(p),"social":p["slug"],"alt":f'{txt(muestra(p))} de {tit}',"tipo":"ItemPage","nombre":tit,"miga":[("Nuestros vinos",u+"nuestros-vinos.html")]}
     if p["categoria"]=="celebration": ds["titulo"]=f'{tit} | Botellas de 187,5 y 750 ml'
     for a,x in (("VERSION",VER),("ACCESO",acc),("CABECERA",cab.replace("<header>",'<header class="tinta">')),("PIE",pie),("NOMBRE",nom),("DESCRIPCION",esc(p["descripcion"])),("SLUG",p["slug"]),("TITULO_SEO",esc(ds["titulo"])),("SEO",seo.cabeza(u,f'vinos/{p["slug"]}.html',ds)),("IMAGEN",base["imagen"]),("FONDO",c["fondo"]),("LUZ",c["luz"]),("FUERTE",c["fuerte"]),("PRINCIPAL",c["principal"]),("VINO",c["vino"]),("SOBRE",c["sobreVino"]),("EM",str(em(p["titulo"]))),("LIN",str(len(p["titulo"]))),("CLASES",cl),("TITULO","".join(f"<span><i>{esc(l)} </i></span>" for l in p["titulo"])),("ENVASES",env),("FOTOS",fo),("LIQUIDO",liq if p["cata"] else ""),("ALCOHOL",f'<p class="grad">{p["alcohol"]} % vol.</p>' if p["alcohol"] else ""),("SELECTOR",sel),("CONTACTO",f'../contacto.html?motivo=donde-encontrar&amp;producto={p["slug"]}&amp;formato={n0}'),("COPA",cop),("SERVIR",ser),("MOMENTO",mo),("RELACIONADOS",re_),("DATOS",json.dumps(datos,ensure_ascii=False).replace("<","\\u003c"))): z=z.replace("{{"+a+"}}",x)
     z=seo.enlaces(z,"../");assert "{{" not in z,re.findall(r"\{\{\w+",z);open(S+f'vinos/{p["slug"]}.html',"w",encoding="utf-8").write(z);social(p)
