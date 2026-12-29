@@ -17,7 +17,7 @@ main{background:var(--calido);overflow-x:clip}
 header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanco{opacity:0}
 .toma{position:absolute;inset:0;overflow:hidden}
 .toma>*,.cam>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.toma video{opacity:0;transition:opacity .6s ease-out}.toma video.lista{opacity:1}
+.toma video{opacity:0;transition:opacity 500ms var(--ease-ed)}.toma video.lista{opacity:1}
 /* Safari une letras (CC, TO, RI) aunque haya interletraje: se desactiva para que el nombre y los titulares se lean igual en todos los navegadores */
 *{font-variant-ligatures:none!important}
 .pausa{min-height:44px;min-width:44px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
@@ -54,7 +54,7 @@ main .lin{width:max-content;padding-right:.06em}
 .credo em{font:400 1.42em/1 var(--titulares);letter-spacing:.005em;white-space:nowrap;margin:0 .04em}
 .credo b{font-weight:inherit}
 .instante{overflow:hidden;position:relative;width:62vw;aspect-ratio:4/5;justify-self:end;margin-right:calc(var(--m)*-1)}
-.instante img{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+.instante img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 #t1 .t-m,#t2 .t-m{display:block}#t1 .t-d,#t2 .t-d{display:none}
 @media (min-width:900px) and (orientation:landscape){
   #t1 .t-m,#t2 .t-m{display:none}#t1 .t-d,#t2 .t-d{display:block}
@@ -86,8 +86,8 @@ main .lin{width:max-content;padding-right:.06em}
 .mandos{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:6px 24px}
 .lugar{font:400 clamp(20px,1.7*var(--v),34px)/1 var(--titulares);font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
 .flechas{display:flex;gap:clamp(4px,3vw,48px)}
-.flechas button{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:500;font-size:var(--cta);transition:opacity .25s}
-.flechas svg{width:26px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .4s var(--sale)}
+.flechas button{min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:500;font-size:var(--cta);transition:color 260ms var(--ease-ed),opacity 260ms var(--ease-ed)}
+.flechas svg{width:26px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform 380ms var(--ease-ed)}
 .flechas [data-va="-1"] svg{transform:scaleX(-1)}
 .flechas span{padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
 .flechas [aria-disabled=true]{opacity:.38;cursor:default}
@@ -100,7 +100,7 @@ main .lin{width:max-content;padding-right:.06em}
 #enologo{position:relative;background:var(--calido);padding:clamp(64px,11svh,150px) 0 clamp(72px,13svh,170px)}
 .autor{position:relative;--fw:74vw;--fh:112vw;--fx:26vw;--fy:0px;--nx:var(--m);--ny:66vw;--n:clamp(54px,19.6vw,150px)}
 .retrato{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);overflow:hidden;background:#3c4527}
-.retrato img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:62% 50%}
+.retrato img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:center}
 .retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(var(--sombra),.5) 62%,rgba(var(--sombra),.42) 84%,rgba(var(--sombra),.2))}
 .nombre{font:300 var(--n)/.95 var(--titulares);letter-spacing:-.005em;white-space:nowrap}
 #t4{position:absolute;left:var(--nx);top:var(--ny);margin:0}
@@ -252,7 +252,7 @@ main .lin{width:max-content;padding-right:.06em}
 
 <section id="enologo" aria-labelledby="t4"><div class="autor">
   <h2 id="t4" class="nombre"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></h2>
-  <figure class="retrato" id="retrato"><img id="retrato-img" alt=""><div class="nombre b" aria-hidden="true"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></div></figure>
+  <figure class="retrato" id="retrato"><img id="retrato-img" alt="" data-todo-reemplazo="foto-real-antonio-maccieri"><div class="nombre b" aria-hidden="true"><span class="lin"><i>Antonio </i></span><span class="lin"><i>Maccieri</i></span></div></figure>
   <div class="resena"><p class="cargo">Enólogo italiano</p><p class="lee">Su trabajo busca el equilibrio entre fruta, dulzor y burbujas.</p></div>
 </div></section>
 
