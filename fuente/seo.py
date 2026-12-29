@@ -1,4 +1,5 @@
 # SEO: títulos, descripciones, tarjetas para compartir, datos estructurados, enlaces reales, mapa del sitio e icono. Lo usa construir.py
+import hashlib
 import base64,datetime,json,os,re
 import idiomas
 from html import escape as esc
@@ -74,7 +75,7 @@ def aligera(t,pagina,M,usados):
         k,ty,d,b=m[1],m[2],m[3] or "",base64.b64decode(m[4]);n=k+EXT[ty]
         if usados.get(n,b)!=b: n=pagina.split(".")[0]+"-"+n
         assert usados.setdefault(n,b)==b,n;open(M+n,"wb").write(b)
-        return f'<script type="text/plain" id="r-{k}" data-t="{ty}"{d} data-u="medios/sitio/{n}"></script>'
+        return f'<script type="text/plain" id="r-{k}" data-t="{ty}"{d} data-u="medios/sitio/{n}?v={hashlib.md5(b).hexdigest()[:6]}"></script>' # una foto que cambia estrena dirección: nunca se ve la anterior guardada
     t=re.sub(r'<script type="text/plain" id="r-([\w-]+)" data-t="([^"]+)"( data-d="[^"]*")?>([^<]+)</script>',f,t)
     v='const s = nodo(k); if (!s) return;';assert t.count(v)==1,pagina
     t=t.replace(v,v+" if (s.dataset.u) return hechos[k] = s.dataset.u;")

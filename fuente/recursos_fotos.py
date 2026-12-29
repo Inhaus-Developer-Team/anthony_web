@@ -22,14 +22,12 @@ def escena(n,caja,blur,sale,tinte,fuerza,mesa,sat=1,bri=1,luz=(255,226,180)): # 
     guarda(Image.composite(ImageChops.multiply(im,Image.new("RGB",(S,S),(120,105,130))),im,m),sale,82)
 def primer(n,caja,sale,w,blur): # detalle muy cercano, fuera de foco
     f=abre(n).crop(caja);f=f.resize((w,round(f.height*w/f.width)),Z).filter(G(blur));m=Image.new("L",f.size,0);ImageDraw.Draw(m).ellipse((w*.16,f.height*.16,w*.84,f.height*.84),fill=255);f.putalpha(m.filter(G(w*.075)));guarda(f,sale,80)
-def cierre(): # la foto es vertical: en pantallas anchas el jardín se prolonga a la izquierda, desenfocado, con la propia fotografía
-    n="botellas-mesa-tabla-quesos";a=abre(n);M=Image.open(H+"/mascaras/cierre.png").convert("L")
-    def recorte(L,m,y0,y1,sale):
-        g=Image.new("L",(1,L.height));g.putdata([int(255*paso((y1-y)/(y1-y0))) for y in range(L.height)]);c=L.convert("RGBA");c.putalpha(ImageChops.multiply(m,g.resize(L.size)));z=Image.new("RGBA",L.size,(0,0,0,0));z.paste(c,(0,0),c.getchannel("A").point(lambda v:255 if v else 0));guarda(z,sale,86)
-    W,A,k,y=1920,1080,.80,195;w=round(1281*k);x=W-w;C=(0,y,1281,y+round(A/k));p=a.crop(C).resize((w,A),Z);L=Image.new("RGB",(W,A))
-    L.paste(p.crop((0,0,190,A)).transpose(Image.FLIP_LEFT_RIGHT).resize((x,A),Z),(0,0));L.paste(p,(x,0));b=L.filter(G(30));g=Image.new("L",(W,1));g.putdata([int(255*paso((i-x+50)/200)) for i in range(W)]);b.paste(L,(0,0),g.resize((W,A)))
-    guarda(b,"cierre-ancha.jpg",86);m=Image.new("L",(W,A),0);m.paste(M.crop(C).resize((w,A),Z),(x,0));recorte(b,m,600,680,"cierre-ancha-recorte.webp")
-    C=(190,80,1141,1770);v=a.crop(C).resize((1080,1920),Z);guarda(v,"cierre-mesa.jpg");recorte(v,M.crop(C).resize((1080,1920),Z),960,1060,"cierre-mesa-recorte.webp")
+def cierre(): # la foto es vertical (1281 de ancho): el jardín se prolonga, desenfocado, con la propia fotografía. A la izquierda para pantallas anchas y arriba para el teléfono. colocaCierre(), en plantilla.html, conoce estas medidas
+    a=abre("botellas-mesa-tabla-quesos");X,y0,y1,k=2020,0,1700,.9;p=a.crop((0,y0,1281,y1));L=Image.new("RGB",(X+1281,y1-y0))
+    L.paste(p.crop((0,0,190,p.height)).transpose(Image.FLIP_LEFT_RIGHT).resize((X,p.height),Z),(0,0));L.paste(p,(X,0));b=L.filter(G(38))
+    for f,i0,n in ((L.filter(G(12)),X-170,250),(L,X+20,270)): g=Image.new("L",(L.width,1));g.putdata([int(255*paso((i-i0)/n)) for i in range(L.width)]);b.paste(f,(0,0),g.resize(L.size)) # de desenfocada a nítida en dos pasos, sin corte
+    guarda(b.resize((round(L.width*k),round(L.height*k)),Z),"cierre-ancha.jpg",84)
+    E=200;L=Image.new("RGB",(1281,1920+E));L.paste(a.crop((0,0,1281,E)).transpose(Image.FLIP_TOP_BOTTOM),(0,0));L.paste(a,(0,E));b=L.filter(G(26));g=Image.new("L",(1,L.height));g.putdata([int(255*paso((i-E+40)/200)) for i in range(L.height)]);b.paste(L,(0,0),g.resize(L.size));guarda(b,"cierre-mesa.jpg",82)
 def mesa(): # la foto completa: a la derecha se ve la mesa servida; abajo se oscurece apenas para el texto
     L=abre("amigas-brindis-sofa-terraza").crop((60,110,1920,1137)).resize((1920,1060),Z);m=Image.new("L",(192,106));m.putdata([int(225*paso((x/192-.36)/.3)*paso((y/106-.28)/.34)) for y in range(106) for x in range(192)])
     guarda(Image.composite(Image.new("RGB",L.size,(24,22,16)),L,m.resize(L.size,Image.BICUBIC)),"mesa-ancha.jpg",86,OV)

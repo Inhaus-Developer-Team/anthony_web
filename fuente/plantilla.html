@@ -217,14 +217,14 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 
 /* 01.04 Cierre: la sobremesa continúa. Una sola fotografía, el titular dentro de ella y dos caminos al pie */
 #cierre{position:relative}
-.ultima{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(180px,52vw,560px);padding:82px var(--m) calc(var(--bajo,0px) + 28px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:var(--blanco)}
-.encuadre,.encuadre>div{position:absolute;inset:0}.encuadre{z-index:-3;bottom:4px;overflow:hidden}.delante{z-index:0;pointer-events:none}#t4{position:relative;z-index:-1}.rutas{position:relative;z-index:2}
+.ultima{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(236px,72vw,760px);padding:82px var(--m) calc(var(--bajo,0px) + 28px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:var(--blanco)}
+.encuadre,.encuadre>div{position:absolute;inset:0}.encuadre{z-index:-3;bottom:4px;overflow:hidden}#t4{position:relative;z-index:-1}.rutas{position:relative;z-index:2}
 .encuadre>div{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
-.encuadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:26% 0}
+.encuadre img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none} /* tamaño y altura los pone colocaCierre(): las tres botellas, enteras, entre el titular y los caminos */
 .encuadre .ancha{display:none}
-/* De atrás hacia delante: fotografía, sombra del titular, titular, botellas y flores, sombra de los caminos, caminos */
-.ultima::before,.ultima::after{content:"";position:absolute;inset:0;pointer-events:none}.ultima::before{z-index:-2;background:linear-gradient(180deg,rgba(18,22,22,.6),rgba(18,22,22,.52) calc(82px + var(--tt)*1.7),transparent calc(82px + var(--tt)*3.2))}
-.ultima::after{z-index:1;background:linear-gradient(0deg,var(--tinta) 250px,rgba(27,26,52,.84) 345px,transparent 520px)}
+/* De atrás hacia delante: fotografía, sombra del titular, titular, sombra de los caminos, caminos */
+.ultima::before{content:"";position:absolute;inset:0;pointer-events:none}.ultima::before{z-index:-2;background:linear-gradient(180deg,rgba(18,22,22,.6),rgba(18,22,22,.52) calc(82px + var(--tt)*1.5),transparent calc(82px + var(--tt)*2.9))}
+.rutas::before{content:"";position:absolute;z-index:-1;inset:-74px calc(-1*var(--m)) -400px;background:linear-gradient(180deg,transparent,rgba(27,26,52,.5) 52px,rgba(27,26,52,.9) 92px,var(--tinta) 170px);pointer-events:none}
 .ultima{box-shadow:0 3px 0 var(--tinta)}.ultima{--tt:clamp(44px,min(15vw,11svh),150px)}#t4{font-size:var(--tt);line-height:.96}
 .rutas{display:grid}
 .ruta{position:relative;display:block;text-decoration:none;padding:18px 0 6px}
@@ -233,14 +233,12 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 .ruta .lee{margin:8px 0 2px}
 .ruta:focus-visible{outline-offset:6px}
 @media (min-width:700px),(orientation:landscape){.rutas{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,112px)}.ruta{padding-top:clamp(18px,2.2svh,30px)}}
-@media (min-width:700px) and (orientation:portrait){.ultima{--tt:min(14.6vw,12svh)}.ruta h3{font-size:clamp(38px,5.4*var(--v),60px)}}
+@media (min-width:700px) and (orientation:portrait){.ultima{--tt:min(12.4vw,12svh)}.ruta h3{font-size:clamp(29px,3.95*var(--v),48px)}}
 @media (orientation:landscape){
-  .encuadre .alta{display:none}.encuadre .ancha{display:block;object-position:50% 12%}
+  .encuadre .alta{display:none}.encuadre .ancha{display:block}
   .ultima{gap:clamp(40px,8svh,120px);padding-top:clamp(76px,9svh,110px);padding-bottom:clamp(20px,4.2svh,48px)}
-  .ultima::after{background:linear-gradient(0deg,var(--tinta) 3%,rgba(27,26,52,.86) 23%,rgba(27,26,52,.56) 31%,transparent 43%)}
-  .ultima::before{background:linear-gradient(90deg,rgba(16,24,22,.58),rgba(16,24,22,.51) 50%,rgba(16,24,22,.42) 62%,transparent 77%)}
-  /* La última O de «cotidiano» queda siempre detrás del cuello de la primera botella */
-  .ultima{--tt:calc((50vw + .0823*max(100vw,177.8svh) - var(--m))/5.5)}
+  .ultima::before{background:linear-gradient(90deg,rgba(16,24,22,.58),rgba(16,24,22,.5) 40%,rgba(16,24,22,.32) 52%,transparent 66%)}
+  .ultima{--tt:calc((55vw - var(--m))/5.5)}
   #t4{margin-top:max(0px,calc(34svh - 1.45*var(--tt) - clamp(76px,9svh,110px)))}
   .ruta h3{font-size:clamp(32px,min(3.2*var(--v),6svh),80px)}
 }
@@ -642,7 +640,6 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 <section id="cierre" class="scene" aria-labelledby="t4">
   <div class="ultima" id="ultima">
     <div class="encuadre" aria-hidden="true"><div><img class="ancha" data-r="cierre-ancha" alt=""><img class="alta" data-r="cierre-mesa" alt=""></div></div>
-    <div class="encuadre delante" aria-hidden="true"><div><img class="ancha" data-r="cierre-ancha-recorte" alt=""><img class="alta" data-r="cierre-mesa-recorte" alt=""></div></div>
     <h2 id="t4"><span class="lin"><i>Celebra </i></span><span class="lin"><i>lo cotidiano</i></span></h2>
     <div class="rutas">
       <a class="ruta" data-destino="vinos"><i class="hilo"></i><h3>Descubre tu sabor</h3><p class="lee">¿Te gustan los frutos rojos o prefieres las notas tropicales? Recorre la colección y elige tu favorito.</p><span class="accion"><span>Explorar vinos</span><svg aria-hidden="true"><use href="#f"/></svg></span></a>
@@ -784,7 +781,6 @@ function pinta() {
   const o = $('#menu-origen'); o.querySelector('.estudio').hidden = !!url.vinedo;
   let f = o.querySelector('img.cubre');
   if (url.vinedo) { if (!f) { f = new Image(); f.className = 'cubre'; f.alt = ''; o.append(f); } f.src = url.vinedo; } else if (f) f.remove();
-  $$('.delante img').forEach(i => i.hidden = !!propias[i.dataset.r.replace('-recorte', '')]); // con otra foto, el recorte sobra
   eligeVideo();
 }
 
@@ -1212,7 +1208,16 @@ function elige(gira) { // se decide por ancho, orientación y preferencias; nunc
   if (modo === 'movil') guion = gsap.context(guionMovil); else if (modo === 'amplio') guion = gsap.context(guionAmplio); else if (modo === 'flujo') guion = gsap.context(() => { guionFlujo(); barrido(); });
   mideCierre(); if (guion) ScrollTrigger.refresh(); pide(); if (gira) { vuelve(); ScrollTrigger.update(); }
 }
-function mideCierre() { raiz.style.setProperty('--hi', $('.tablado').offsetHeight + 'px'); const u = $('#ultima'); raiz.style.setProperty('--hu', enEscena() ? u.offsetHeight + 'px' : '0px'); }
+/* Cierre: la foto se coloca para que las tres botellas se vean enteras por encima de los caminos. Medidas en píxeles de la foto original: TAPA y BASE, lo más alto y lo más bajo de las botellas; FRESA, el borde izquierdo de la primera */
+function colocaCierre() {
+  const u = $('#ultima'), t = $('#t4'), W = u.offsetWidth, base = $('.rutas').offsetTop - 30, ancha = innerWidth > innerHeight, FOTO = 1281, TAPA = 552, BASE = 1378, FRESA = 300;
+  const tit = Math.max(...$$('#t4 .lin>i').map(i => { const r = document.createRange(); r.selectNodeContents(i); return r.getBoundingClientRect().width; })) + t.offsetLeft;
+  const e = ancha ? Math.max(W / 3290, base / BASE, Math.min((base - Math.max(56, u.offsetHeight * .1)) / (BASE - TAPA), (W * .97 - tit) / (FOTO - FRESA))) : Math.max(W / FOTO, Math.min((base - t.offsetTop - t.offsetHeight - 14) / (BASE - TAPA), W / (FOTO - FRESA + 40)));
+  const pone = (s, x0, y0, y1) => Object.assign($(s).style, { width: (FOTO - x0) * e + 'px', height: (y1 - y0) * e + 'px', top: base - (BASE - y0) * e + 'px' });
+  pone('.encuadre .ancha', -2020, 0, 1700); pone('.encuadre .alta', 0, -200, 1920);
+}
+document.fonts?.ready.then(colocaCierre); addEventListener('resize', () => requestAnimationFrame(colocaCierre));
+function mideCierre() { colocaCierre(); raiz.style.setProperty('--hi', $('.tablado').offsetHeight + 'px'); const u = $('#ultima'); raiz.style.setProperty('--hu', enEscena() ? u.offsetHeight + 'px' : '0px'); }
 elige();
 const esperado = () => amplio.matches ? 'amplio' : quieto.matches ? 'quieto' : apto.matches ? 'movil' : 'flujo';
 const reelige = gsap.delayedCall(.2, () => { if (innerWidth !== ancho || modo !== esperado()) elige(true); }).pause();
