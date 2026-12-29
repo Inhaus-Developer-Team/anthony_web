@@ -196,3 +196,17 @@ open(S+"vino.html","w",encoding="utf-8").write('<!DOCTYPE html>\n<html lang="es"
 seo.mapa(S,U,[x for x in seo.PAGINAS if not seo.PAGINAS[x].get('oculta')]+[f'vinos/{p["slug"]}.html' for p in VINOS]);print("sitemap.xml y robots.txt")
 # --- Inglés e italiano: las mismas páginas, con los textos de fuente/textos.txt
 import idiomas;idiomas.todas(S,U,list(seo.PAGINAS)+[f'vinos/{p["slug"]}.html' for p in VINOS],VINOS,em)
+# --- Versión: el servidor permite que el navegador reutilice 10 minutos la página guardada. Cada página lleva su huella y, al abrirse, pregunta si hay otra más nueva; si la hay, se renueva sola (una vez, y nunca si la persona ya está usando la página)
+import glob
+def sella():
+    n=0
+    for r in glob.glob(S+"*.html")+[x for d in ("vinos","en","it") for x in glob.glob(S+d+"/**/*.html",recursive=True)]:
+        t=open(r,encoding="utf-8").read()
+        if "location.replace(v ?" in t: continue # vino.html solo redirige
+        h=hashlib.md5(t.encode("utf-8")).hexdigest()[:10];a='<meta charset="utf-8">';assert t.count(a)==1 and 'name="version"' not in t,r
+        g=f'''{a}
+<meta name="version" content="{h}">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{{cache:'no-cache'}}).then(r=>r.ok?r.text():'').then(t=>{{const n=(t.match(/name="version" content="(\\w+)"/)||[])[1];if(!n||n==='{h}'||performance.now()>6000)return;try{{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}}catch(e){{return}}location.reload()}}).catch(()=>{{}})</script>'''
+        open(r,"w",encoding="utf-8").write(t.replace(a,g));n+=1
+    print("versión sellada en",n,"páginas")
+sella()
