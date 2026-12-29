@@ -366,7 +366,9 @@ if (premios.length) {
 const cab = $('header'); let y0 = scrollY, cuadro = 0; const P = { entrada: 0, visor: 0, final: 0 };
 function mueve() {
   cuadro = 0; const y = Math.max(0, scrollY), vivo = raiz.classList.contains('vivo');
-  if (Math.abs(y - y0) > 6 || y < 8) { cab.classList.toggle('sube', y > y0 && y > 90); y0 = y; }
+  /* Un dedo nunca baja en línea recta: la cabecera se esconde a los 10 px y solo vuelve tras subir 64 px seguidos, para que no parpadee */
+  const oculta = cab.classList.contains('sube'); y0 = oculta ? Math.max(y0, y) : Math.min(y0, y);
+  if (y < 8 || (oculta ? y0 - y > 64 : y - y0 > 10 && y > 90)) { cab.classList.toggle('sube', !oculta && y >= 8); y0 = y; }
   const en = s => { const r = $(s).getBoundingClientRect(); return r.top <= 50 && r.bottom > 50; };
   let tema = 'claro';
   if (vivo && en('#entrada')) tema = P.entrada < .4 ? '' : 'claro'; else if (!vivo && en('#inicio')) tema = '';

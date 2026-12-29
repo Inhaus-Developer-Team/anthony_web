@@ -637,7 +637,9 @@ const foto = $('#foto'), ancho = matchMedia('(orientation:landscape) and (min-wi
 const escribe = () => form.contains(document.activeElement);
 function mueve() {
   cuadro = 0; const y = Math.max(0, scrollY);
-  if (Math.abs(y - y0) > 6 || y < 8) { cab.classList.toggle('sube', y > 90 && (y > y0 || (escribe() && innerWidth < 900))); y0 = y; }
+  /* Un dedo nunca baja en línea recta: la cabecera se esconde a los 10 px y solo vuelve tras subir 64 px seguidos, para que no parpadee */
+  const tecla = escribe() && innerWidth < 900, oculta = cab.classList.contains('sube'); y0 = oculta ? Math.max(y0, y) : Math.min(y0, y);
+  if (y < 8 || (oculta ? y0 - y > 64 && !tecla : (y - y0 > 10 || tecla) && y > 90)) { cab.classList.toggle('sube', !oculta && y >= 8); y0 = y; }
   const pie = $('main').getBoundingClientRect().bottom < 50;
   cab.classList.toggle('claro', y >= 24 && !pie); cab.classList.toggle('tinta', y < 24);
   // parallax de poca amplitud; queda quieto mientras se escribe

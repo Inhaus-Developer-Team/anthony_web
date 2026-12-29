@@ -431,7 +431,9 @@ addEventListener('popstate', () => { const k = deUrl(); if (k) aplica(k, { url: 
 const cab = $('header'); let y0 = scrollY, cuadro = 0;
 function mueve() {
   cuadro = 0; const y = Math.max(0, scrollY);
-  if (Math.abs(y - y0) > 6 || y < 8) { cab.classList.toggle('sube', y > y0 && y > 90); y0 = y; }
+  /* Un dedo nunca baja en línea recta: la cabecera se esconde a los 10 px y solo vuelve tras subir 64 px seguidos, para que no parpadee */
+  const oculta = cab.classList.contains('sube'); y0 = oculta ? Math.max(y0, y) : Math.min(y0, y);
+  if (y < 8 || (oculta ? y0 - y > 64 : y - y0 > 10 && y > 90)) { cab.classList.toggle('sube', !oculta && y >= 8); y0 = y; }
   const lim = $('#coleccion').offsetTop, fin = $('#cierre').getBoundingClientRect().top < 60, claro = y > lim - 84 && !fin;
   cab.classList.toggle('claro', claro); cab.classList.toggle('tinta', !claro && !fin);
   const r = barra.getBoundingClientRect(), fija = y > lim + barra.offsetTop - 90 && r.bottom > 0 && malla.getBoundingClientRect().bottom > 160;
