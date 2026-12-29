@@ -685,12 +685,7 @@ const CONFIG = {
     encontrar: { titulo: 'Contacto', url: 'contacto.html?motivo=donde-encontrar' }
   },
   previsualizarDestinos: true, // false en producción
-  panelDeEnsayo: false,        // true solo para pruebas internas
-  idiomas: [
-    { codigo: 'ES', nombre: 'Español', activo: true },
-    { codigo: 'EN', nombre: 'Inglés', url: '' },
-    { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ]
+  panelDeEnsayo: false        // true solo para pruebas internas
 };
 const MOMENTOS = [
   { id: 'sobremesa', control: 'Sobremesa', fondo: 'escena-sobremesa', piezas: [['mora-botella', 'h-mora', 'Botella de Anthony Mora']],
@@ -887,9 +882,10 @@ previa.onclick = e => { if (e.target === previa) previa.close(); };
 previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: regreso.y, behavior: 'instant' }); regreso.foco?.focus({ preventScroll: true }); regreso = null; });
 
 /* ───────── Idiomas y enlaces legales ───────── */
-$$('.idiomas').forEach(g => {
-  g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
-  g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
+$$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
+  const aqui = document.documentElement.lang;
+  g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (l && l !== aqui) location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 $$('[data-red]').forEach(b => b.onclick = () => { if (CONFIG.previsualizarDestinos) muestra(b.dataset.red, 'Perfil pendiente', b); }); // redes sin dirección todavía (fuente/legal/empresa.json)
 

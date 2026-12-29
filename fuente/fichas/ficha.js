@@ -9,12 +9,7 @@ const CONFIG = {
     origen:   { titulo: 'Nuestro origen', url: '../nuestro-origen.html' },
     contacto: { titulo: 'Contacto', url: '../contacto.html' }
   },
-  previsualizarDestinos: true, // false en producción
-  idiomas: [
-    { codigo: 'ES', nombre: 'Español', activo: true },
-    { codigo: 'EN', nombre: 'Inglés', url: '' },
-    { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ]
+  previsualizarDestinos: true // false en producción
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
 const { p: P, otros: OTROS } = JSON.parse($('#datos').textContent);

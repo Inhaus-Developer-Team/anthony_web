@@ -6,8 +6,9 @@
 <meta name="description" content="Entra al viñedo de Anthony en Italia, acércate a las uvas y descubre qué hace frizzante a un vino y qué significa el dolce far niente.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://inhaus-developer-team.github.io/anthony_web/nuestro-origen.html">
+<link rel="alternate" hreflang="es" href="https://inhaus-developer-team.github.io/anthony_web/nuestro-origen.html" data-ir="nuestro-origen.html"><link rel="alternate" hreflang="en" href="https://inhaus-developer-team.github.io/anthony_web/en/our-origin.html" data-ir="en/our-origin.html"><link rel="alternate" hreflang="it" href="https://inhaus-developer-team.github.io/anthony_web/it/le-nostre-origini.html" data-ir="it/le-nostre-origini.html"><link rel="alternate" hreflang="x-default" href="https://inhaus-developer-team.github.io/anthony_web/nuestro-origen.html">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="medios/sitio/icono.svg"><link rel="apple-touch-icon" href="medios/sitio/icono-180.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Anthony Vino Frizzante"><meta property="og:locale" content="es_LA"><meta property="og:url" content="https://inhaus-developer-team.github.io/anthony_web/nuestro-origen.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Anthony Vino Frizzante"><meta property="og:locale" content="es_LA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="it_IT"><meta property="og:url" content="https://inhaus-developer-team.github.io/anthony_web/nuestro-origen.html">
 <meta property="og:title" content="Nuestro origen: un viñedo en Italia | Anthony Frizzante"><meta property="og:description" content="Entra al viñedo de Anthony en Italia, acércate a las uvas y descubre qué hace frizzante a un vino y qué significa el dolce far niente.">
 <meta property="og:image" content="https://inhaus-developer-team.github.io/anthony_web/medios/social/nuestro-origen.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hileras de vides en un viñedo de Italia">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Nuestro origen: un viñedo en Italia | Anthony Frizzante"><meta name="twitter:description" content="Entra al viñedo de Anthony en Italia, acércate a las uvas y descubre qué hace frizzante a un vino y qué significa el dolce far niente."><meta name="twitter:image" content="https://inhaus-developer-team.github.io/anthony_web/medios/social/nuestro-origen.jpg">
@@ -635,11 +636,6 @@ const CONFIG = {
     encontrar: { titulo: 'Contacto', url: 'contacto.html?motivo=donde-encontrar' }
   },
   previsualizarDestinos: true, // false en producción
-  idiomas: [
-    { codigo: 'ES', nombre: 'Español', activo: true },
-    { codigo: 'EN', nombre: 'Inglés', url: '' },
-    { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ],
   /* Reseña del enólogo: nombre, participación y texto.
      Cuando llegue el retrato real: guárdalo como recursos-origen/enologo.webp (vertical 2:3) y pon aquí esRetrato: true y su texto alternativo. */
   enologo: { recurso: 'enologo', esRetrato: false, alt: 'Racimos de uva negra entre las hojas de una vid' },
@@ -744,9 +740,10 @@ document.addEventListener('click', e => {
 });
 $('#volver').onclick = () => previa.close(); previa.onclick = e => { if (e.target === previa) previa.close(); };
 previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: regreso.y, behavior: 'instant' }); regreso.foco?.focus({ preventScroll: true }); regreso = null; });
-$$('.idiomas').forEach(g => {
-  g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
-  g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
+$$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
+  const aqui = document.documentElement.lang;
+  g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (l && l !== aqui) location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 { const zona = [...cab.querySelectorAll('.logo,.idiomas,.abre')], rg = document.createRange(); let id = 0; // con la cabecera transparente, busca si algún texto de la página queda debajo del logo o de los botones
   const cruce = () => { id = 0; if (cab.matches('.claro,.sube')) return cab.classList.remove('cruza'); const h = cab.offsetHeight, z = zona.map(e => e.getBoundingClientRect());

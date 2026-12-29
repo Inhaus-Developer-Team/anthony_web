@@ -9,12 +9,7 @@ const CONFIG = {
     origen:   { titulo: 'Nuestro origen', url: '../nuestro-origen.html' },
     contacto: { titulo: 'Contacto', url: '../contacto.html' }
   },
-  previsualizarDestinos: true, // false en producción
-  idiomas: [
-    { codigo: 'ES', nombre: 'Español', activo: true },
-    { codigo: 'EN', nombre: 'Inglés', url: '' },
-    { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ]
+  previsualizarDestinos: true // false en producción
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
 const { p: P, otros: OTROS } = JSON.parse($('#datos').textContent);
@@ -50,9 +45,10 @@ document.addEventListener('click', e => {
 });
 $('#volver').onclick = () => previa.close(); previa.onclick = e => { if (e.target === previa) previa.close(); };
 previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: regreso.y, behavior: 'instant' }); regreso.foco?.focus({ preventScroll: true }); regreso = null; });
-$$('.idiomas').forEach(g => {
-  g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
-  g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
+$$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
+  const aqui = document.documentElement.lang;
+  g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (l && l !== aqui) location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 { const zona = [...cab.querySelectorAll('.logo,.idiomas,.abre')], rg = document.createRange(); let id = 0; // con la cabecera transparente, busca si algún texto de la página queda debajo del logo o de los botones
   const cruce = () => { id = 0; if (cab.matches('.claro,.sube')) return cab.classList.remove('cruza'); const h = cab.offsetHeight, z = zona.map(e => e.getBoundingClientRect());

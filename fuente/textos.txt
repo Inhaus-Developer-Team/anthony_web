@@ -1,0 +1,398 @@
+# Traducciones de la web. Una por línea: español || inglés || italiano
+# El español manda: si cambia un texto, cambia aquí la línea que empieza por él. El generador avisa de lo que falte.
+# Los corchetes marcan lo que va en negrita, en cursiva o con enlace, en el mismo orden que en español.
+
+## Comunes: acceso, menú, pie
+Anthony Vino Frizzante || Anthony Vino Frizzante || Anthony Vino Frizzante
+Anthony Vino Frizzante, inicio || Anthony Vino Frizzante, home || Anthony Vino Frizzante, home
+Idioma || Language || Lingua
+Redes sociales || Social media || Social
+Anthony en Instagram || Anthony on Instagram || Anthony su Instagram
+Anthony en Facebook || Anthony on Facebook || Anthony su Facebook
+Pie de página || Footer || Piè di pagina
+Vinos || Wines || Vini
+Menú || Menu || Menu
+¿Tienes 18 años o más? || Are you 18 or older? || Hai 18 anni o più?
+Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad. || This site is intended for adults of legal drinking age. Please enjoy responsibly. || Questo sito è riservato ai maggiorenni. Bevi responsabilmente.
+Sí, tengo 18 años o más || Yes, I’m 18 or older || Sì, ho 18 anni o più
+No, soy menor de 18 || No, I’m under 18 || No, ho meno di 18 anni
+Acceso restringido || Restricted access || Accesso riservato
+El contenido de Anthony está reservado para personas de 18 años o más. || Anthony’s content is reserved for people aged 18 or older. || I contenuti di Anthony sono riservati a chi ha 18 anni o più.
+Corregir mi respuesta || Change my answer || Correggi la risposta
+Ir al contenido || Skip to content || Vai al contenuto
+Inicio || Home || Home
+Nuestros vinos || Our wines || I nostri vini
+Nuestro origen || Our origin || Le nostre origini
+Contacto || Contact || Contatti
+Política de privacidad || Privacy policy || Informativa sulla privacy
+Política de cookies || Cookie policy || Informativa sui cookie
+Términos y condiciones || Terms and conditions || Termini e condizioni
+Presentaciones || Formats || Formati
+Presentación || Format || Formato
+Botellas || Bottles || Bottiglie
+Latas || Cans || Lattine
+Sabores || Flavors || Gusti
+Celebra lo cotidiano. || Celebrate the everyday. || Celebra ogni giorno.
+Disfruta con responsabilidad. Solo para mayores de 18 años. || Enjoy responsibly. For adults aged 18 and over only. || Bevi responsabilmente. Solo per maggiori di 18 anni.
+© Anthony. Todos los derechos reservados. || © Anthony. All rights reserved. || © Anthony. Tutti i diritti riservati.
+Cerrar || Close || Chiudi
+Volver al mismo punto || Back to where you were || Torna al punto di prima
+Botella || Bottle || Bottiglia
+Lata || Can || Lattina
+Ver vino || View wine || Scopri il vino
+Pausar video || Pause video || Metti in pausa
+Reanudar video || Resume video || Riprendi il video
+Perfil pendiente || Profile coming soon || Profilo in arrivo
+Filtro Botellas || Bottles filter || Filtro Bottiglie
+Filtro Latas || Cans filter || Filtro Lattine
+Ficha de producto || Product page || Scheda prodotto
+
+## Home
+Anthony Vino Frizzante | Celebra lo cotidiano || Anthony Vino Frizzante | Celebrate the everyday || Anthony Vino Frizzante | Celebra ogni giorno
+Una cena en casa, un picnic o un brindis. Descubre los doce sabores de Anthony, vino frizzante en botella y en lata, y encuentra tu favorito. || Dinner at home, a picnic or a toast. Discover the twelve flavors of Anthony, frizzante wine in bottles and cans, and find your favorite. || Una cena a casa, un picnic o un brindisi. Scopri i dodici gusti di Anthony, vino frizzante in bottiglia e in lattina, e trova il tuo preferito.
+Una mesa en el jardín con botellas de Anthony, fruta y flores || A garden table with bottles of Anthony, fruit and flowers || Una tavola in giardino con bottiglie di Anthony, frutta e fiori
+Viñedo de Anthony en Italia || Anthony’s vineyard in Italy || Il vigneto di Anthony in Italia
+Ir a un momento || Go to a moment || Vai a un momento
+La cena terminó, pero la conversación apenas empieza. Quédate un rato más. || Dinner is over, but the conversation is just getting started. Stay a little longer. || La cena è finita, ma la conversazione è appena cominciata. Resta ancora un po’.
+Entre las vides de Italia || Among the vines of Italy || Tra le viti d’Italia
+En Italia, donde está nuestro viñedo, la sobremesa se disfruta sin prisa. Ese mismo espíritu inspira el carácter fresco y frutal de Anthony. || In Italy, home to our vineyard, no one rushes to leave the table after a meal. That same spirit inspires Anthony’s fresh, fruity character. || In Italia, dove si trova il nostro vigneto, dopo mangiato si resta a tavola senza fretta. È lo stesso spirito che ispira il carattere fresco e fruttato di Anthony.
+Conoce nuestro origen || Discover our origin || Scopri le nostre origini
+¿Qué plan || What’s on || Che si fa
+tienes hoy? || today? || oggi?
+Una cena en casa, un picnic o un brindis por una buena noticia. Elige cómo compartir tu Anthony. || Dinner at home, a picnic or a toast to good news. Choose how to share your Anthony. || Una cena a casa, un picnic o un brindisi a una bella notizia. Scegli come condividere il tuo Anthony.
+Explora nuestros vinos || Explore our wines || Esplora i nostri vini
+Celebra || Celebrate || Celebra
+lo cotidiano || the everyday || ogni giorno
+Descubre tu sabor || Discover your flavor || Scopri il tuo gusto
+¿Te gustan los frutos rojos o prefieres las notas tropicales? Recorre la colección y elige tu favorito. || Do you love red berries or prefer tropical notes? Browse the collection and pick your favorite. || Ami i frutti rossi o preferisci le note tropicali? Sfoglia la collezione e scegli il tuo preferito.
+Explorar vinos || Explore wines || Esplora i vini
+Encuentra tu Anthony || Find your Anthony || Trova il tuo Anthony
+¿Ya tienes un favorito? Escríbenos y te ayudaremos a encontrarlo en tu ciudad. || Already have a favorite? Write to us and we’ll help you find it in your city. || Hai già un preferito? Scrivici e ti aiuteremo a trovarlo nella tua città.
+Contáctanos || Contact us || Contattaci
+Sobremesa || At the table || A tavola
+Picnic || Picnic || Picnic
+Brindis || A toast || Brindisi
+Para la || To linger || Per restare
+sobremesa || at the table || a tavola
+Desde la intensidad de la mora hasta la frescura de la manzana verde, descubre los sabores de Anthony Frizzante en botella. || From the intensity of blackberry to the freshness of green apple, discover the flavors of Anthony Frizzante in a bottle. || Dall’intensità della mora alla freschezza della mela verde, scopri i gusti di Anthony Frizzante in bottiglia.
+Ver botellas || View bottles || Vedi le bottiglie
+Para una tarde || An afternoon || Un pomeriggio
+al aire libre || outdoors || all’aperto
+Anthony en lata. Elige tu sabor favorito, llévalo bien frío y busca un buen sitio para el picnic. || Anthony in a can. Choose your favorite flavor, bring it well chilled and find a good spot for your picnic. || Anthony in lattina. Scegli il tuo gusto preferito, portalo ben freddo e cerca un bel posto per il picnic.
+Ver latas || View cans || Vedi le lattine
+Para el momento || For the moment || Per il momento
+del brindis || of the toast || del brindisi
+Anthony Celebration. Burbujas finas y un toque cítrico en dos presentaciones, 187,5 y 750 ml. || Anthony Celebration. Fine bubbles and a hint of citrus in two sizes, 187.5 and 750 ml. || Anthony Celebration. Bollicine fini e un tocco agrumato in due formati, 187,5 e 750 ml.
+Descubrir Celebration || Discover Celebration || Scopri Celebration
+
+## Nuestros vinos
+Nuestros vinos: 12 sabores en botella y lata | Anthony || Our wines: 12 flavors in bottles and cans | Anthony || I nostri vini: 12 gusti in bottiglia e lattina | Anthony
+Mora, fresa, frambuesa, sangría, durazno, manzana, blanco, rosé, mango y más. Recorre los doce vinos de Anthony en botella, lata o Celebration. || Blackberry, strawberry, raspberry, sangria, peach, apple, white, rosé, mango and more. Browse Anthony’s twelve wines in bottles, cans or Celebration. || Mora, fragola, lampone, sangria, pesca, mela, bianco, rosé, mango e altro. Sfoglia i dodici vini di Anthony in bottiglia, lattina o Celebration.
+Latas de Anthony sobre un mantel de picnic con fruta || Cans of Anthony on a picnic blanket with fruit || Lattine di Anthony su una tovaglia da picnic con frutta
+Vinos de Anthony || Anthony wines || Vini di Anthony
+Nuestros || Our || I nostri
+vinos || wines || vini
+De la mora al mango, cada Anthony tiene su propio carácter. Descubre qué hay en cada copa y elige entre botella, lata o Celebration. || From blackberry to mango, every Anthony has a character of its own. Discover what’s in each glass and choose between bottle, can or Celebration. || Dalla mora al mango, ogni Anthony ha il suo carattere. Scopri cosa c’è in ogni calice e scegli tra bottiglia, lattina o Celebration.
+Ver la colección || View the collection || Vedi la collezione
+Elige una || Choose || Scegli
+presentación || your format || il formato
+Todos || All || Tutti
+Encuentra || Find || Trova
+tu Anthony || your Anthony || il tuo Anthony
+Cuéntanos en qué ciudad estás y te ayudaremos a encontrar tu Anthony. || Tell us which city you’re in and we’ll help you find your Anthony. || Dicci in quale città ti trovi e ti aiuteremo a trovare il tuo Anthony.
+La mesa || The table || La tavola
+sigue puesta || is still set || ci aspetta
+Se fue el sol, alguien cambió la música y la conversación encontró otro tema. A eso le llamamos dolce far niente. || The sun went down, someone changed the music and the conversation found a new subject. That’s what we call dolce far niente. || Il sole è sceso, qualcuno ha cambiato musica e la conversazione ha trovato un altro argomento. Questo, per noi, è il dolce far niente.
+Dos amigas conversan con copas de vino al caer la tarde || Two friends chat over glasses of wine at dusk || Due amiche chiacchierano con calici di vino al tramonto
+
+## Nuestro origen
+Nuestro origen: un viñedo en Italia | Anthony Frizzante || Our origin: a vineyard in Italy | Anthony Frizzante || Le nostre origini: un vigneto in Italia | Anthony Frizzante
+Entra al viñedo de Anthony en Italia, acércate a las uvas y descubre qué hace frizzante a un vino y qué significa el dolce far niente. || Step into Anthony’s vineyard in Italy, get close to the grapes and discover what makes a wine frizzante and what dolce far niente means. || Entra nel vigneto di Anthony in Italia, avvicinati all’uva e scopri cosa rende frizzante un vino e cosa significa dolce far niente.
+Hileras de vides en un viñedo de Italia || Rows of vines in a vineyard in Italy || Filari di viti in un vigneto in Italia
+Nuestro viñedo en Italia || Our vineyard in Italy || La nostra vigna in Italia
+El placer de ir sin prisa || The joy of idle time || Il piacere della lentezza
+Una mujer sonríe recostada en un sofá, con una copa de vino tinto en la mano y botellas de Anthony detrás || A woman smiles as she leans back on a sofa, a glass of red wine in her hand and bottles of Anthony behind her || Una donna sorride adagiata su un divano, con un calice di vino rosso in mano e bottiglie di Anthony alle spalle
+Fotografías del viñedo || Photographs of the vineyard || Fotografie del vigneto
+De la historia a la copa || From story to glass || Dalla storia al calice
+Nuestro viñedo || Our vineyard || La nostra vigna
+en Italia || in Italy || in Italia
+Nuestro || Our || La nostra
+viñedo || vineyard || vigna
+Entre las hileras de vides comienza esta historia. Para contarla, hay que tomarse un poco de tiempo. || This story begins between the rows of vines. Telling it takes a little time. || Questa storia comincia tra i filari. Per raccontarla, bisogna prendersi un po’ di tempo.
+Descubre nuestra esencia || Discover our essence || Scopri la nostra essenza
+El placer de || The joy of || Il piacere della
+ir sin prisa || idle time || lentezza
+El placer || The joy || Il piacere
+de ir || of idle || della
+sin prisa || time || lentezza
+En Italia lo llaman dolce far niente. Para nosotros, es ese rato después del almuerzo en que nadie quiere levantarse de la mesa. || In Italy they call it [dolce far niente]. For us, it’s that time after lunch when nobody wants to get up from the table. || In Italia si chiama [dolce far niente]. Per noi è quel momento dopo pranzo in cui nessuno vuole alzarsi da tavola.
+A la altura || Among || All’altezza
+de las uvas || the grapes || dei grappoli
+De lejos, se distinguen las hileras de vides. De cerca, la luz que pasa entre las hojas y el color de cada racimo. Te invitamos a recorrer nuestro viñedo en Italia. || From afar, you can make out the rows of vines. Up close, the light through the leaves and the color of every bunch. Come and explore our vineyard in Italy. || Da lontano si distinguono i filari. Da vicino, la luce che passa tra le foglie e il colore di ogni grappolo. Ti invitiamo a percorrere il nostro vigneto in Italia.
+Foto anterior || Previous photo || Foto precedente
+Foto siguiente || Next photo || Foto successiva
+Enólogo italiano || Italian winemaker || Enologo italiano
+Su trabajo busca el equilibrio entre fruta, dulzor y burbujas. || His work seeks the balance between fruit, sweetness and bubbles. || Il suo lavoro cerca l’equilibrio tra frutta, dolcezza e bollicine.
+¿Qué hace || What makes || Cosa rende
+frizzante || a wine || frizzante
+a un vino? || frizzante? || un vino?
+La pista está en las burbujas. En Anthony, el vino tinto o blanco es la base de un frizzante de notas frutales y burbujas delicadas. || The clue is in the bubbles. At Anthony, red or white wine is the base for a frizzante with fruity notes and delicate bubbles. || L’indizio è nelle bollicine. In Anthony, il vino rosso o bianco è la base di un frizzante dalle note fruttate e dalle bollicine delicate.
+De la historia || From story || Dalla storia
+De la || From || Dalla
+historia || story || storia
+a la copa || to glass || al calice
+Ahora que conoces lo que nos inspira, descubre los sabores que llevamos a la mesa. || Now that you know what inspires us, discover the flavors we bring to the table. || Ora che sai cosa ci ispira, scopri i gusti che portiamo in tavola.
+Descubre nuestros vinos || Discover our wines || Scopri i nostri vini
+Racimos de uva negra entre las hojas de una vid || Bunches of dark grapes among the leaves of a vine || Grappoli di uva nera tra le foglie di una vite
+Hileras de vides hacia las colinas, con el sendero de hierba en el centro || Rows of vines leading to the hills, with a grassy path in the center || Filari di viti verso le colline, con il sentiero erboso al centro
+Hojas de vid a contraluz bajo un cielo azul || Backlit vine leaves under a blue sky || Foglie di vite in controluce sotto un cielo azzurro
+Racimos de uva negra entre las hojas || Bunches of dark grapes among the leaves || Grappoli di uva nera tra le foglie
+Primer plano de uvas negras recién cortadas || Close-up of freshly picked dark grapes || Primo piano di uva nera appena raccolta
+Una mano levanta un racimo de una caja de madera llena de uvas || A hand lifts a bunch from a wooden crate full of grapes || Una mano solleva un grappolo da una cassetta di legno piena d’uva
+Reproducir el movimiento || Play motion || Avvia il movimento
+Pausar el movimiento || Pause motion || Metti in pausa il movimento
+Reconocimientos || Awards || Riconoscimenti
+Conoce los vinos de nuestra colección que han recibido una distinción. || Meet the wines in our collection that have received an award. || Scopri i vini della nostra collezione che hanno ricevuto un riconoscimento.
+Ver reconocimiento || View award || Vedi il riconoscimento
+
+## Contacto
+¿Tienes una pregunta sobre nuestros vinos o buscas una presentación en particular? Escríbenos y te ayudaremos a encontrar tu Anthony. || Do you have a question about our wines or are you looking for a particular format? Write to us and we’ll help you find your Anthony. || Hai una domanda sui nostri vini o cerchi un formato in particolare? Scrivici e ti aiuteremo a trovare il tuo Anthony.
+Contacto | Anthony Vino Frizzante || Contact | Anthony Vino Frizzante || Contatti | Anthony Vino Frizzante
+Dos amigas conversan en un sofá con copas de vino Anthony || Two friends chat on a sofa with glasses of Anthony wine || Due amiche chiacchierano su un divano con calici di vino Anthony
+Dos amigas conversan junto a la barra. Una sonríe con una copa de vino tinto en la mano || Two friends chat by the bar. One smiles, a glass of red wine in her hand || Due amiche chiacchierano accanto al bancone. Una sorride con un calice di vino rosso in mano
+Escríbenos || Write to us || Scrivici
+¿Tienes una pregunta sobre nuestros vinos o buscas una presentación en particular? Nos encantará leerte. || Do you have a question about our wines or are you looking for a particular format? We’d love to hear from you. || Hai una domanda sui nostri vini o cerchi un formato in particolare? Saremo felici di leggerti.
+¡Gracias! || Thank you! || Grazie!
+Recibimos tu mensaje y te responderemos por correo. || We’ve received your message and will reply by email. || Abbiamo ricevuto il tuo messaggio e ti risponderemo via email.
+Volver al inicio || Back to home || Torna alla home
+Cuéntanos cómo podemos ayudarte || Tell us how we can help || Dicci come possiamo aiutarti
+Nombre y apellido || Full name || Nome e cognome
+Correo electrónico || Email || Email
+Teléfono || Phone || Telefono
+(opcional) || (optional) || (facoltativo)
+Ciudad || City || Città
+Cuéntanos en qué ciudad buscas tu Anthony para poder orientarte mejor. || Tell us which city you’re looking for your Anthony in, so we can guide you better. || Dicci in quale città cerchi il tuo Anthony, così potremo aiutarti meglio.
+Motivo de consulta || Reason for contact || Motivo del contatto
+Selecciona un motivo || Select a reason || Seleziona un motivo
+Sabores y presentaciones || Flavors and formats || Gusti e formati
+Dónde encontrar Anthony || Where to find Anthony || Dove trovare Anthony
+Otra consulta || Something else || Altra richiesta
+Quitar || Remove || Rimuovi
+Mensaje || Message || Messaggio
+He leído y acepto la || I have read and accept the || Ho letto e accetto la nostra
+política de privacidad || privacy policy || informativa sulla privacy
+Enviar mensaje || Send message || Invia messaggio
+Enviando… || Sending… || Invio in corso…
+Completa este campo. || Please fill in this field. || Compila questo campo.
+Ingresa un correo válido. || Enter a valid email address. || Inserisci un’email valida.
+Ingresa un teléfono válido. || Enter a valid phone number. || Inserisci un numero di telefono valido.
+Indica tu ciudad. || Enter your city. || Indica la tua città.
+Selecciona un motivo. || Select a reason. || Seleziona un motivo.
+Revisa la política de privacidad antes de continuar. || Please accept the privacy policy to continue. || Accetta l’informativa sulla privacy per continuare.
+Revisa los campos marcados. || Please check the highlighted fields. || Controlla i campi evidenziati.
+Me interesa || I’m interested in || Mi interessa
+No pudimos enviar tu mensaje. Inténtalo de nuevo. || We couldn’t send your message. Please try again. || Non siamo riusciti a inviare il tuo messaggio. Riprova.
+Reintentar || Try again || Riprova
+Sigamos en contacto || Let’s stay in touch || Restiamo in contatto
+Descubre las historias de nuestro viñedo y los momentos que compartimos alrededor de la mesa. || Discover the stories from our vineyard and the moments we share around the table. || Scopri le storie del nostro vigneto e i momenti che condividiamo intorno alla tavola.
+Sitio web · Contacto || Website (EN) · Contact || Sito web (IT) · Contatti
+
+## Legales
+En esta página || On this page || In questa pagina
+Otros documentos || Other documents || Altri documenti
+Última actualización: 28 de diciembre de 2026 || Last updated: December 28, 2026 || Ultimo aggiornamento: 28 dicembre 2026
+Política de privacidad | Anthony Vino Frizzante || Privacy policy | Anthony Vino Frizzante || Informativa sulla privacy | Anthony Vino Frizzante
+Qué datos personales recogemos en el sitio de Anthony, para qué los usamos y cómo puedes pedir que los corrijamos o eliminemos. || What personal data we collect on the Anthony site, what we use it for and how you can ask us to correct or delete it. || Quali dati personali raccogliamo sul sito di Anthony, per cosa li usiamo e come puoi chiederci di correggerli o eliminarli.
+Quién es responsable de tus datos || Who is responsible for your data || Chi è responsabile dei tuoi dati
+Qué datos recogemos || What data we collect || Quali dati raccogliamo
+Para qué los usamos || What we use it for || Per cosa li usiamo
+Cuánto tiempo los conservamos || How long we keep it || Per quanto tempo li conserviamo
+Quién puede acceder a ellos || Who can access it || Chi può accedervi
+Tus derechos || Your rights || I tuoi diritti
+Menores de edad || Minors || Minori
+Cambios en esta política || Changes to this policy || Modifiche a questa informativa
+Este sitio pertenece a Anthony Vino Frizzante. Esta política explica qué datos personales recogemos en este sitio, para qué los usamos y qué puedes pedirnos sobre ellos. || This site belongs to Anthony Vino Frizzante. This policy explains what personal data we collect on this site, what we use it for and what you can ask of us regarding it. || Questo sito appartiene ad Anthony Vino Frizzante. Questa informativa spiega quali dati personali raccogliamo su questo sito, per cosa li usiamo e cosa puoi chiederci al riguardo.
+Solo recogemos los datos que tú decides escribir en el formulario de Contacto: || We only collect the data you choose to enter in the [Contact] form: || Raccogliamo solo i dati che decidi di scrivere nel modulo della pagina [Contatti]:
+Nombre y apellido. || Full name. || Nome e cognome.
+Correo electrónico. || Email address. || Indirizzo email.
+Teléfono y ciudad, si quieres indicarlos. || Phone number and city, if you wish to provide them. || Telefono e città, se vuoi indicarli.
+El motivo de tu consulta, el vino que te interesa y tu mensaje. || The reason for your inquiry, the wine you’re interested in and your message. || Il motivo della richiesta, il vino che ti interessa e il tuo messaggio.
+Además, el servicio que aloja el sitio puede registrar datos técnicos de la visita, como la dirección IP o el tipo de navegador, para que funcione y sea seguro. || In addition, the service that hosts the site may record technical data about your visit, such as your IP address or browser type, to keep it working and secure. || Inoltre, il servizio che ospita il sito può registrare dati tecnici della visita, come l’indirizzo IP o il tipo di browser, per garantirne il funzionamento e la sicurezza.
+Usamos tus datos para leer tu consulta, responderte y orientarte sobre nuestros vinos y sus presentaciones. Los tratamos con tu consentimiento, que nos das al marcar la casilla del formulario antes de enviarlo. Puedes retirarlo cuando quieras. || We use your data to read your inquiry, reply to you and guide you on our wines and their formats. We process it with your consent, which you give by ticking the box on the form before sending it. You can withdraw it at any time. || Usiamo i tuoi dati per leggere la tua richiesta, risponderti e darti indicazioni sui nostri vini e i loro formati. Li trattiamo con il tuo consenso, che ci dai spuntando la casella del modulo prima di inviarlo. Puoi revocarlo quando vuoi.
+Los conservamos el tiempo necesario para atender tu consulta y cumplir las obligaciones legales que correspondan. Después los eliminamos. || We keep it for as long as needed to handle your inquiry and meet any applicable legal obligations. After that, we delete it. || Li conserviamo per il tempo necessario a gestire la tua richiesta e ad adempiere agli obblighi di legge applicabili. Dopodiché li eliminiamo.
+Puede acceder el equipo que responde las consultas y los proveedores que nos ayudan a alojar el sitio y a recibir los mensajes. También podemos entregarlos cuando una autoridad lo exija de acuerdo con la ley. || It can be accessed by the team that answers inquiries and by the providers that help us host the site and receive messages. We may also hand it over when an authority requires it in accordance with the law. || Possono accedervi il team che risponde alle richieste e i fornitori che ci aiutano a ospitare il sito e a ricevere i messaggi. Possiamo anche comunicarli quando un’autorità lo richiede in conformità alla legge.
+Puedes pedirnos acceder a tus datos, corregirlos, actualizarlos o eliminarlos, y oponerte a que los usemos. Escríbenos desde la página de Contacto. Si lo necesitamos, te pediremos confirmar tu identidad antes de atender la solicitud. || You can ask us to access, correct, update or delete your data, and object to our using it. Write to us from the [Contact] page. If necessary, we’ll ask you to confirm your identity before handling the request. || Puoi chiederci di accedere ai tuoi dati, correggerli, aggiornarli o eliminarli, e opporti al loro utilizzo. Scrivici dalla pagina [Contatti]. Se necessario, ti chiederemo di confermare la tua identità prima di gestire la richiesta.
+Este sitio está dirigido a personas de 18 años o más. No recogemos a sabiendas datos de menores. Si crees que un menor nos ha enviado los suyos, escríbenos para eliminarlos. || This site is intended for people aged 18 or older. We do not knowingly collect data from minors. If you believe a minor has sent us theirs, write to us so we can delete it. || Questo sito è rivolto a persone di 18 anni o più. Non raccogliamo consapevolmente dati di minori. Se ritieni che un minore ci abbia inviato i suoi, scrivici per eliminarli.
+Si cambiamos esta política, publicaremos aquí la nueva versión con su fecha. || If we change this policy, we’ll publish the new version here with its date. || Se modifichiamo questa informativa, pubblicheremo qui la nuova versione con la relativa data.
+Política de cookies | Anthony Vino Frizzante || Cookie policy | Anthony Vino Frizzante || Informativa sui cookie | Anthony Vino Frizzante
+Qué guarda tu navegador al visitar el sitio de Anthony, para qué sirve y cómo puedes borrarlo. || What your browser stores when you visit the Anthony site, what it’s for and how you can delete it. || Cosa salva il tuo browser quando visiti il sito di Anthony, a cosa serve e come puoi cancellarlo.
+Este sitio no instala cookies propias || This site does not set its own cookies || Questo sito non installa cookie propri
+Qué guarda tu navegador || What your browser stores || Cosa salva il tuo browser
+Cómo borrarlos || How to delete it || Come cancellarli
+Enlaces a otros sitios || Links to other sites || Link ad altri siti
+No usamos cookies de publicidad ni herramientas que midan tu actividad en el sitio. || We don’t use advertising cookies or tools that measure your activity on the site. || Non usiamo cookie pubblicitari né strumenti che misurano la tua attività sul sito.
+Para que la visita sea cómoda, el sitio guarda unos pocos datos en la memoria temporal de tu navegador. Se quedan en tu dispositivo y se borran al cerrar la pestaña: || To make your visit easier, the site stores a small amount of data in your browser’s temporary memory. It stays on your device and is deleted when you close the tab: || Per rendere più comoda la visita, il sito salva pochi dati nella memoria temporanea del tuo browser. Restano sul tuo dispositivo e si cancellano alla chiusura della scheda:
+Tu respuesta sobre la edad. Evita que tengas que responder la pregunta en cada página. || [Your answer about your age.] It saves you from having to answer the question on every page. || [La tua risposta sull’età.] Ti evita di dover rispondere alla domanda in ogni pagina.
+El lugar en el que estabas. Al volver de un vino a la colección, recupera el filtro y la posición que tenías. || [Where you were.] When you go back from a wine to the collection, it restores your filter and position. || [Il punto in cui eri.] Quando torni da un vino alla collezione, recupera il filtro e la posizione che avevi.
+Basta con cerrar la pestaña. También puedes borrar los datos de navegación desde los ajustes de tu navegador. Si lo haces, el sitio volverá a preguntarte la edad. || Just close the tab. You can also clear your browsing data from your browser settings. If you do, the site will ask your age again. || Basta chiudere la scheda. Puoi anche cancellare i dati di navigazione dalle impostazioni del browser. Se lo fai, il sito ti chiederà di nuovo l’età.
+Las redes sociales y otros sitios enlazados pueden usar sus propias cookies. Consulta sus políticas cuando los visites. || Social networks and other linked sites may use their own cookies. Check their policies when you visit them. || I social network e gli altri siti collegati possono usare i propri cookie. Consulta le loro informative quando li visiti.
+Si más adelante usamos cookies u otras herramientas, actualizaremos esta página y te pediremos permiso cuando haga falta. Para saber cómo cuidamos los datos que nos envías, lee la política de privacidad. || If we use cookies or other tools in the future, we’ll update this page and ask for your permission when required. To learn how we look after the data you send us, read the [privacy policy]. || Se in futuro useremo cookie o altri strumenti, aggiorneremo questa pagina e ti chiederemo il consenso quando necessario. Per sapere come proteggiamo i dati che ci invii, leggi l’[informativa sulla privacy].
+Las condiciones de uso del sitio de Anthony Vino Frizzante, dirigido a personas mayores de 18 años. || The terms of use of the Anthony Vino Frizzante site, intended for people aged 18 or older. || Le condizioni d’uso del sito di Anthony Vino Frizzante, rivolto a persone di 18 anni o più.
+Términos y condiciones | Anthony Vino Frizzante || Terms and conditions | Anthony Vino Frizzante || Termini e condizioni | Anthony Vino Frizzante
+Sobre este sitio || About this site || Informazioni sul sito
+Solo para mayores de edad || Adults only || Solo per maggiorenni
+Información sobre los vinos || Information about the wines || Informazioni sui vini
+Uso del sitio || Use of the site || Uso del sito
+Marca y contenidos || Brand and content || Marchio e contenuti
+Disponibilidad || Availability || Disponibilità
+Cambios y contacto || Changes and contact || Modifiche e contatti
+Este sitio pertenece a Anthony Vino Frizzante. Al navegar por él aceptas estos términos. Si no estás de acuerdo, te pedimos que no lo uses. || This site belongs to Anthony Vino Frizzante. By browsing it you accept these terms. If you do not agree, please do not use it. || Questo sito appartiene ad Anthony Vino Frizzante. Navigandolo accetti questi termini. Se non sei d’accordo, ti chiediamo di non usarlo.
+Este sitio habla de bebidas alcohólicas y está dirigido a personas de 18 años o más, o de la edad mínima legal del lugar donde te encuentres si es mayor. Disfruta con responsabilidad. || This site is about alcoholic beverages and is intended for people aged 18 or older, or of the legal drinking age where you are if it is higher. Enjoy responsibly. || Questo sito parla di bevande alcoliche ed è rivolto a persone di 18 anni o più, o dell’età minima legale del luogo in cui ti trovi se superiore. Bevi responsabilmente.
+El sitio presenta nuestros vinos y no vende en línea. Las imágenes son de referencia, y las presentaciones, etiquetas y disponibilidad pueden cambiar o variar según el lugar. Ante cualquier diferencia, vale la información impresa en la etiqueta del producto. || The site showcases our wines and does not sell online. Images are for reference, and formats, labels and availability may change or vary by location. If there is any difference, the information printed on the product label prevails. || Il sito presenta i nostri vini e non vende online. Le immagini sono indicative e i formati, le etichette e la disponibilità possono cambiare o variare a seconda del luogo. In caso di differenze, valgono le informazioni stampate sull’etichetta del prodotto.
+Puedes visitar el sitio y compartir sus enlaces para uso personal. No está permitido usarlo para fines ilegales, intentar dañar su funcionamiento ni enviar por el formulario contenidos falsos, ofensivos o de otras personas sin su permiso. || You may visit the site and share its links for personal use. You may not use it for illegal purposes, attempt to disrupt its operation or use the form to send content that is false, offensive or belongs to others without their permission. || Puoi visitare il sito e condividerne i link per uso personale. Non è consentito usarlo per scopi illegali, tentare di danneggiarne il funzionamento né inviare tramite il modulo contenuti falsi, offensivi o di altre persone senza il loro permesso.
+El nombre Anthony, el logotipo, las etiquetas, los textos, las fotografías y los videos están protegidos por derechos de propiedad intelectual. No puedes copiarlos, modificarlos ni usarlos con fines comerciales sin autorización escrita. || The Anthony name, logo, labels, texts, photographs and videos are protected by intellectual property rights. You may not copy, modify or use them for commercial purposes without written authorization. || Il nome Anthony, il logo, le etichette, i testi, le fotografie e i video sono protetti da diritti di proprietà intellettuale. Non puoi copiarli, modificarli o usarli per fini commerciali senza autorizzazione scritta.
+Podemos enlazar redes sociales u otros sitios que no administramos. No respondemos por sus contenidos ni por sus condiciones. || We may link to social networks or other sites we do not manage. We are not responsible for their content or their terms. || Possiamo inserire link a social network o ad altri siti che non gestiamo. Non siamo responsabili dei loro contenuti né delle loro condizioni.
+Procuramos que el sitio funcione bien y que la información esté al día, aunque puede haber interrupciones o errores. Podemos corregirlo, cambiarlo o suspenderlo en cualquier momento. || We do our best to keep the site running well and the information up to date, although there may be interruptions or errors. We may correct, change or suspend it at any time. || Facciamo il possibile perché il sito funzioni bene e le informazioni siano aggiornate, ma possono verificarsi interruzioni o errori. Possiamo correggerlo, modificarlo o sospenderlo in qualsiasi momento.
+Podemos actualizar estos términos. La versión vigente es la que aparece en esta página, con su fecha. Escríbenos desde la página de Contacto. || We may update these terms. The version in force is the one shown on this page, with its date. Write to us from the [Contact] page. || Possiamo aggiornare questi termini. La versione in vigore è quella che appare in questa pagina, con la relativa data. Scrivici dalla pagina [Contatti].
+
+## Fichas: comunes
+Ruta de navegación || Breadcrumb || Percorso di navigazione
+Detalle de la etiqueta || Label detail || Dettaglio dell’etichetta
+Galería || Gallery || Galleria
+Vino frizzante || Frizzante wine || Vino frizzante
+Vino espumante || Sparkling wine || Vino spumante
+En la copa || In the glass || Nel calice
+Notas de cata || Tasting notes || Degustazione
+Recomendación de consumo || Serving suggestion || Consigli di servizio
+Un momento para cada vino || A moment for every wine || Un momento per ogni vino
+Otros sabores que || Other flavors || Altri gusti
+te pueden gustar || you might like || da scoprire
+Si te gustó este perfil, descubre otras tres opciones de la colección. || If you enjoyed this profile, discover three more from the collection. || Se ti è piaciuto questo profilo, scopri altre tre proposte della collezione.
+Ver todos los vinos || View all wines || Vedi tutti i vini
+Disfrútalo bien frío. || Enjoy it well chilled. || Gustalo ben freddo.
+Sírvelo bien frío, entre 8 y 10 °C. || Serve well chilled, between 8 and 10 °C. || Servilo ben freddo, tra 8 e 10 °C.
+Tu mejor opción para acompañar cada una de tus celebraciones y momentos especiales. || Your best choice for all your celebrations and special moments. || La scelta migliore per accompagnare ogni tua festa e ogni momento speciale.
+
+## Mora
+Mora fresca, un toque cítrico y burbujas finas que persisten. || Fresh blackberry, a hint of citrus and fine, lasting bubbles. || Mora fresca, un tocco agrumato e bollicine fini e persistenti.
+De color rojo rubí, combina el aroma a mora fresca con un toque cítrico. Tiene un dulzor equilibrado y una burbuja fina y persistente. || [Ruby red] in color, it pairs the aroma of [fresh blackberry] with a [hint of citrus]. It has balanced sweetness and [fine, lasting bubbles]. || Di colore [rosso rubino], unisce l’aroma di [mora fresca] a un [tocco agrumato]. Ha una dolcezza equilibrata e una [bollicina fine e persistente].
+Anthony Mora se distingue por su intenso color rojo rubí y su atractivo aroma a mora fresca, armoniosamente combinado con sutiles notas cítricas que aportan frescura y vivacidad. || Anthony Mora stands out for its intense ruby red color and its appealing aroma of fresh blackberry, in harmony with subtle citrus notes that bring freshness and liveliness. || Anthony Mora si distingue per l’intenso colore rosso rubino e l’invitante aroma di mora fresca, in armonia con sottili note agrumate che donano freschezza e vivacità.
+En boca, revela un perfil dulce y equilibrado, con acentuados sabores a mora, una burbuja fina y persistente, y una sensación final refrescante y placentera. || On the palate, it reveals a sweet, balanced profile with pronounced blackberry flavors, fine, lasting bubbles and a refreshing, pleasant finish. || Al palato rivela un profilo dolce ed equilibrato, con decisi sentori di mora, una bollicina fine e persistente e un finale rinfrescante e piacevole.
+Una mano sostiene una botella de Anthony Mora al aire libre || A hand holds a bottle of Anthony Mora outdoors || Una mano tiene una bottiglia di Anthony Mora all’aperto
+Una lata de Anthony Mora sobre un mantel de fibra natural || A can of Anthony Mora on a natural fiber placemat || Una lattina di Anthony Mora su una tovaglia in fibra naturale
+Dos amigas conversan en un sofá al aire libre con copas de vino || Two friends chat on an outdoor sofa with glasses of wine || Due amiche chiacchierano su un divano all’aperto con calici di vino
+Que se alargue || Let dinner || Che la serata
+la sobremesa || linger on || si allunghi
+Los platos ya están vacíos, pero todavía queda mucho por contar. || The plates are empty, but there’s still so much to talk about. || I piatti sono ormai vuoti, ma c’è ancora tanto da raccontare.
+
+## Mora light
+El sabor de la mora, en su versión baja en azúcar. || The flavor of blackberry, in a low-sugar version. || Il gusto della mora, nella versione a basso contenuto di zuccheri.
+Un grupo de amigas pasa la tarde en una terraza abierta al jardín || A group of friends spends the afternoon on a terrace overlooking the garden || Un gruppo di amiche trascorre il pomeriggio su una terrazza affacciata sul giardino
+Una tarde || An afternoon || Un pomeriggio
+en la terraza || on the terrace || in terrazza
+Dos sillas al sol, algo para picar y tiempo para ponerse al día. || Two chairs in the sun, something to nibble on and time to catch up. || Due sedie al sole, qualcosa da stuzzicare e il tempo per raccontarsi le novità.
+
+## Fresa
+Fresa fresca, dulzor delicado y un toque cítrico. || Fresh strawberry, delicate sweetness and a hint of citrus. || Fragola fresca, dolcezza delicata e un tocco agrumato.
+De color rojo brillante, huele a fresa fresca. En boca se mezclan las notas dulces y cítricas con una burbuja delicada. || [Bright red] in color, it smells of [fresh strawberry]. On the palate, [sweet and citrus notes] mingle with [delicate bubbles]. || Di colore [rosso brillante], profuma di [fragola fresca]. Al palato le [note dolci e agrumate] si fondono con una [bollicina delicata].
+Anthony Fresa se presenta con un atractivo color rojo brillante y un fresco aroma a fresa, logrando una armoniosa fusión entre notas cítricas y dulces. || Anthony Fresa has an attractive bright red color and a fresh strawberry aroma, in a harmonious blend of citrus and sweet notes. || Anthony Fresa si presenta con un attraente colore rosso brillante e un fresco aroma di fragola, in un’armoniosa fusione di note agrumate e dolci.
+En boca, destaca su auténtico sabor a fresa, complementado por una burbuja fina y delicada. || On the palate, its authentic strawberry flavor stands out, complemented by fine, delicate bubbles. || Al palato spicca l’autentico gusto di fragola, accompagnato da una bollicina fine e delicata.
+Una mujer con gafas naranjas toma Anthony Fresa en lata || A woman in orange sunglasses drinks Anthony Fresa from a can || Una donna con occhiali arancioni beve Anthony Fresa in lattina
+Un picnic con latas de Anthony y fruta; al fondo, dos amigas conversan || A picnic with cans of Anthony and fruit; two friends chat in the background || Un picnic con lattine di Anthony e frutta; sullo sfondo, due amiche chiacchierano
+Al sol, || In the sun, || Al sole,
+sobre el mantel || on the blanket || sulla tovaglia
+Una cesta, unas fresas y un rincón de sombra para compartir la tarde. || A basket, some strawberries and a shady corner to share the afternoon. || Un cestino, qualche fragola e un angolo d’ombra per condividere il pomeriggio.
+
+## Frambuesa
+Frambuesa madura, burbujas finas y un final suavemente dulce. || Ripe raspberry, fine bubbles and a gently sweet finish. || Lampone maturo, bollicine fini e un finale delicatamente dolce.
+Su aroma recuerda a la frambuesa madura. Las notas cítricas y las burbujas finas equilibran un final suavemente dulce. || Its aroma recalls [ripe raspberry]. The [citrus notes] and [fine bubbles] balance a [gently sweet finish]. || Il suo aroma ricorda il [lampone maturo]. Le [note agrumate] e le [bollicine fini] equilibrano un [finale delicatamente dolce].
+Anthony Frambuesa deslumbra con un elegante color rojo de intensidad media y un delicado aroma que combina notas de frambuesa madura, sutiles matices cítricos y un toque de dulzura natural. || Anthony Frambuesa dazzles with an elegant, medium-intensity red color and a delicate aroma that combines notes of ripe raspberry, subtle citrus hints and a touch of natural sweetness. || Anthony Frambuesa conquista con un elegante colore rosso di media intensità e un aroma delicato che unisce note di lampone maturo, sottili sfumature agrumate e un tocco di dolcezza naturale.
+En boca, ofrece un perfil fresco y equilibrado, con acentos cítricos, burbujas finas y un final suavemente dulce. || On the palate, it offers a fresh, balanced profile with citrus accents, fine bubbles and a gently sweet finish. || Al palato offre un profilo fresco ed equilibrato, con accenti agrumati, bollicine fini e un finale delicatamente dolce.
+Una mujer con sombrero sonríe con una lata de Anthony Frambuesa || A woman in a hat smiles with a can of Anthony Frambuesa || Una donna con cappello sorride con una lattina di Anthony Frambuesa
+Unas manos llevan una botella de Anthony Frambuesa a una mesa servida en el jardín || Hands bring a bottle of Anthony Frambuesa to a table set in the garden || Delle mani portano una bottiglia di Anthony Frambuesa a una tavola apparecchiata in giardino
+La mesa || The table || La tavola
+de los viernes || on Fridays || del venerdì
+Cada quien trae algo para compartir. Las historias llegan solas. || Everyone brings something to share. The stories come on their own. || Ognuno porta qualcosa da condividere. Le storie arrivano da sole.
+
+## Sangría
+Naranja y fresa con un fondo de frutos del bosque. || Orange and strawberry over a backdrop of wild berries. || Arancia e fragola su un fondo di frutti di bosco.
+Su aroma combina cítricos y frutos del bosque. En boca destacan la naranja y la fresa, con un dulzor que equilibra la acidez. || Its aroma combines [citrus and wild berries]. On the palate, [orange and strawberry] stand out, with a sweetness that [balances the acidity]. || Il suo aroma unisce [agrumi e frutti di bosco]. Al palato spiccano [l’arancia e la fragola], con una dolcezza che [equilibra l’acidità].
+Anthony Sangría tiene un color rojo de intensidad media, acompañado de un agradable aroma dulce con matices cítricos y de frutos del bosque. || Anthony Sangría has a medium-intensity red color, with a pleasant sweet aroma and hints of citrus and wild berries. || Anthony Sangría ha un colore rosso di media intensità, accompagnato da un gradevole aroma dolce con sfumature di agrumi e frutti di bosco.
+Su sabor es fresco con notas de naranja y fresa, un dulzor agradable y buena acidez. || Its flavor is fresh, with notes of orange and strawberry, pleasant sweetness and good acidity. || Il gusto è fresco, con note di arancia e fragola, una dolcezza gradevole e una buona acidità.
+Una lata de Anthony Sangría en una cesta de picnic || A can of Anthony Sangría in a picnic basket || Una lattina di Anthony Sangría in un cestino da picnic
+Dos amigas llegan caminando a un picnic servido en el césped || Two friends walk up to a picnic laid out on the grass || Due amiche raggiungono a piedi un picnic apparecchiato sul prato
+Una mesa || A table || Una tavola
+para todos || for everyone || per tutti
+Platos al centro, una jarra fría y sitio para quien se sume a última hora. || Plates in the middle, a cold pitcher and room for whoever joins at the last minute. || Piatti al centro, una caraffa fresca e posto per chi si aggiunge all’ultimo.
+
+## Durazno
+Durazno fresco con un punto de acidez que equilibra el dulzor. || Fresh peach with a touch of acidity that balances the sweetness. || Pesca fresca con una punta di acidità che equilibra la dolcezza.
+De color naranja suave y aroma intenso a durazno. Su acidez equilibra las notas dulces de la fruta fresca. || [Soft orange] in color, with an [intense peach aroma]. Its acidity balances the [sweet notes of fresh fruit]. || Di colore [arancio tenue] e [aroma intenso di pesca]. La sua acidità equilibra le [note dolci della frutta fresca].
+Anthony Durazno tiene una apariencia clara, con un delicado color naranja, acompañado de un agradable e intenso aroma frutal, con matices de durazno. || Anthony Durazno has a clear appearance and a delicate orange color, with a pleasant, intense fruity aroma and hints of peach. || Anthony Durazno ha un aspetto limpido, con un delicato colore arancio, accompagnato da un gradevole e intenso aroma fruttato con sfumature di pesca.
+Su sabor es dulce, con buena acidez y toques agradables de durazno fresco. || Its flavor is sweet, with good acidity and pleasant touches of fresh peach. || Il gusto è dolce, con una buona acidità e piacevoli tocchi di pesca fresca.
+Tres amigas comparten fruta y Anthony junto a un lago al atardecer || Three friends share fruit and Anthony by a lake at sunset || Tre amiche condividono frutta e Anthony in riva a un lago al tramonto
+Cuando baja || When the sun || Quando cala
+el sol || goes down || il sole
+Abre las ventanas y deja que la última luz de la tarde llegue a la mesa. || Open the windows and let the last light of the day reach the table. || Apri le finestre e lascia che l’ultima luce della sera arrivi in tavola.
+
+## Manzana
+Manzana verde, notas cítricas y un toque dulce. || Green apple, citrus notes and a touch of sweetness. || Mela verde, note agrumate e un tocco dolce.
+De color verde claro, tiene un aroma a manzana verde con matices cítricos. En boca resalta la fruta, con un toque dulce. || [Light green] in color, it has an aroma of [green apple] with [citrus hints]. On the palate, the fruit shines, with a [touch of sweetness]. || Di colore [verde chiaro], ha un aroma di [mela verde] con [sfumature agrumate]. Al palato risalta la frutta, con un [tocco dolce].
+Anthony Manzana tiene un color verde claro, con destellos brillantes, acompañado de un agradable aroma a manzana verde fresca y matices cítricos. || Anthony Manzana has a light green color with bright glints, along with a pleasant aroma of fresh green apple and citrus hints. || Anthony Manzana ha un colore verde chiaro con riflessi brillanti, accompagnato da un gradevole aroma di mela verde fresca e sfumature agrumate.
+Su sabor es fresco, con notas dulces y un intenso sabor a manzana verde. || Its flavor is fresh, with sweet notes and an intense taste of green apple. || Il gusto è fresco, con note dolci e un intenso sapore di mela verde.
+Un grupo de amigas almuerza en el césped, reflejado en el lago || A group of friends has lunch on the grass, reflected in the lake || Un gruppo di amiche pranza sul prato, riflesso nel lago
+Un almuerzo || A lunch || Un pranzo
+Hoy la mesa está bajo los árboles y la tarde queda libre. || Today the table is under the trees and the afternoon is wide open. || Oggi la tavola è sotto gli alberi e il pomeriggio è libero.
+
+## Blanco
+Notas cítricas, burbujas finas y un dulzor sutil. || Citrus notes, fine bubbles and subtle sweetness. || Note agrumate, bollicine fini e una dolcezza sottile.
+De color amarillo pajizo, combina burbujas finas con notas cítricas y un dulzor sutil. || [Straw yellow] in color, it combines [fine bubbles] with [citrus notes] and [subtle sweetness]. || Di colore [giallo paglierino], unisce [bollicine fini], [note agrumate] e una [dolcezza sottile].
+Anthony Blanco tiene un color amarillo pajizo, con destellos brillantes, propios de sus burbujas finas y agradables. || Anthony Blanco has a straw yellow color, with bright glints from its fine, pleasant bubbles. || Anthony Blanco ha un colore giallo paglierino con riflessi brillanti, dati dalle sue bollicine fini e gradevoli.
+Su sabor es dulce, con notas cítricas, una sutil sensación dulce y muy refrescante. || Its flavor is sweet, with citrus notes and a subtly sweet, very refreshing feel. || Il gusto è dolce, con note agrumate e una sensazione sottilmente dolce e molto rinfrescante.
+Dos amigas conversan a la luz de las velas junto a una mesa al atardecer || Two friends chat by candlelight at a table at dusk || Due amiche chiacchierano a lume di candela accanto a una tavola al tramonto
+Una cena || A dinner || Una cena
+entre dos || for two || per due
+Pon dos platos, baja la música y deja el teléfono a un lado. || Set two plates, turn the music down and put your phone aside. || Metti due piatti, abbassa la musica e lascia da parte il telefono.
+
+## Rosé
+Rosa pálido, aroma frutal y notas de moscatel. || Pale pink, a fruity aroma and Muscat notes. || Rosa pallido, aroma fruttato e note di moscato.
+De color rosa pálido, tiene un aroma frutal intenso. En boca se reconocen las notas frescas y dulces del moscatel. || [Pale pink] in color, it has an [intense fruity aroma]. On the palate, you’ll recognize the [fresh, sweet notes of Muscat]. || Di colore [rosa pallido], ha un [intenso aroma fruttato]. Al palato si riconoscono le [note fresche e dolci del moscato].
+Anthony Rosé tiene un color rosa pálido con destellos brillantes, acompañado de un agradable aroma fresco, afrutado e intenso, que recuerda a notas del moscato. || Anthony Rosé has a pale pink color with bright glints, along with a pleasant fresh, fruity and intense aroma reminiscent of Moscato. || Anthony Rosé ha un colore rosa pallido con riflessi brillanti, accompagnato da un gradevole aroma fresco, fruttato e intenso, che ricorda le note del moscato.
+Su sabor es dulce, destacando las notas frescas a moscatel. || Its flavor is sweet, with fresh Muscat notes standing out. || Il gusto è dolce, con fresche note di moscato in evidenza.
+Unas manos sostienen una botella de Anthony Rosé en un jardín || Hands hold a bottle of Anthony Rosé in a garden || Delle mani tengono una bottiglia di Anthony Rosé in un giardino
+Una mujer sentada junto al lago bajo un cielo rosado || A woman sitting by the lake under a pink sky || Una donna seduta in riva al lago sotto un cielo rosato
+La hora más bonita || The loveliest hour || L’ora più bella
+del día || of the day || del giorno
+El cielo se tiñe de rosa y la cena puede esperar un poco más. || The sky turns pink and dinner can wait a little longer. || Il cielo si tinge di rosa e la cena può aspettare ancora un po’.
+
+## Mango
+Mango maduro, burbujas finas y un final suave. || Ripe mango, fine bubbles and a smooth finish. || Mango maturo, bollicine fini e un finale morbido.
+De color amarillo suave, tiene un aroma intenso a mango maduro. Sus burbujas finas acompañan un final dulce y tropical. || [Soft yellow] in color, it has an intense aroma of [ripe mango]. Its [fine bubbles] accompany a [sweet, tropical finish]. || Di colore [giallo tenue], ha un aroma intenso di [mango maturo]. Le sue [bollicine fini] accompagnano un [finale dolce e tropicale].
+Anthony Mango deslumbra con un brillante color amarillo suave que evoca frescura y carácter tropical. En nariz, ofrece notas intensas de mango maduro con un delicado matiz dulce. || Anthony Mango dazzles with a bright, soft yellow color that evokes freshness and tropical character. On the nose, it offers intense notes of ripe mango with a delicate sweet hint. || Anthony Mango conquista con un brillante colore giallo tenue che evoca freschezza e carattere tropicale. Al naso offre note intense di mango maturo con una delicata sfumatura dolce.
+En boca es dulce y refrescante, con burbujas finas y un final suave que realza su perfil frutal. || On the palate, it is sweet and refreshing, with fine bubbles and a smooth finish that enhances its fruity profile. || Al palato è dolce e rinfrescante, con bollicine fini e un finale morbido che ne esalta il profilo fruttato.
+Dos amigas ponen música en una terraza frente al jardín, con botellas de Anthony || Two friends put on music on a terrace facing the garden, with bottles of Anthony || Due amiche mettono musica su una terrazza di fronte al giardino, con bottiglie di Anthony
+Un domingo || A timeless || Una domenica
+sin reloj || Sunday || senza fretta
+Fruta recién cortada, música de fondo y una tarde por delante. || Freshly cut fruit, music in the background and a whole afternoon ahead. || Frutta appena tagliata, musica di sottofondo e un pomeriggio davanti.
+
+## Fruit Punch
+Frutas tropicales con un toque de frutos rojos y cítricos. || Tropical fruit with a touch of red berries and citrus. || Frutta tropicale con un tocco di frutti rossi e agrumi.
+De color rosado vibrante, combina aromas tropicales y frutos rojos. En boca se siente la fruta con un toque cítrico. || [Vibrant pink] in color, it combines [tropical aromas and red berries]. On the palate, the fruit comes through with a [hint of citrus]. || Di colore [rosa vibrante], unisce [aromi tropicali e frutti rossi]. Al palato si sente la frutta con un [tocco agrumato].
+Anthony Fruit Punch deslumbra con un vibrante color rosado y un delicado aroma con notas de frutas tropicales con sutiles acentos de frutos rojos. || Anthony Fruit Punch dazzles with a vibrant pink color and a delicate aroma with notes of tropical fruit and subtle accents of red berries. || Anthony Fruit Punch conquista con un vibrante colore rosa e un aroma delicato con note di frutta tropicale e sottili accenti di frutti rossi.
+Su sabor es fresco, con notas cítricas y un intenso sabor tropical. || Its flavor is fresh, with citrus notes and an intense tropical taste. || Il gusto è fresco, con note agrumate e un intenso sapore tropicale.
+Un mantel de picnic lleno de fruta y latas de Anthony; dos amigas llegan al fondo || A picnic blanket full of fruit and cans of Anthony; two friends arrive in the background || Una tovaglia da picnic piena di frutta e lattine di Anthony; due amiche arrivano sullo sfondo
+Cada quien || Bring your || Ognuno porta
+trae un sabor || own flavor || un gusto
+Junta a tus amigos alrededor de una mesa llena de color. || Gather your friends around a table full of color. || Riunisci gli amici intorno a una tavola piena di colore.
+
+## Celebration
+Burbujas persistentes, suaves notas cítricas y un final fresco. || Lasting bubbles, gentle citrus notes and a fresh finish. || Bollicine persistenti, delicate note agrumate e un finale fresco.
+De color pajizo con reflejos brillantes, presenta burbujas finas y persistentes. Su dulzor equilibrado deja un final fresco con un toque cítrico. || Straw-colored with [bright reflections], it shows [fine, lasting bubbles]. Its balanced sweetness leaves a [fresh finish] with a [hint of citrus]. || Di colore paglierino con [riflessi brillanti], presenta [bollicine fini e persistenti]. La sua dolcezza equilibrata lascia un [finale fresco] con un [tocco agrumato].
+Anthony Celebration se caracteriza por su delicado color pajizo con reflejos brillantes, realzados por burbujas finas y persistentes que aportan elegancia visual. || Anthony Celebration is characterized by its delicate straw color with bright reflections, enhanced by fine, lasting bubbles that add visual elegance. || Anthony Celebration si caratterizza per il delicato colore paglierino con riflessi brillanti, esaltati da bollicine fini e persistenti che donano eleganza visiva.
+En boca, presenta un sabor dulce y equilibrado, con sutiles matices cítricos y una sensación refrescante que lo convierte en la elección perfecta para celebrar cualquier ocasión. || On the palate, it has a sweet, balanced flavor with subtle citrus hints and a refreshing feel that makes it the perfect choice for celebrating any occasion. || Al palato presenta un gusto dolce ed equilibrato, con sottili sfumature agrumate e una sensazione rinfrescante che lo rende la scelta perfetta per celebrare ogni occasione.
+Dos amigas ponen música junto a tres botellas de Anthony Celebration || Two friends put on music next to three bottles of Anthony Celebration || Due amiche mettono musica accanto a tre bottiglie di Anthony Celebration
+Dos amigas brindan en una terraza con botellas de Anthony Celebration || Two friends toast on a terrace with bottles of Anthony Celebration || Due amiche brindano su una terrazza con bottiglie di Anthony Celebration
+Por eso || To the news || A quello
+que tanto || you’ve been || che tanto
+esperabas || waiting for || aspettavi
+Una buena noticia y las personas con quienes querías compartirla. || Good news and the people you wanted to share it with. || Una bella notizia e le persone con cui volevi condividerla.

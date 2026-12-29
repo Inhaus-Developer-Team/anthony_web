@@ -1,5 +1,6 @@
 # SEO: títulos, descripciones, tarjetas para compartir, datos estructurados, enlaces reales, mapa del sitio e icono. Lo usa construir.py
 import base64,datetime,json,os,re
+import idiomas
 from html import escape as esc
 MARCA="Anthony Vino Frizzante"
 # Un título y una descripción distintos por página. Los de las fichas se arman con productos.json
@@ -51,9 +52,9 @@ def cabeza(u,ruta,d,extra=()):
         m=[("Inicio",u)]+list(d.get("miga",()))+[(d["nombre"],url)];pag["breadcrumb"]={"@id":url+"#ruta"}
         g.append({"@type":"BreadcrumbList","@id":url+"#ruta","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":h} for i,(n,h) in enumerate(m)]})
     g+=list(extra);t,x=esc(d["titulo"]),esc(d["descripcion"])
-    return "\n".join([f'<meta name="description" content="{x}">','<meta name="robots" content="'+("noindex,follow" if d.get("oculta") else "index,follow,max-image-preview:large,max-snippet:-1")+'">',f'<link rel="canonical" href="{url}">',
+    return "\n".join([f'<meta name="description" content="{x}">','<meta name="robots" content="'+("noindex,follow" if d.get("oculta") else "index,follow,max-image-preview:large,max-snippet:-1")+'">',f'<link rel="canonical" href="{url}">',idiomas.alternas(u,ruta),
      f'<link rel="icon" href="{raiz}favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="{raiz}medios/sitio/icono.svg"><link rel="apple-touch-icon" href="{raiz}medios/sitio/icono-180.png">',
-     f'<meta property="og:type" content="website"><meta property="og:site_name" content="{MARCA}"><meta property="og:locale" content="es_LA"><meta property="og:url" content="{url}">',
+     f'<meta property="og:type" content="website"><meta property="og:site_name" content="{MARCA}">{idiomas.og()}<meta property="og:url" content="{url}">',
      f'<meta property="og:title" content="{t}"><meta property="og:description" content="{x}">',
      f'<meta property="og:image" content="{im}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(d["alt"])}">',
      f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{x}"><meta name="twitter:image" content="{im}">',
@@ -86,5 +87,5 @@ def lista(vinos,frase): # la colección en el propio HTML; al cargar, la página
     return "<ul>"+"".join(f'<li><a href="vinos/{p["slug"]}.html">Anthony {esc(p["nombre"])}</a>. {esc(p["descripcion"])} {esc(frase(p))}</li>' for p in vinos)+"</ul>"
 def mapa(S,u,rutas):
     h=datetime.date.today().isoformat()
-    open(S+"sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f'<url><loc>{u}{"" if r=="index.html" else r}</loc><lastmod>{h}</lastmod></url>\n' for r in rutas)+"</urlset>\n")
+    open(S+"sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+"".join(f'<url><loc>{idiomas.publica(u,r,l)}</loc><lastmod>{h}</lastmod>'+"".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{idiomas.publica(u,r,x)}"/>' for x in idiomas.IDIOMAS)+"</url>\n" for r in rutas for l in idiomas.IDIOMAS)+"</urlset>\n")
     open(S+"robots.txt","w",encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {u}sitemap.xml\n")

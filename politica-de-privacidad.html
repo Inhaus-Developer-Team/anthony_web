@@ -6,8 +6,9 @@
 <meta name="description" content="Qué datos personales recogemos en el sitio de Anthony, para qué los usamos y cómo puedes pedir que los corrijamos o eliminemos.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://inhaus-developer-team.github.io/anthony_web/politica-de-privacidad.html">
+<link rel="alternate" hreflang="es" href="https://inhaus-developer-team.github.io/anthony_web/politica-de-privacidad.html" data-ir="politica-de-privacidad.html"><link rel="alternate" hreflang="en" href="https://inhaus-developer-team.github.io/anthony_web/en/privacy-policy.html" data-ir="en/privacy-policy.html"><link rel="alternate" hreflang="it" href="https://inhaus-developer-team.github.io/anthony_web/it/informativa-privacy.html" data-ir="it/informativa-privacy.html"><link rel="alternate" hreflang="x-default" href="https://inhaus-developer-team.github.io/anthony_web/politica-de-privacidad.html">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="medios/sitio/icono.svg"><link rel="apple-touch-icon" href="medios/sitio/icono-180.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Anthony Vino Frizzante"><meta property="og:locale" content="es_LA"><meta property="og:url" content="https://inhaus-developer-team.github.io/anthony_web/politica-de-privacidad.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Anthony Vino Frizzante"><meta property="og:locale" content="es_LA"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="it_IT"><meta property="og:url" content="https://inhaus-developer-team.github.io/anthony_web/politica-de-privacidad.html">
 <meta property="og:title" content="Política de privacidad | Anthony Vino Frizzante"><meta property="og:description" content="Qué datos personales recogemos en el sitio de Anthony, para qué los usamos y cómo puedes pedir que los corrijamos o eliminemos.">
 <meta property="og:image" content="https://inhaus-developer-team.github.io/anthony_web/medios/social/inicio.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Una mesa en el jardín con botellas de Anthony, fruta y flores">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Política de privacidad | Anthony Vino Frizzante"><meta name="twitter:description" content="Qué datos personales recogemos en el sitio de Anthony, para qué los usamos y cómo puedes pedir que los corrijamos o eliminemos."><meta name="twitter:image" content="https://inhaus-developer-team.github.io/anthony_web/medios/social/inicio.jpg">
@@ -379,12 +380,7 @@ const CONFIG = {
     origen:   { titulo: 'Nuestro origen', url: 'nuestro-origen.html' },
     contacto: { titulo: 'Contacto', url: 'contacto.html' }
   },
-  previsualizarDestinos: true, // false en producción
-  idiomas: [
-    { codigo: 'ES', nombre: 'Español', activo: true },
-    { codigo: 'EN', nombre: 'Inglés', url: '' },
-    { codigo: 'IT', nombre: 'Italiano', url: '' }
-  ]
+  previsualizarDestinos: true // false en producción
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const hechos = {}, nodo = k => document.getElementById('r-' + k);
@@ -415,9 +411,10 @@ document.addEventListener('click', e => {
 });
 $('#volver').onclick = () => previa.close(); previa.onclick = e => { if (e.target === previa) previa.close(); };
 previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: regreso.y, behavior: 'instant' }); regreso.foco?.focus({ preventScroll: true }); regreso = null; });
-$$('.idiomas').forEach(g => {
-  g.innerHTML = CONFIG.idiomas.map((i, n) => `<button data-i="${n}" lang="es" aria-label="${i.nombre}${i.activo ? '' : ', pendiente'}"${i.activo ? ' aria-current="true"' : ''}>${i.codigo}</button>`).join('');
-  g.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = CONFIG.idiomas[b.dataset.i]; if (i.activo) return; if (i.url) location.href = i.url; else if (CONFIG.previsualizarDestinos) muestra(i.nombre, 'Versión pendiente', b); };
+$$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
+  const aqui = document.documentElement.lang;
+  g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (l && l !== aqui) location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 { const zona = [...cab.querySelectorAll('.logo,.idiomas,.abre')], rg = document.createRange(); let id = 0; // con la cabecera transparente, busca si algún texto de la página queda debajo del logo o de los botones
   const cruce = () => { id = 0; if (cab.matches('.claro,.sube')) return cab.classList.remove('cruza'); const h = cab.offsetHeight, z = zona.map(e => e.getBoundingClientRect());

@@ -415,7 +415,8 @@ html:not(.cine) .vino-d{display:none}
 .otro h3{grid-column:1/-1;font-weight:300;font-size:var(--h3);line-height:.98;letter-spacing:-.01em}.otro h3 small{display:block;font-size:.44em;font-weight:400;line-height:1.1;margin-bottom:.16em;letter-spacing:0}
 .ficha-o{grid-area:2/2;font-size:clamp(15px,1.06vw,24px);line-height:1.4;font-weight:500;text-align:right;max-width:none}.ficha-o span{display:block;white-space:nowrap}.ficha-o i{font-style:normal}.ficha-o i+i{margin-left:.2em;padding-left:.46em;background:linear-gradient(currentColor,currentColor) 0 56%/1px .82em no-repeat}
 /* En los teléfonos más angostos no caben en una línea: cada tamaño ocupa la suya */
-@media (max-width:359px) and (orientation:portrait){.ficha-o i+i{display:block;margin:0;padding:0;background:none}.ficha-o i+i::before{content:"Botella "}}
+@media (max-width:359px) and (orientation:portrait){.ficha-o i+i{display:block;margin:0;padding:0;background:none}.ficha-o i+i::before{content:"Botella "}:lang(en) .ficha-o i+i::before{content:"Bottle "}:lang(it) .ficha-o i+i::before{content:"Bottiglia "}}
+@media (max-width:479px) and (orientation:portrait){:lang(it) .ficha-o i+i{display:block;margin:0;padding:0;background:none}:lang(it) .ficha-o i+i::before{content:"Bottiglia "}}
 .otro .accion{grid-area:2/1;justify-self:start;white-space:nowrap}.otro .accion svg{color:color-mix(in srgb,var(--acento) 72%,var(--tinta))}
 .ficha-o,.otro .accion{align-self:last baseline}
 @media (min-width:900px) and (max-width:1199px) and (orientation:landscape){.texto-o{padding-left:16px;padding-right:16px;column-gap:8px}.ficha-o{font-size:14px}.otro .accion{gap:8px}}

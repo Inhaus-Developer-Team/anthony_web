@@ -11,7 +11,9 @@ Sitio estático. No necesita instalación: se publica la carpeta tal como está 
 | Contacto | `contacto.html` |
 | Documentos legales | `politica-de-privacidad.html`, `politica-de-cookies.html`, `terminos-y-condiciones.html` |
 
-Las cuatro páginas principales llevan dentro sus imágenes, videos y tipografías. Las fichas comparten los archivos de `medios/`, así que `vinos/` y `medios/` deben publicarse juntas.
+El sitio está en tres idiomas: español en la raíz, inglés en `en/` e italiano en `it/`. Cada idioma tiene las mismas páginas, con su propio nombre (por ejemplo `en/our-wines.html` e `it/i-nostri-vini.html`). El botón ES / EN / IT lleva a la misma página en el otro idioma.
+
+Todas las páginas comparten los archivos de `medios/`, así que las carpetas deben publicarse juntas.
 
 `vino.html?producto=mora&formato=lata-250` también funciona: lleva a la ficha correspondiente.
 
@@ -27,6 +29,12 @@ python3 fuente/construir.py
 - `presentaciones`: con `"ok": false` la presentación no se muestra. Con `"imagen": null` se muestra y conserva la foto de referencia.
 - `cata`, `servicio`: con `null`, su contenido no aparece y la página no deja huecos.
 - `sitio`: dirección pública del sitio (por ejemplo `https://dominio.com`). Hace falta para que la imagen aparezca al compartir un enlace en redes.
+
+## Traducciones
+
+Los textos en inglés e italiano están en `fuente/textos.txt`, uno por línea: `español || inglés || italiano`. Para corregir una traducción, cambia su parte de la línea y ejecuta `python3 fuente/construir.py`.
+
+El español manda: si cambia un texto en español, hay que cambiar también la primera parte de su línea. Si falta una traducción, el generador se detiene y dice cuál es. Los nombres de los vinos no se traducen: son los de la etiqueta.
 
 ## Datos de la empresa, redes y textos legales
 
@@ -49,9 +57,10 @@ Si cambia el dominio, basta con actualizar `sitio` en `fuente/productos.json` y 
 - `fichas/`: plantilla, estilos y comportamiento de las 12 fichas, y la transición desde la colección
 - `origen.html`: Nuestro origen
 - `contacto.html`: Contacto (conexión del formulario en `CONFIG.formulario`)
+- `textos.txt` e `idiomas.py`: traducciones y generador de `en/` e `it/`
 - `seo.py`: metadatos, datos estructurados, enlaces y mapa del sitio
 - `recursos_fotos.py`: prepara las fotos de Home, menú, acceso y Nuestros vinos desde `Assets/Fotografía/`
 - `recursos_fichas.py`: prepara las imágenes de `medios/vinos/` desde los originales de `Assets/`
 - `marca/`: logotipos y tipografías
 
-No edites a mano las páginas de la raíz, `vinos/` ni `medios/sitio/`: se sobrescriben al regenerar.
+No edites a mano las páginas de la raíz, `vinos/`, `en/`, `it/` ni `medios/sitio/`: se sobrescriben al regenerar.

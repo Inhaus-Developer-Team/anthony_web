@@ -185,3 +185,5 @@ print("vinos/",len(VINOS),"fichas")
 # vino.html?producto=mora&formato=lata-250 también funciona: lleva a la página del vino
 open(S+"vino.html","w",encoding="utf-8").write('<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>Anthony Vino Frizzante</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><script>\nconst VINOS = '+json.dumps({**{p["id"]:p["slug"] for p in VINOS},**{p["slug"]:p["slug"] for p in VINOS}})+";\nconst q = new URLSearchParams(location.search), v = VINOS[q.get('producto')], f = q.get('formato');\nlocation.replace(v ? `vinos/${v}.html${f ? '?formato=' + encodeURIComponent(f) : ''}` : 'nuestros-vinos.html');\n</script></head><body><a href=\"nuestros-vinos.html\">Nuestros vinos</a></body></html>\n")
 seo.mapa(S,U,[x for x in seo.PAGINAS if not seo.PAGINAS[x].get('oculta')]+[f'vinos/{p["slug"]}.html' for p in VINOS]);print("sitemap.xml y robots.txt")
+# --- Inglés e italiano: las mismas páginas, con los textos de fuente/textos.txt
+import idiomas;idiomas.todas(S,U,list(seo.PAGINAS)+[f'vinos/{p["slug"]}.html' for p in VINOS],VINOS,em)
