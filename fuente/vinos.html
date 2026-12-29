@@ -80,7 +80,7 @@ main{background:var(--calido);overflow-x:clip}
 .filtros button span{display:inline-block;opacity:.66;transition:opacity .2s ease,transform .16s var(--sale)}
 .filtros [aria-pressed=true] span{opacity:1}.filtros button:active span{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.filtros button:hover span{opacity:1}}
-.filtros button:focus-visible{outline-offset:-6px}
+.filtros button:focus-visible{outline:0}.filtros button:focus-visible span{outline:2px solid currentColor;outline-offset:5px}
 .filtros .raya{position:absolute;left:0;bottom:-2px;width:100px;height:3px;background:var(--tinta);transform-origin:0 0;transition:transform .42s var(--va)}
 @media (max-width:480px){.filtros{gap:0;justify-content:space-between}.filtros button{font-size:clamp(16px,4.4vw,18px)}}
 
@@ -109,7 +109,7 @@ main{background:var(--calido);overflow-x:clip}
 .dato h3 small{display:block;font-size:calc(var(--h3)*.44);font-weight:400;line-height:1.1;margin-bottom:.16em}
 .dato h3 span{display:block;font-size:var(--h3);line-height:.98;letter-spacing:-.01em}
 .dato .ficha{grid-area:2/2;font-size:clamp(15px,1.06vw,24px);line-height:1.4;font-weight:500;text-align:right;max-width:none}
-.dato .ficha span{display:block;white-space:nowrap}
+.dato .ficha span{display:block;white-space:nowrap}.dato .ficha span[hidden]{display:none}
 .dato .cata,.dato .ficha .vol{display:none}
 .dato .accion{grid-area:2/1;justify-self:start;white-space:nowrap}
 .dato .ficha,.dato .accion{align-self:last baseline}
@@ -324,7 +324,7 @@ $('#franjas').querySelectorAll('.f').forEach((e, n) => e.style.setProperty('--lu
 
 const num = ml => ml.toLocaleString('es-CO', { useGrouping: 'always' });
 function formatos(p) { // «Botella 750 y 1.500 ml · Lata 250 ml»
-  return [['botella', 'Botella'], ['lata', 'Lata']].map(([k, n]) => { const m = p.presentaciones.filter(x => x.ok && x.formato === k).map(x => num(x.ml)); return m.length && `<span>${n} ${m.join(' y ')} ml</span>`; }).filter(Boolean).join('');
+  return [['botella', 'Botella'], ['lata', 'Lata']].map(([k, n]) => { const m = p.presentaciones.filter(x => x.ok && x.formato === k).map(x => num(x.ml)); return m.length && `<span data-de="${k}s">${n} ${m.join(' y ')} ml</span>`; }).filter(Boolean).join('');
 }
 const pieza = (c, k, alt) => k ? `<span class="${c} som-pie" style="--a:${prop(k)}"><span class="alza">${img(k, alt)}</span></span>` : '';
 const tarjeta = p => `<article class="vino" id="v-${p.id}" data-id="${p.id}">
@@ -366,6 +366,7 @@ function coloca(k) { // qué vinos se ven y con qué envase; las columnas las de
   cartas.forEach(c => {
     const p = deId(c.dataset.id), i = ids.indexOf(p.id), ve = i >= 0; c.hidden = !ve; if (!ve) return;
     c.style.order = i < 6 ? i : i + 1;
+    c.querySelectorAll('.ficha [data-de]').forEach(x => x.hidden = (k === 'botellas' || k === 'latas') && x.dataset.de !== k); // al filtrar, solo los tamaños de ese envase
     c.classList.toggle('solo', k === 'celebration');
     c.classList.toggle('lata', !p.fotos.botella || k === 'latas');
     c.classList.toggle('par', !!p.fotos.mini || (k === 'todos' && !!p.fotos.botella && p.presentaciones.some(x => x.ok && x.formato === 'lata')));
