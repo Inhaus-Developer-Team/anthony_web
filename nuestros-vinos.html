@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="9369928c6a">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='9369928c6a'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="c610e1789d">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='c610e1789d'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Nuestros vinos: 12 sabores en botella y lata | Anthony</title>
 <meta name="description" content="Mora, fresa, frambuesa, sangría, durazno, manzana, blanco, rosé, mango y más. Recorre los doce vinos de Anthony en botella, lata o Celebration.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -30,13 +30,13 @@
   --lectura:"General Sans",Arial,sans-serif;
   --tinta:#1B1A34;--blanco:#FFFFFF;--lavanda:#AA95DB;--gris:#E6E6E6;--calido:#F8F6F2;
   --oro:#8A704C;--bruma:#A2B9C7;
-  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);--ease-ed:cubic-bezier(0.22,1,0.36,1);
+  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);
   color-scheme:light;
 }
 @media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36*var(--v),34px);--cta:clamp(17px,1.2*var(--v),27px)}}
 /* Letra en escritorio: hasta 1728 px (portátil) crece con el ancho; desde ahí se queda en la medida de un portátil grande, y solo vuelve a crecer en monitores muy anchos */
 :root{--v:1vw}
-@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(9.6*var(--v),20svh)}.texto2 h2{max-width:6.5em}}
+@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(7.8*var(--v),12svh)}.texto2 h2{max-width:6.5em}}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a,button,label{touch-action:manipulation}
@@ -64,8 +64,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .frase,.lema,#menu li a,h1,h2,h3{font-variant-ligatures:none!important}
 /* Enlace de texto: línea fina y flecha de trazo */
 .accion{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500;font-size:var(--cta);text-decoration:none;cursor:pointer}
-.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size 260ms var(--ease-ed),color 260ms var(--ease-ed)}
-.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform 380ms var(--ease-ed),opacity 260ms var(--ease-ed)}
+.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--curva)}
+.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .4s var(--curva)}
 .accion svg.baja{width:12px;height:20px}
 @media (hover:hover) and (pointer:fine){.accion:hover span,a:hover .accion span{animation:traza .7s var(--curva)}.accion:hover svg,a:hover .accion svg{animation:pasa .6s var(--curva)}.accion:hover svg.baja{animation-name:cae}}
 
@@ -74,7 +74,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 @keyframes cae{45%{transform:translateY(14px);opacity:0}46%{transform:translateY(-12px);opacity:0}}
 
 /* Respuesta al dedo: inmediata al apoyar, suave al soltar */
-.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:color 260ms var(--ease-ed),background-color 280ms var(--ease-ed),border-color 260ms var(--ease-ed),opacity 260ms var(--ease-ed),transform 380ms var(--ease-ed)}
+.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:opacity .16s ease-out,transform .16s cubic-bezier(.23,1,.32,1)}
 .accion:active,a:active .accion{transform:scale(.97)}
 .accion:active span,a:active .accion span{background-size:62% 1px;transition-duration:.12s}
 .accion:active svg,a:active .accion svg{transform:translateX(7px);transition-duration:.12s}
@@ -355,23 +355,23 @@ main{background:var(--calido);overflow-x:clip}
 .barra-f.baja-cab{transform:translateY(84px)}
 .filtros{position:relative;display:flex;height:100%;gap:clamp(28px,3.4vw,84px);border-bottom:1px solid rgba(27,26,52,.24)}
 .filtros button{height:100%;min-width:44px;font:500 clamp(17px,1.3*var(--v),30px)/1 var(--lectura);color:var(--tinta);white-space:nowrap}
-.filtros button span{display:inline-block;opacity:.66;transition:color 260ms var(--ease-ed),opacity 260ms var(--ease-ed),transform 260ms var(--ease-ed)}
+.filtros button span{display:inline-block;opacity:.66;transition:opacity .2s ease,transform .16s var(--sale)}
 .filtros [aria-pressed=true] span{opacity:1}.filtros button:active span{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.filtros button:hover span{opacity:1}}
 .filtros button:focus-visible{outline:0}.filtros button:focus-visible span{outline:2px solid currentColor;outline-offset:5px}
-.filtros .raya{position:absolute;left:0;bottom:-2px;width:100px;height:3px;background:var(--tinta);transform-origin:0 0;transition:transform 420ms var(--ease-ed)}
+.filtros .raya{position:absolute;left:0;bottom:-2px;width:100px;height:3px;background:var(--tinta);transform-origin:0 0;transition:transform .42s var(--va)}
 @media (max-width:480px){.filtros{gap:0;justify-content:space-between}.filtros button{font-size:clamp(16px,4.4*var(--v),18px)}}
 
 /* 02.03 Colección: tarjetas cortas con lo esencial. El envase, el nombre, las presentaciones y el enlace; lo demás vive en cada ficha */
 .malla{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));--hueco:clamp(12px,1.4vw,28px);gap:var(--hueco);padding:clamp(20px,2.4vw,44px) var(--m) clamp(48px,8svh,110px);--B:clamp(270px,min(45svh,26vw),720px);--aire:clamp(26px,4svh,56px);--lata:.62;--mini:.58}
 .malla[data-k=latas]{--lata:.8}
 .malla[data-k=celebration]{padding:0}
-.vino{position:relative;display:flex;flex-direction:column;overflow:hidden;color:var(--tinta);--f:color-mix(in srgb,var(--fondo) 64%,var(--calido));--l:color-mix(in srgb,var(--luz) 64%,var(--calido));background:var(--f);isolation:isolate;transition:background-color 420ms var(--ease-ed)}
+.vino{position:relative;display:flex;flex-direction:column;overflow:hidden;color:var(--tinta);--f:color-mix(in srgb,var(--fondo) 64%,var(--calido));--l:color-mix(in srgb,var(--luz) 64%,var(--calido));background:var(--f);isolation:isolate;transition:background-color .3s ease}
 .vino[hidden]{display:none}
 .sitio-v{position:relative;flex:none;height:calc(var(--B) + var(--aire))}
 .pies{position:absolute;left:0;right:0;bottom:0;height:var(--B);display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--B)*.05)}
 .pies>span{position:relative;flex:none;height:calc(var(--B)*var(--h,1));aspect-ratio:var(--a);display:none}
-.pies .alza{position:absolute;inset:0;z-index:1;transition:transform 380ms var(--ease-ed);transform-origin:50% 92%}
+.pies .alza{position:absolute;inset:0;z-index:1;transition:transform .5s var(--sale);transform-origin:50% 92%}
 .pies img{width:100%;height:100%;object-fit:contain}
 .vino .p-b{display:block}.vino.lata .p-b{display:none}.vino.lata .p-l{display:block}
 .vino.par .p-b,.vino.par .p-l{display:block}.vino.par .p-m{display:block}.p-l{--h:var(--lata)}.p-m{--h:var(--mini);order:-1}
@@ -415,8 +415,8 @@ main{background:var(--calido);overflow-x:clip}
 .vino>a:focus-visible{outline:3px solid var(--tinta);outline-offset:-9px}
 @media (hover:hover) and (pointer:fine){
   .vino:hover{background:var(--fondo)}
-  .vino:hover .alza{transform:translateY(-2px) scale(1.015)}
-  .vino:hover .p-l .alza,.vino:hover .p-m .alza{transform:translateY(-2px) scale(1.015)}
+  .vino:hover .alza{transform:translateY(-1.6%) rotate(-1.4deg) scale(1.04)}
+  .vino:hover .p-l .alza,.vino:hover .p-m .alza{transform:translateY(-1.4%) rotate(1.6deg) scale(1.03)}
   .vino:hover .accion span{animation:traza .7s var(--curva)}.vino:hover .accion svg{animation:pasa .6s var(--curva)}
 }
 .vino:has(>a:active) .alza{transform:scale(.985);transition-duration:.12s}
@@ -471,7 +471,7 @@ main{background:var(--calido);overflow-x:clip}
 /* 02.04 La mesa sigue puesta: una sola escena a todo el ancho; el texto vive en el jardín, lejos de los rostros */
 .doble{position:relative;grid-column:1/-1;margin:clamp(14px,2vw,36px) calc(-1*var(--m));height:min(100svh,51vw);min-height:360px;overflow:hidden;background:#1d1c12;color:var(--blanco);isolation:isolate}
 .escena{position:absolute;inset:0;overflow:hidden}
-.escena img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:center 25%;transition:opacity 480ms var(--ease-ed)}
+.escena img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:0 24%}
 .escena .alta{display:none}
 .escena::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(18,20,10,.6),rgba(18,20,10,.46) 34%,transparent 58%),linear-gradient(0deg,rgba(18,20,10,.34),transparent 46%)}
 .velo{position:absolute;z-index:1;left:0;right:0;top:0;height:150%;background:linear-gradient(0deg,transparent,#1d1c12 33%);transform:translateY(-101%);pointer-events:none}
@@ -480,7 +480,7 @@ main{background:var(--calido);overflow-x:clip}
 .doble .verso p{margin-top:clamp(12px,2.6svh,32px);max-width:25em}
 @media (orientation:portrait){
   .doble{height:172vw;max-height:none}
-  .escena .ancha{display:none}.escena .alta{display:block;top:-2%;height:104%;object-position:center 25%}
+  .escena .ancha{display:none}.escena .alta{display:block;top:-2%;height:104%;object-position:50% 0}
   .escena::after{background:linear-gradient(0deg,rgba(18,16,10,.62),rgba(18,16,10,.4) 34%,transparent 52%)}
   .doble .verso{left:var(--m);bottom:clamp(30px,8vw,80px)}
   .doble h2{font-size:min(16.6*var(--v),150px)}
@@ -670,10 +670,6 @@ footer{position:relative}
 <script type="text/plain" id="r-l-sangria" data-t="image/webp" data-d="345x960" data-u="medios/sitio/l-sangria.webp?v=52c165"></script>
 <script type="text/plain" id="r-mesa-alta" data-t="image/jpeg" data-d="1080x1860" data-u="medios/sitio/mesa-alta.jpg?v=4c921d"></script>
 <script type="text/plain" id="r-mesa-ancha" data-t="image/jpeg" data-d="1920x1060" data-u="medios/sitio/mesa-ancha.jpg?v=e338da"></script>
-<script type="text/plain" id="r-mesa-botellas" data-t="image/webp" data-d="1281x1920" data-u="medios/sitio/mesa-botellas.webp?v=f72750"></script>
-<script type="text/plain" id="r-mesa-celebration" data-t="image/webp" data-d="1920x1281" data-u="medios/sitio/mesa-celebration.webp?v=96b45b"></script>
-<script type="text/plain" id="r-mesa-latas" data-t="image/webp" data-d="1281x1920" data-u="medios/sitio/mesa-latas.webp?v=2365b7"></script>
-<script type="text/plain" id="r-mesa-todos" data-t="image/webp" data-d="1920x1281" data-u="medios/sitio/mesa-todos.webp?v=499d2c"></script>
 <script type="text/plain" id="r-acceso-lago" data-t="image/jpeg" data-d="2360x1281" data-u="medios/sitio/acceso-lago.jpg?v=d974db"></script>
 <script type="text/plain" id="r-menu-inicio" data-t="image/jpeg" data-d="1000x1500" data-u="medios/sitio/menu-inicio.jpg?v=e00244"></script>
 <script type="text/plain" id="r-menu-vinos" data-t="image/jpeg" data-d="1000x1296" data-u="medios/sitio/menu-vinos.jpg?v=efce81"></script>
@@ -716,7 +712,6 @@ const PRODUCTOS = [
 ];
 const RAIZ = '';
 const FILTROS = [['todos', 'Todos'], ['botellas', 'Botellas'], ['latas', 'Latas'], ['celebration', 'Celebration']];
-const MESA_FONDOS = { todos: 'mesa-todos', botellas: 'mesa-botellas', latas: 'mesa-latas', celebration: 'mesa-celebration' };
 /* Portada: qué vinos posan, a qué altura (fracción de la mora) y en qué pantallas */
 const PORTADA = [['mango', 'b-mango', .86, 'solo-pano'], ['celebration', 'b-celebration', .93], ['manzana', 'b-manzana', .88, 'solo-ancha'], ['durazno', 'b-durazno', .92], ['mora', 'b-mora', 1], ['lata', 'l-mora-light', .56], ['fresa', 'b-fresa', .95]];
 const FRISO = [['mora', 1], ['frambuesa', 0], ['fresa', 0], ['rose', 1], ['durazno', 1], ['mango', 0], ['blanco', 0], ['manzana', 1], ['celebration', 0]];
@@ -755,7 +750,7 @@ const tarjeta = p => `<article class="vino" id="v-${p.id}" data-id="${p.id}">
   <div class="dato"><h3><small>Anthony </small><span>${p.nombre}</span></h3><p class="cata">${p.descripcion}</p><p class="ficha">${formatos(p)}<span class="vol">${p.alcohol} % vol.</span></p><span class="accion" aria-hidden="true"><span>Ver vino</span>${flecha}</span></div>
   <a href="${p.ficha}" data-ficha="${p.id}" aria-label="Ver Anthony ${p.nombre}"></a>
 </article>`;
-const MESA = `<section class="doble" id="mesa" aria-labelledby="t3"><div class="escena">${['ancha', 'alta'].map(k => img('mesa-todos', 'Dos amigas conversan con copas de vino al caer la tarde').replace('<img', `<img class="${k}"`)).join('')}</div><div class="velo" aria-hidden="true"></div>
+const MESA = `<section class="doble" id="mesa" aria-labelledby="t3"><div class="escena">${['ancha', 'alta'].map(k => img('mesa-' + k, 'Dos amigas conversan con copas de vino al caer la tarde').replace('<img', `<img class="${k}"`)).join('')}</div><div class="velo" aria-hidden="true"></div>
   <div class="verso"><h2 id="t3"><span class="lin"><i>La mesa </i></span><span class="lin"><i>sigue puesta</i></span></h2><p class="lee">Se fue el sol, alguien cambió la música y la conversación encontró otro tema. A eso le llamamos dolce far niente.</p></div></section>`;
 const malla = $('#malla'), barra = $('#barra'); malla.innerHTML = PRODUCTOS.map(tarjeta).join('') + MESA;
 document.head.append(Object.assign(document.createElement('style'), { textContent: PRODUCTOS.map(p => `.vino[data-id=${p.id}]{--fondo:${p.color.fondo};--luz:${p.color.luz};--fuerte:${p.color.fuerte};--acento:${p.color.principal};color:${p.color.contraste}}`).join('') }));
@@ -800,24 +795,6 @@ function coloca(k) { // qué vinos se ven y con qué envase; las columnas las de
     c.classList.toggle('fila-entera', ancha.matches && k !== 'celebration' && i === ids.length - 1 && i % 3 === 0);
   });
   mesa.style.order = k === 'todos' ? 6 : 50;
-  const mf = MESA_FONDOS[k] || MESA_FONDOS.todos, uMesa = url(mf);
-  if (uMesa) {
-    const posMesa = (k === 'botellas' || k === 'latas') ? 'center' : 'center 25%';
-    mesa.querySelectorAll('.escena img').forEach(i => {
-      i.dataset.r = mf;
-      if (i.src !== uMesa) {
-        if (i.src && !quieto.matches) {
-          i.style.opacity = '0';
-          requestAnimationFrame(() => { i.src = uMesa; i.style.objectPosition = posMesa; requestAnimationFrame(() => { i.style.opacity = ''; }); });
-        } else {
-          i.src = uMesa;
-          i.style.objectPosition = posMesa;
-        }
-      } else {
-        i.style.objectPosition = posMesa;
-      }
-    });
-  }
 }
 const RENGLON = / (der|fila-entera|media)/g;
 const cima = () => Math.round(scrollY + malla.getBoundingClientRect().top - barra.offsetHeight);

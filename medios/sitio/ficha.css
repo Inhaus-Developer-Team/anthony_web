@@ -14,7 +14,7 @@
 @media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36*var(--v),34px);--cta:clamp(17px,1.2*var(--v),27px)}}
 /* Letra en escritorio: hasta 1728 px (portátil) crece con el ancho; desde ahí se queda en la medida de un portátil grande, y solo vuelve a crecer en monitores muy anchos */
 :root{--v:1vw}
-@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(9.6*var(--v),20svh)}.texto2 h2{max-width:6.5em}}
+@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(7.8*var(--v),12svh)}.texto2 h2{max-width:6.5em}}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a,button,label{touch-action:manipulation}
@@ -344,6 +344,9 @@ h1 span{padding:.09em .06em .05em 0;margin:-.09em 0 -.05em -.02em}
 .liquido{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover}
 .tinte .liquido{mix-blend-mode:multiply}
 .vino-d::after,.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 82% 24%,rgba(255,255,255,.16),transparent),linear-gradient(90deg,color-mix(in srgb,var(--vino) 62%,transparent),transparent 72%)}
+/* Fondo en video: se ancla abajo para que la fruta no caiga sobre el texto, y el velo es más ligero */
+.filmado{object-position:50% 100%}:is(.vino-d,.fondo-v):has(.filmado)::after{background:linear-gradient(90deg,color-mix(in srgb,var(--vino) 34%,transparent),transparent 66%)}
+@media (orientation:portrait){.filmado{object-position:20% 100%}}
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 /* Botella y lata, rectas y apoyadas con su sombra dentro del mismo vino, sin franja de mesa: --dh es el alto de la botella, --sb la línea de apoyo y --mas lo que se pinta por debajo de la pantalla */
 .heroe,#copa{--dh:min(79svh,49vw,1300px);--sb:clamp(54px,10svh,150px);--mas:0px}.cine .heroe{--mas:var(--barra)}

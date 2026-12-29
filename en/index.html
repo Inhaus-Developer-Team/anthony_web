@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2407806ee8">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='2407806ee8'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="677d32ccca">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='677d32ccca'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Anthony Vino Frizzante | Celebrate the everyday</title>
 <meta name="description" content="Dinner at home, a picnic or a toast. Discover the twelve flavors of Anthony, frizzante wine in bottles and cans, and find your favorite.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -29,13 +29,13 @@
   --lectura:"General Sans",Arial,sans-serif;
   --tinta:#1B1A34;--blanco:#FFFFFF;--lavanda:#AA95DB;--gris:#E6E6E6;--calido:#F8F6F2;
   --oro:#8A704C;--bruma:#A2B9C7;
-  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);--ease-ed:cubic-bezier(0.22,1,0.36,1);
+  --m:clamp(20px,5.8vw,64px);--cuerpo:clamp(17px,2.4vw,24px);--cta:clamp(16px,2vw,20px);--tramo:135svh;--abre:50svh;--quieta:104svh;--curva:cubic-bezier(.22,.7,.2,1);
   color-scheme:light;
 }
 @media (min-width:900px) and (orientation:landscape){:root{--m:6vw;--cuerpo:clamp(18px,1.36*var(--v),34px);--cta:clamp(17px,1.2*var(--v),27px)}}
 /* Letra en escritorio: hasta 1728 px (portátil) crece con el ancho; desde ahí se queda en la medida de un portátil grande, y solo vuelve a crecer en monitores muy anchos */
 :root{--v:1vw}
-@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(9.6*var(--v),20svh)}.texto2 h2{max-width:6.5em}}
+@media (min-width:1729px) and (orientation:landscape){:root{--v:max(16px,.66vw)}.ultima.ultima{--tt:min(7.8*var(--v),12svh)}.texto2 h2{max-width:6.5em}}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 a,button,label{touch-action:manipulation}
@@ -63,8 +63,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .frase,.lema,#menu li a,h1,h2,h3{font-variant-ligatures:none!important}
 /* Enlace de texto: línea fina y flecha de trazo */
 .accion{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500;font-size:var(--cta);text-decoration:none;cursor:pointer}
-.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size 260ms var(--ease-ed),color 260ms var(--ease-ed)}
-.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform 380ms var(--ease-ed),opacity 260ms var(--ease-ed)}
+.accion span{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--curva)}
+.accion svg{width:20px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .4s var(--curva)}
 .accion svg.baja{width:12px;height:20px}
 @media (hover:hover) and (pointer:fine){.accion:hover span,a:hover .accion span{animation:traza .7s var(--curva)}.accion:hover svg,a:hover .accion svg{animation:pasa .6s var(--curva)}.accion:hover svg.baja{animation-name:cae}}
 
@@ -73,7 +73,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 @keyframes cae{45%{transform:translateY(14px);opacity:0}46%{transform:translateY(-12px);opacity:0}}
 
 /* Respuesta al dedo: inmediata al apoyar, suave al soltar */
-.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:color 260ms var(--ease-ed),background-color 280ms var(--ease-ed),border-color 260ms var(--ease-ed),opacity 260ms var(--ease-ed),transform 380ms var(--ease-ed)}
+.accion,.ir button span,.idiomas button,.abre,.cierra,#pausa{transition:opacity .16s ease-out,transform .16s cubic-bezier(.23,1,.32,1)}
 .accion:active,a:active .accion{transform:scale(.97)}
 .accion:active span,a:active .accion span{background-size:62% 1px;transition-duration:.12s}
 .accion:active svg,a:active .accion svg{transform:translateX(7px);transition-duration:.12s}
@@ -189,7 +189,7 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 /* 01.03 Momentos */
 #momentos{position:relative;z-index:1;overflow-x:clip}
 #hojas{pointer-events:none}
-#momentos .cols{background:var(--calido);transition:background-color 480ms var(--ease-ed)}
+#momentos .cols{background:var(--calido);transition:background-color .6s linear}
 /* Sol de media tarde sobre el muro: la misma luz de la escena de Italia, en el tono de la mora */
 .sol{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
 .sol i{position:absolute;inset:-12% -30% -12% -6%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent 0 7%,#e9e0f7 9% 37%,transparent 39% 43%,#e9e0f7 45% 76%,transparent 78%)}
@@ -212,12 +212,12 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 /* Selector editorial: una línea fina y un trazo que se desliza sobre ella */
 .ir{display:none;position:relative;gap:clamp(24px,2.6vw,52px);border-bottom:1px solid rgba(27,26,52,.24)}
 .ir button{position:relative;min-height:52px;min-width:44px;font:400 clamp(20px,1.65*var(--v),30px)/1 var(--titulares);font-variant-ligatures:none;color:var(--tinta)}
-.ir button span{opacity:.62;transition:color 260ms var(--ease-ed),opacity 260ms var(--ease-ed),transform 260ms var(--ease-ed)!important}.ir [aria-current] span{opacity:1}
+.ir button span{opacity:.62;transition:opacity .25s ease-out,transform .16s ease-out!important}.ir [aria-current] span{opacity:1}
 @media (hover:hover) and (pointer:fine){.ir button:hover span{opacity:1}}
 .ir .raya{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--acento)}
 #momentos[data-activo=sobremesa],[data-m=sobremesa]{--acento:#7A62B5}#momentos[data-activo=picnic] .ir,[data-m=picnic]{--acento:#C22F47}#momentos[data-activo=brindis] .ir,[data-m=brindis]{--acento:var(--oro)}
 .cuadro{position:relative;height:min(118vw,86svh);overflow:hidden;background:#F1EDF7}[data-m=picnic] .cuadro{background:#FAEBE6}[data-m=brindis] .cuadro{background:#E6EDF1}
-.cuadro .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.cuadro .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
 .pie{position:absolute;left:50%;top:0;height:80%;width:100%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:4.5%}
 .pie>span{position:relative;height:var(--h);flex:none}
 /* Contacto: un núcleo oscuro justo bajo la base y una sombra larga que cae hacia el lado contrario a la luz */
@@ -227,37 +227,36 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 .pie img{height:100%;width:auto;max-width:none;object-fit:contain;position:relative;z-index:1}
 .h-mora{--h:85%}.h-mora{--tono:96,14,42}.h-lata{--h:71%}.h-mini{--h:52.5%}.h-celebration{--h:82.5%}
 
-/* 01.04 Cierre: la sobremesa continúa. Una sola fotografía, el titular dentro de ella y dos caminos al pie */
+/* 01.04 Cierre: la sobremesa continúa. Una sola fotografía, nítida y con el borde limpio, junto al azul liso de la marca: sin degradados ni fondos añadidos */
 #cierre{position:relative}
-.ultima{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(236px,72vw,760px);padding:82px var(--m) calc(var(--bajo,0px) + 28px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:var(--blanco)}
-.encuadre,.encuadre>div{position:absolute;inset:0}.encuadre{z-index:-3;bottom:4px;overflow:hidden}#t4{position:relative;z-index:-1}.rutas{position:relative;z-index:2}
-.encuadre>div{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
-.encuadre img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none} /* tamaño y altura los pone colocaCierre(): las tres botellas, enteras, entre el titular y los caminos */
-.encuadre .ancha{display:none}
-/* De atrás hacia delante: fotografía, sombra del titular, titular, sombra de los caminos, caminos */
-.ultima::before{content:"";position:absolute;inset:0;pointer-events:none}.ultima::before{z-index:-2;background:linear-gradient(180deg,rgba(18,22,22,.6),rgba(18,22,22,.52) calc(82px + var(--tt)*1.5),transparent calc(82px + var(--tt)*2.9))}
-.rutas::before{content:"";position:absolute;z-index:-1;inset:-74px calc(-1*var(--m)) -400px;background:linear-gradient(180deg,transparent,rgba(27,26,52,.5) 52px,rgba(27,26,52,.9) 92px,var(--tinta) 170px);pointer-events:none}
-.ultima{box-shadow:0 3px 0 var(--tinta)}.ultima{--tt:clamp(44px,min(15vw,11svh),150px)}#t4{font-size:var(--tt);line-height:.96}
+.ultima{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;--alto:88px;--fh:90vw;--ft:calc(var(--alto) + var(--tt)*1.92 + 30px);padding:var(--alto) var(--m) calc(var(--bajo,0px) + 28px + env(safe-area-inset-bottom,0px));background:var(--tinta);color:var(--blanco)}
+.encuadre{position:absolute;z-index:-2;top:var(--ft);left:0;right:0;height:var(--fh);overflow:hidden}.lienzo,.lienzo>div{position:absolute;inset:0}
+.lienzo>div{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.encuadre img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:63% 42%}.encuadre .toda{display:none}
+#t4{min-height:calc(var(--ft) - var(--alto) + var(--fh))}.ruta:first-child{margin-top:10px}
+@media (orientation:portrait){.ruta:first-child .hilo{display:none}} /* ahí la línea es el borde de la foto */
+@media (min-width:700px) and (orientation:portrait){.ruta .hilo{display:none}}
+.ultima{box-shadow:0 3px 0 var(--tinta)}.ultima{--tt:clamp(40px,13.4vw,150px)}#t4{font-size:var(--tt);line-height:.96}
 .rutas{display:grid}
 .ruta{position:relative;display:block;text-decoration:none;padding:18px 0 6px}
 .ruta .hilo{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.5);transform-origin:0 0}
 .ruta h3{font-size:clamp(26px,8.2*var(--v),56px)}
 .ruta .lee{margin:8px 0 2px}
 .ruta:focus-visible{outline-offset:6px}
-@media (min-width:700px),(orientation:landscape){.rutas{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,112px)}.ruta{padding-top:clamp(18px,2.2svh,30px)}}
-@media (min-width:700px) and (orientation:portrait){.ultima{--tt:min(12.4vw,12svh)}.ruta h3{font-size:clamp(29px,3.95*var(--v),48px)}}
+@media (min-width:700px) and (orientation:portrait){.rutas{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,112px)}.ruta{padding-top:clamp(22px,3.2svh,44px)}}
+@media (min-width:700px) and (orientation:portrait){.ultima{--tt:11.4vw;--fh:min(66.6vw,58svh)}.encuadre .cerca{display:none}.encuadre .toda{display:block}.ruta:first-child{margin-top:0}.ruta h3{font-size:clamp(29px,3.95*var(--v),48px)}}
 @media (orientation:landscape){
-  .encuadre .alta{display:none}.encuadre .ancha{display:block}
-  .ultima{gap:clamp(40px,8svh,120px);padding-top:clamp(76px,9svh,110px);padding-bottom:clamp(20px,4.2svh,48px)}
-  .ultima::before{background:linear-gradient(90deg,rgba(16,24,22,.58),rgba(16,24,22,.5) 40%,rgba(16,24,22,.32) 52%,transparent 66%)}
-  .ultima{--tt:calc((55vw - var(--m))/5.5)}
-  #t4{margin-top:max(0px,calc(34svh - 1.45*var(--tt) - clamp(76px,9svh,110px)))}
-  .ruta h3{font-size:clamp(32px,min(3.2*var(--v),6svh),80px)}
+  /* En horizontal, dos mitades: titular y caminos sobre azul liso; la foto, a todo el alto, a la derecha */
+  .ultima{--fw:max(43vw,72svh)}.encuadre img{object-position:75% 42%}.encuadre{left:auto;top:0;width:var(--fw);height:auto;bottom:0}.ruta:first-child{margin-top:0}
+  .ultima{justify-content:space-between;gap:clamp(40px,9svh,130px);padding-top:clamp(88px,13.6svh,190px);padding-bottom:clamp(20px,4.2svh,48px)}
+  #t4{min-height:0}.rutas{width:calc(100vw - var(--fw) - var(--m) - clamp(28px,4.4vw,110px))}.ruta{padding-top:clamp(16px,2.7svh,36px)}.ruta+.ruta{margin-top:clamp(8px,1.6svh,24px)}
+  .ultima{--tt:min((42.5vw - var(--m))/5.5,11.4svh)}
+  .ruta h3{font-size:clamp(26px,min(2.6*var(--v),4.5svh),66px)}
 }
 @media (hover:hover) and (pointer:fine){ /* el encuadre se inclina apenas hacia el camino señalado */
-  .ultima:has(.ruta:first-child:hover) .encuadre>div{transform:scale(1.035) translateX(1.1%)}
-  .ultima:has(.ruta:last-child:hover) .encuadre>div{transform:scale(1.035) translateX(-1.1%)}
-  .ruta h3,.ruta .lee{transition:opacity 260ms var(--ease-ed)}.rutas:hover .ruta:not(:hover) :is(h3,.lee){opacity:.72}
+  .ultima:has(.ruta:first-child:hover) .lienzo>div{transform:scale(1.035) translateX(1.1%)}
+  .ultima:has(.ruta:last-child:hover) .lienzo>div{transform:scale(1.035) translateX(-1.1%)}
+  .ruta h3,.ruta .lee{transition:opacity .35s}.rutas:hover .ruta:not(:hover) :is(h3,.lee){opacity:.72}
 }
 
 /* 01.05 Pie: el cierre se levanta y lo descubre */
@@ -296,7 +295,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 /* Primer plano desenfocado */
 .primer{position:absolute;pointer-events:none;width:46%;height:auto;max-width:none;right:-16%;bottom:-9%;opacity:.95}
-.primer[data-m=picnic]{right:auto;left:-14%;bottom:-4%}.primer[data-m=brindis]{display:none;width:62%;right:-24%;bottom:-14%}
+.primer[data-m=picnic]{right:auto;left:-14%;bottom:-4%}.primer[data-m=brindis]{width:62%;right:-24%;bottom:-14%}
 .pal{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .05em .1em 0;margin:-.12em -.05em -.1em 0}.pal>i{display:inline-block;font-style:normal}
 
 /* Composición de «¿Qué plan tienes hoy?»: horizontal y vertical */
@@ -368,7 +367,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
   .cols .columna{grid-area:1/1;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:4svh 2vw 0 var(--m);z-index:3}
   .escenario{display:block;grid-area:1/2;position:sticky;top:0;height:100svh;z-index:2}
   .escenario .cuadro{height:100%;isolation:isolate}
-  .escenario .fondo{height:108%;top:-4%;object-position:center}
+  .escenario .fondo{height:108%;top:-4%;object-position:50% 77%}
   .actores{position:absolute;inset:0;clip-path:inset(-300% 0 0 0)}
   .actores .pie{left:0;transform:none;height:84%}
   .ir{display:flex;margin-bottom:clamp(26px,5svh,56px)}
@@ -426,7 +425,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 .movil .escenario{z-index:2}
 .movil .escenario .cuadro,.movil .actores{height:calc(100svh - var(--panel,300px))}
 .movil .escenario .cuadro{isolation:isolate}
-.movil .escenario .fondo{height:112%;top:-6%;object-position:center}
+.movil .escenario .fondo{height:112%;top:-6%;object-position:50% 84%}
 .movil .actores{position:absolute;inset:0 0 auto;clip-path:inset(-300% 0 0 0)}
 /* Al volver a subir aparece la cabecera: el producto se retira un paso para no quedar debajo */
 .movil #actores{transform-origin:50% 92%;transition:transform .45s var(--curva)}
@@ -492,12 +491,12 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 /* Teléfono en horizontal: texto y producto lado a lado, alternando el lado */
 @media (orientation:landscape) and (max-height:559px){
-  h2{font-size:56px}#momentos .intro h2{font-size:58px}#t4{font-size:58px}h3{font-size:38px}
+  h2{font-size:56px}#momentos .intro h2{font-size:58px}h3{font-size:38px}
   #origen,.momento{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0}
   #origen>.texto2,.momento .texto{padding:24px var(--m)}
   .ventana,.momento .cuadro{height:100svh}
   .momento:nth-child(even) .texto{order:-1}.momento:nth-child(odd) .texto{order:0}
-    .ultima{padding-top:84px;gap:96px}
+    .ultima{--fw:51.5vw;padding-top:84px;gap:44px}
   .momento .pie{height:90%}.momento .h-mora{--h:94%}.momento .h-lata{--h:78%}.momento .h-celebration{--h:93%}.momento .h-mini{--h:59%}
   .ventana .rotulo{font-size:17cqw;right:auto;left:4cqw}.ventana .objeto{left:76%}
 }
@@ -651,7 +650,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 
 <section id="cierre" class="scene" aria-labelledby="t4">
   <div class="ultima" id="ultima">
-    <div class="encuadre" aria-hidden="true"><div><img class="ancha" data-r="cierre-ancha" alt=""><img class="alta" data-r="cierre-mesa" alt=""></div></div>
+    <div class="encuadre" aria-hidden="true"><div class="lienzo"><div><img class="cerca" data-r="cierre-terraza" alt=""><img class="toda" data-r="cierre-terraza-toda" alt=""></div></div></div>
     <h2 id="t4"><span class="lin"><i>Celebrate </i></span><span class="lin"><i>the everyday</i></span></h2>
     <div class="rutas">
       <a href="our-wines.html#coleccion" class="ruta" data-destino="coleccion"><i class="hilo"></i><h3>Discover your flavor</h3><p class="lee">Do you love red berries or prefer tropical notes? Browse the collection and pick your favorite.</p><span class="accion"><span>Explore wines</span><svg aria-hidden="true"><use href="#f"/></svg></span></a>
@@ -742,10 +741,12 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 <script type="text/plain" id="r-cierre-ancha-recorte" data-t="image/webp" data-d="1920x1080" data-u="../medios/sitio/cierre-ancha-recorte.webp?v=9ce5af"></script>
 <script type="text/plain" id="r-cierre-ancha" data-t="image/jpeg" data-u="../medios/sitio/cierre-ancha.jpg?v=81109d"></script>
 <script type="text/plain" id="r-cierre-mesa-recorte" data-t="image/webp" data-d="1080x1920" data-u="../medios/sitio/cierre-mesa-recorte.webp?v=70dfb9"></script>
-<script type="text/plain" id="r-cierre-mesa" data-t="image/jpeg" data-u="../medios/sitio/cierre-mesa.jpg?v=b0ec95"></script>
-<script type="text/plain" id="r-escena-brindis" data-t="image/jpeg" data-u="../medios/sitio/escena-brindis.jpg?v=2cd9d7"></script>
-<script type="text/plain" id="r-escena-picnic" data-t="image/jpeg" data-u="../medios/sitio/escena-picnic.jpg?v=477482"></script>
-<script type="text/plain" id="r-escena-sobremesa" data-t="image/jpeg" data-u="../medios/sitio/escena-sobremesa.jpg?v=db2dc0"></script>
+<script type="text/plain" id="r-cierre-mesa" data-t="image/jpeg" data-u="../medios/sitio/cierre-mesa.jpg?v=8c1e74"></script>
+<script type="text/plain" id="r-cierre-terraza-toda" data-t="image/jpeg" data-u="../medios/sitio/cierre-terraza-toda.jpg?v=dbc9a2"></script>
+<script type="text/plain" id="r-cierre-terraza" data-t="image/jpeg" data-u="../medios/sitio/cierre-terraza.jpg?v=3c76d5"></script>
+<script type="text/plain" id="r-escena-brindis" data-t="image/jpeg" data-u="../medios/sitio/escena-brindis.jpg?v=1893d3"></script>
+<script type="text/plain" id="r-escena-picnic" data-t="image/jpeg" data-u="../medios/sitio/escena-picnic.jpg?v=77d1b1"></script>
+<script type="text/plain" id="r-escena-sobremesa" data-t="image/jpeg" data-u="../medios/sitio/escena-sobremesa.jpg?v=c4debf"></script>
 <script type="text/plain" id="r-fresa-lata" data-t="image/webp" data-d="324x900" data-u="../medios/sitio/fresa-lata.webp?v=c61391"></script>
 <script type="text/plain" id="r-menu-contacto" data-t="image/jpeg" data-u="../medios/sitio/menu-contacto.jpg?v=59ddba"></script>
 <script type="text/plain" id="r-menu-inicio" data-t="image/jpeg" data-u="../medios/sitio/menu-inicio.jpg?v=e00244"></script>
@@ -755,7 +756,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 <script type="text/plain" id="r-portada-respaldo" data-t="image/jpeg" data-u="../medios/sitio/portada-respaldo.jpg?v=81fe95"></script>
 <script type="text/plain" id="r-primer-brindis" data-t="image/webp" data-d="700x512" data-u="../medios/sitio/primer-brindis.webp?v=193e00"></script>
 <script type="text/plain" id="r-primer-picnic" data-t="image/webp" data-d="600x667" data-u="../medios/sitio/primer-picnic.webp?v=ae94db"></script>
-<script type="text/plain" id="r-primer-sobremesa" data-t="image/webp" data-d="600x480" data-u="../medios/sitio/primer-sobremesa.webp?v=118bd7"></script>
+<script type="text/plain" id="r-primer-sobremesa" data-t="image/webp" data-d="600x480" data-u="../medios/sitio/primer-sobremesa.webp?v=1fcd34"></script>
 <script type="text/plain" id="r-respaldo-horizontal" data-t="image/jpeg" data-u="../medios/sitio/respaldo-horizontal.jpg?v=23e9a1"></script>
 <script type="text/plain" id="r-rose-botella" data-t="image/webp" data-d="427x1400" data-u="../medios/sitio/rose-botella.webp?v=65ff4c"></script>
 <script type="text/plain" id="r-vinas-h" data-t="image/jpeg" data-u="../medios/sitio/vinas-h.jpg?v=2c12ad"></script>
@@ -804,8 +805,7 @@ const CAMPOS = [
   ['celebration-mini', 'Celebration mini', /celebration.*(mini|187)|mini.*celebration/],
   ['celebration-botella', 'Celebration botella', /celebration/],
   ['escena-brindis', 'Escena de brindis', /brindis/],
-  ['cierre-ancha', 'Cierre horizontal', /cierre.*(horizontal|ancha)|mesa.*horizontal/],
-  ['cierre-mesa', 'Cierre vertical', /cierre|mesa/]
+  ['cierre-terraza', 'Cierre', /cierre|terraza/], ['cierre-terraza-toda', 'Cierre, foto completa', /cierre-toda/]
 ];
 
 /* ───────── Recursos ───────── */
@@ -1165,7 +1165,7 @@ function guionCierre(x) {
   gsap.set(u, { clipPath: `polygon(${n + 2}% 0%,${n + 2}% 0%,${n - 2}% 101%,${n - 2}% 101%)` });
   const tl = gsap.timeline({ paused: true })
     .to(u, { clipPath: 'polygon(-20% 0%,122% 0%,118% 101%,-24% 101%)', duration: 1.25, ease: 'power3.inOut' }, 0)
-    .fromTo('.encuadre', { scale: 1.16, transformOrigin: '64% 40%' }, { scale: 1, duration: 2.1, ease: 'power3.out' }, 0)
+    .fromTo('.lienzo', { scale: 1.16, transformOrigin: '64% 40%' }, { scale: 1, duration: 2.1, ease: 'power3.out' }, 0)
     .fromTo('#t4 .lin>i', { yPercent: 116 }, { yPercent: 0, duration: 1.05, stagger: .1, ease: 'power4.out' }, .62)
     .fromTo('.ruta .hilo', { scaleX: 0 }, { scaleX: 1, duration: .9, stagger: .14, ease: 'power3.inOut' }, .8)
     .fromTo('.ruta>:not(.hilo)', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .7, stagger: .07, ease: 'power3.out' }, .95);
@@ -1281,16 +1281,7 @@ function elige(gira) { // se decide por ancho, orientación y preferencias; nunc
   if (modo === 'movil') guion = gsap.context(guionMovil); else if (modo === 'amplio') guion = gsap.context(guionAmplio); else if (modo === 'flujo') guion = gsap.context(() => { guionFlujo(); barrido(); });
   mideCierre(); if (guion) ScrollTrigger.refresh(); pide(); if (gira) { vuelve(); ScrollTrigger.update(); }
 }
-/* Cierre: la foto se coloca para que las tres botellas se vean enteras por encima de los caminos. Medidas en píxeles de la foto original: TAPA y BASE, lo más alto y lo más bajo de las botellas; FRESA, el borde izquierdo de la primera */
-function colocaCierre() {
-  const u = $('#ultima'), t = $('#t4'), W = u.offsetWidth, base = $('.rutas').offsetTop - 30, ancha = innerWidth > innerHeight, FOTO = 1281, TAPA = 552, BASE = 1378, FRESA = 300;
-  const tit = Math.max(...$$('#t4 .lin>i').map(i => { const r = document.createRange(); r.selectNodeContents(i); return r.getBoundingClientRect().width; })) + t.offsetLeft;
-  const e = ancha ? Math.max(W / 3290, base / BASE, Math.min((base - Math.max(56, u.offsetHeight * .1)) / (BASE - TAPA), (W * .97 - tit) / (FOTO - FRESA))) : Math.max(W / FOTO, Math.min((base - t.offsetTop - t.offsetHeight - 14) / (BASE - TAPA), W / (FOTO - FRESA + 40)));
-  const pone = (s, x0, y0, y1) => Object.assign($(s).style, { width: (FOTO - x0) * e + 'px', height: (y1 - y0) * e + 'px', top: base - (BASE - y0) * e + 'px' });
-  pone('.encuadre .ancha', -2020, 0, 1700); pone('.encuadre .alta', 0, -200, 1920);
-}
-document.fonts?.ready.then(colocaCierre); addEventListener('resize', () => requestAnimationFrame(colocaCierre));
-function mideCierre() { colocaCierre(); raiz.style.setProperty('--hi', $('.tablado').offsetHeight + 'px'); const u = $('#ultima'); raiz.style.setProperty('--hu', enEscena() ? u.offsetHeight + 'px' : '0px'); }
+function mideCierre() { raiz.style.setProperty('--hi', $('.tablado').offsetHeight + 'px'); const u = $('#ultima'); raiz.style.setProperty('--hu', enEscena() ? u.offsetHeight + 'px' : '0px'); }
 elige();
 const esperado = () => amplio.matches ? 'amplio' : quieto.matches ? 'quieto' : apto.matches ? 'movil' : 'flujo';
 const reelige = gsap.delayedCall(.2, () => { if (innerWidth !== ancho || modo !== esperado()) elige(true); }).pause();
