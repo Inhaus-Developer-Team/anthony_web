@@ -345,6 +345,15 @@ h1 span{padding:.09em .06em .05em 0;margin:-.09em 0 -.05em -.02em}
 .tinte .liquido{mix-blend-mode:multiply}
 .vino-d::after,.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 82% 24%,rgba(255,255,255,.16),transparent),linear-gradient(90deg,color-mix(in srgb,var(--vino) 62%,transparent),transparent 72%)}
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+/* Botella y lata, rectas y apoyadas en una mesa dentro del mismo vino: --dh es el alto de la botella, --sb la línea de apoyo y --mas lo que se pinta por debajo de la pantalla */
+.heroe,#copa{--dh:min(79svh,49vw,1300px);--sb:clamp(54px,10svh,150px);--mas:0px}.cine .heroe{--mas:var(--barra)}
+.duo{position:absolute;z-index:4;left:81.5%;bottom:calc(var(--sb) + var(--mas));height:var(--dh);transform:translateX(-50%);display:flex;align-items:flex-end;gap:calc(.05*var(--dh));pointer-events:none}
+.duo .dz{position:relative;left:auto;flex:none;height:calc(var(--dh)*var(--h));transform-origin:50% 100%}
+.duo .dz::before{left:-3%;right:-5%;bottom:-1%;height:max(3%,10px);background:radial-gradient(closest-side,rgba(0,0,0,.78),rgba(0,0,0,.4) 55%,transparent)}
+.duo .dz::after{left:-10%;right:-72%;bottom:-3%;height:max(7.5%,20px);background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.16) 58%,transparent)}
+.suelo{position:absolute;left:0;right:0;bottom:0;height:calc(var(--sb) + var(--mas) + .04*var(--dh));background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border-top:1px solid rgba(255,255,255,.16)}
+.heroe>.duo,.cine .duo.quieto,.cine .duo-ve .puesto{visibility:hidden}.cine .duo-ve>.duo{visibility:visible}
+html:not(.cine) .duo:not(.quieto){display:none}
 #copa{position:relative;z-index:3;color:var(--sobre)}
 .nota{position:relative}
 #copa h2{font-size:clamp(34px,min(3.4*var(--v),6.4svh),84px)}
@@ -353,6 +362,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .cata u{text-decoration:none;opacity:var(--o,1)}
 html:not(.cine) #copa .nota{padding:clamp(88px,17svh,190px) var(--m) clamp(64px,12svh,140px);display:grid;gap:clamp(16px,3svh,34px)}
 html:not(.cine) .vino-d{display:none}
+@media (orientation:landscape){html:not(.cine) #copa .nota{width:64vw;min-height:100svh;align-content:center}}
+@media (orientation:portrait){html:not(.cine) #copa{padding-bottom:calc(var(--dh) + var(--sb))}html:not(.cine) #copa .nota{padding-bottom:36px}}
 .cine .fondo-v{display:none}
 /* La portada se queda fija mientras se recorren las presentaciones y se abre el vino. --hh es su alto (si no cabe entera, se fija por abajo); --barra, lo que ocupa la barra del navegador móvil */
 .cine{--barra:calc(100lvh - 100svh)}
@@ -362,12 +373,13 @@ html:not(.cine) .vino-d{display:none}
 .cine .acto{z-index:5}
 .cine .reposo{position:relative;z-index:4;margin-top:calc(-100lvh - var(--vac,0)*1svh);background:var(--calido)}.cine .reposo::after{content:"";display:block;height:calc(var(--vac,0)*1svh)}
 .cine .reposo #servir{position:sticky;top:0}
-.heroe.vacia{background:none;pointer-events:none}.vacia>:not(.vino-d,.tomas),.vacia .mando{visibility:hidden}
-@media (orientation:portrait){.vacia .producto{visibility:hidden}
+.heroe.vacia{background:none;pointer-events:none}.vacia>:not(.vino-d,.tomas,.duo),.vacia .mando{visibility:hidden}
+@media (orientation:portrait){
+  .heroe,#copa{--dh:var(--dv,min(38svh,140vw));--sb:7.5svh}.cine .heroe{--mas:100px}.cine .heroe>.duo{bottom:var(--sb)}.duo{left:50%}
   /* Safari deja ver una franja por debajo de 100lvh: la portada fijada se pinta 100 px más allá */
   .cine .heroe{overflow:visible;clip-path:inset(0 0 -100px 0)}.cine :is(.pared,.vino-d){bottom:-100px}.cine .pared{--mesa:calc(100% - var(--arriba) - var(--tit) - .965*var(--alt))}}
 @media (orientation:landscape){.cine .heroe{padding-bottom:calc(clamp(20px,3.4svh,56px) + var(--barra))}.cine .puesto{bottom:calc(var(--piso) + var(--barra))}.cine .pared{--mesa:calc(var(--piso) + .035*var(--alt) + var(--barra))}.cine .mando{bottom:calc(clamp(8px,2svh,30px) + var(--barra))}}
-.cine .nota{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4svh,46px);padding:84px 0 40px var(--m);width:67vw;visibility:hidden}
+.cine .nota{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4svh,46px);padding:84px 0 40px var(--m);width:65vw;visibility:hidden}
 
 /* 03.04 Notas de cata y recomendación del catálogo, el sello al cierre y un plano detalle del envase que sale del encuadre */
 #servir{position:relative;z-index:4;display:grid;grid-template-columns:46vw;min-height:min(100svh,64vw);padding:clamp(64px,11svh,150px) 0 clamp(56px,9svh,130px) var(--m);background:var(--calido);overflow:hidden;isolation:isolate}
@@ -440,7 +452,7 @@ footer{position:relative;z-index:4}
 
 @media (orientation:portrait){
   .heroe{min-height:0;grid-template:52px var(--tit) calc(var(--alt) + 8px) auto auto/minmax(0,1fr);padding:calc(72px + env(safe-area-inset-top,0px)) 0 calc(26px + var(--barra,0px))}
-  .cine .producto{z-index:2}.cine .nota{width:auto;padding:84px var(--m) 40px}
+  .cine .producto{z-index:2}.cine .nota{width:auto;padding:max(84px,10svh) var(--m) 0;justify-content:flex-start}
   .heroe>:is(.ruta-m,h1,.dato-h){width:auto;margin:0 var(--m)}
   .ruta-m ol{font-size:16px}.ruta-m [aria-current] span{display:none}
   .heroe h1{grid-row:2;--t:inherit;--ch:inherit}
@@ -508,3 +520,6 @@ html:not(.llega) .entra .envase{animation:posa .95s .25s var(--sale) both}
 /* Teléfonos pequeños en horizontal */
 @media (orientation:landscape) and (max-width:699px){.ruta-m [aria-current] span,.mando span{display:none}.mando{right:0}.cabeza-o{grid-template-columns:minmax(0,1fr);gap:10px}.cabeza-o .lee{max-width:27em}.texto-o{--h3:25px;padding-left:14px;padding-right:10px}.ficha-o{font-size:14px}}
 @media (min-width:1729px) and (orientation:landscape){.heroe h1{--t:min(44*var(--v)/var(--em),12.8*var(--v),(25svh - var(--lin)*1.5svh)/(.36 + .64*var(--lin)))}}
+
+/* Teléfonos bajos: el texto de la copa se compacta y deja sitio a los envases */
+@media (orientation:portrait) and (max-height:640px){.cine .nota{padding-top:44px;gap:10px}.cata{font-size:clamp(21px,7.2vw,25px)}#copa h2{font-size:25px}}
