@@ -48,7 +48,7 @@ previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: r
 $$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
   const aqui = document.documentElement.lang;
   g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
-  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (l && l !== aqui) location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l || l === aqui) return; try { if (!acceso.hidden && !$('#restringido').hidden) sessionStorage.setItem('anthony-restringido', '1'); } catch {} location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 { const zona = [...cab.querySelectorAll('.logo,.idiomas,.abre')], rg = document.createRange(); let id = 0; // con la cabecera transparente, busca si algún texto de la página queda debajo del logo o de los botones
   const cruce = () => { id = 0; if (cab.matches('.claro,.sube')) return cab.classList.remove('cruza'); const h = cab.offsetHeight, z = zona.map(e => e.getBoundingClientRect());
@@ -261,6 +261,6 @@ mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:land
 /* ───────── Arranque ───────── */
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
 addEventListener('load', () => $$('#producto img,.duo img').forEach(i => i.loading = 'eager')); // las demás presentaciones, listas antes de que el scroll las pida
-if (recuerda()) entra(false); else pregunta();
+if (recuerda()) entra(false); else { pregunta(); try { if (sessionStorage.getItem('anthony-restringido')) { sessionStorage.removeItem('anthony-restringido'); vista(true); } } catch {} } // al cambiar de idioma en «Acceso restringido» se conserva esa pantalla
 mueve();
 }

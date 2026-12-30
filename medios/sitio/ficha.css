@@ -161,6 +161,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 #acceso::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,26,52,.35),var(--tinta) 46%)}
 #acceso .panel{position:relative;z-index:2;align-self:end;padding:32px var(--m) 40px;outline:none}
 #acceso .logo{width:clamp(150px,15vw,220px);margin-bottom:clamp(28px,5svh,56px)}
+#acceso .idiomas{position:absolute;z-index:3;top:calc(22px + env(safe-area-inset-top,0px));right:var(--m)}
 #acceso h2{font-size:clamp(40px,5*var(--v),72px)}
 #acceso .lee{margin:18px 0 20px}
 #acceso .panel div{display:grid;justify-items:start;gap:6px}
@@ -223,7 +224,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 /* Ultrawide: cabecera, selector, idioma y pie crecen con la pantalla */
 @media (min-width:3000px) and (orientation:landscape){
   header{height:124px}header .logo{width:clamp(200px,8.6vw,320px)}
-  .util,footer .idiomas{zoom:1.45}
+  .util,footer .idiomas,#acceso .idiomas{zoom:1.45}
   .ir button{font-size:clamp(30px,1.5*var(--v),54px);min-height:72px}
   #pausa{font-size:20px}
   footer .logo{width:min(17vw,620px)}footer .lema{font-size:min(1.9*var(--v),70px)}footer .base{font-size:clamp(18px,.75*var(--v),26px)}

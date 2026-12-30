@@ -487,7 +487,7 @@ previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: r
 $$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
   const aqui = document.documentElement.lang;
   g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
-  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (l && l !== aqui) location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l || l === aqui) return; try { if (!acceso.hidden && !$('#restringido').hidden) sessionStorage.setItem('anthony-restringido', '1'); } catch {} location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 { const zona = [...cab.querySelectorAll('.logo,.idiomas,.abre')], rg = document.createRange(); let id = 0; // con la cabecera transparente, busca si algún texto de la página queda debajo del logo o de los botones
   const cruce = () => { id = 0; if (cab.matches('.claro,.sube')) return cab.classList.remove('cruza'); const h = cab.offsetHeight, z = zona.map(e => e.getBoundingClientRect());
@@ -603,7 +603,7 @@ if (filtro === 'todos') { vuelo?.cancela(); vuelo?.inicia(); }
 const aSitio = conRegreso || (llegada === 'back_forward' && guarda(REG));
 if (!vuelve && !conRegreso && (location.hash === '#coleccion' || valido(location.hash.slice(1)))) scrollTo({ top: $('#coleccion').offsetTop, behavior: 'instant' });
 document.fonts?.ready.then(() => { marca(); refresca(); });
-if (recuerda()) entra(false); else pregunta();
+if (recuerda()) entra(false); else { pregunta(); try { if (sessionStorage.getItem('anthony-restringido')) { sessionStorage.removeItem('anthony-restringido'); vista(true); } } catch {} } // al cambiar de idioma en «Acceso restringido» se conserva esa pantalla
 mueve(); if (aSitio && recuerda() && regresa()) { // el ancla de la dirección se retira para que el navegador no mueva la página después
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch {}
   let mio = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => mio = false, { once: true, passive: true }));
