@@ -84,7 +84,7 @@ class Pagina:
         l=s.l;en=l=="en";j=j.replace("750\\u00a0ml","750 ml")
         # entre comillas, una sola palabra en minúscula suele ser un identificador ('sobremesa', 'vinos'): solo se traduce dentro de un título
         j=TODAS.sub(lambda m:m[0] if m[1]!=">" and re.fullmatch(r"\w+",m[2]) and m[2].islower() else m[1]+TEXTOS[l][m[2]]+m[3]+m[4],j)
-        j=j.replace("'sobremesa'], texto:","'"+TEXTOS[l]["sobremesa"]+"'], texto:")
+        j=j.replace("'más'], texto:","'"+TEXTOS[l]["más"]+"'], texto:")
         j=re.sub(r"(')((?:Botella|Lata) de Anthony [^'$]+|Anthony [^'$]+ de [\d,]+ ml)(')",lambda m:m[1]+s.t(m[2])+m[3],j)
         for a,b in JS[l]: j=j.replace(a,b)
         return j.replace("750 ml.'","750\\u00a0ml.'")

@@ -9,14 +9,15 @@ r["logo-blanco"]=[T[".svg"],b(L+"Anthony_LogotipoPositivo.svg")];r["logo-azul"]=
 DATOS=json.load(open(H+"/productos.json",encoding="utf-8"));VINOS=DATOS["productos"];lee=lambda f:open(H+"/"+f,encoding="utf-8").read()
 CLAVE=lambda x:f'{x["formato"]}-{x["ml"]}'.replace(".","-")
 FORM=lambda p:[x for x in p["presentaciones"] if x["ok"]]
-ORDEN=lambda p:sorted(FORM(p),key=lambda x:-x["ml"]) # en las fichas, de la presentación más grande a la más pequeña
-def inicial(p): return CLAVE(ORDEN(p)[0]) # con cuál se abre la ficha
+ORDEN=lambda p:sorted(FORM(p),key=lambda x:-x["ml"]) # en las tarjetas, de la presentación más grande a la más pequeña
+ORDEN_F=lambda p:sorted(ORDEN(p),key=lambda x:(x["formato"],x["ml"])!=("botella",750)) # en las fichas, primero la botella de 750 ml y luego las demás, de mayor a menor
+def inicial(p): return CLAVE(ORDEN_F(p)[0]) # con cuál se abre la ficha
 def muestra(p): return next((x for x in FORM(p) if x.get("principal")),FORM(p)[0]) # la que representa al vino en tarjetas y al compartir
 def em(t): # ancho del nombre en la tipografía de titulares, para darle el mayor cuerpo posible sin desbordar
     from PIL import ImageFont
     return round(max(ImageFont.truetype(L+"MontecatiniPro-NormaleLight.ttf",1000).getlength(x) for x in t)/1000+.08,3)
 def razon(p): # proporción del envase con el que se abre la ficha, si no es el que muestra la tarjeta
-    x=ORDEN(p)[0]
+    x=ORDEN_F(p)[0]
     if x is muestra(p) or not x["imagen"]: return {}
     w,h=Image.open(H+"/../medios/vinos/"+x["imagen"]+".webp").size;return {"razon":round(w/h,4)}
 def para_js(p): # solo lo que necesita el navegador: las notas internas de revisión no salen de productos.json
@@ -139,7 +140,7 @@ def social(p): # imagen para compartir: el mismo vino, sobre su propia luz
     for l in p["titulo"]: g.text((78,y),l,font=ImageFont.truetype(L+"MontecatiniPro-NormaleLight.ttf",int(t)),fill="#1B1A34",features=["-liga","-dlig","-calt"] if __import__("PIL.features",fromlist=["x"]).check("raqm") else None);y+=t*.95
     a.save(S+f'medios/social/{p["slug"]}.jpg',quality=88)
 for p in VINOS:
-    F_=ORDEN(p);n0=inicial(p);c=p["color"];nom=esc(p["nombre"]);tit="Anthony "+p["nombre"];base=F_[0] if F_[0]["imagen"] else muestra(p);v0=CLAVE(base) # v0: el envase que se ve al abrir
+    F_=ORDEN_F(p);n0=inicial(p);c=p["color"];nom=esc(p["nombre"]);tit="Anthony "+p["nombre"];base=F_[0] if F_[0]["imagen"] else muestra(p);v0=CLAVE(base) # v0: el envase que se ve al abrir
     con=[x for x in F_ if x["imagen"]];env=""
     for x in con:
         k=CLAVE(x);w,h=med(x["imagen"]);env+=f'<span class="envase{" elegida" if p.get("conjunto") and k==v0 else ""}" data-f="{k}" style="--a:{w/h:.4f}"{"" if p.get("conjunto") or k==v0 else " hidden"}>'+fig(x["imagen"],f'{txt(x)} de {tit}',' fetchpriority="high"' if k==v0 else ' loading="lazy"')+"</span>"
