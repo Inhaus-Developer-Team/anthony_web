@@ -527,7 +527,7 @@ ScrollTrigger.addEventListener('refreshInit', () => TOMAS.forEach(t => { if (t.l
 vertical.addEventListener('change', () => { TOMAS.forEach(t => { if (t.l) monta(t); }); if (cajas[actual].firstChild.src) { cajas.forEach((c, n) => { if (c.firstChild.src) trae(n); }); } pinta(paso.p); gas.mide(); });
 document.fonts?.ready.then(() => { ScrollTrigger.refresh(); gas.mide(); pide(); });
 if (location.hash === '#esencia') scrollTo({ top: cimaEsencia(), behavior: 'instant' });
-if (recuerda()) entra(false); else { pregunta(); try { if (sessionStorage.getItem('anthony-restringido')) { sessionStorage.removeItem('anthony-restringido'); vista(true); } } catch {} } // al cambiar de idioma en «Acceso restringido» se conserva esa pantalla
+if (recuerda()) entra(false); else { pregunta(); const r = restMarca(); if (r) { if (r.split('|')[1] === location.pathname) vista(true); else restMarca(false); } } // «Acceso restringido» se conserva al cambiar de idioma o recargar
 mueve();
 }
 </script>

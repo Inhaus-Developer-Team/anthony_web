@@ -170,6 +170,6 @@ mm.add({ amplia: '(min-width:900px) and (min-height:600px) and (orientation:land
 /* ───────── Arranque ───────── */
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
 addEventListener('load', () => $$('#producto img,.duo img').forEach(i => i.loading = 'eager')); // las demás presentaciones, listas antes de que el scroll las pida
-if (recuerda()) entra(false); else { pregunta(); try { if (sessionStorage.getItem('anthony-restringido')) { sessionStorage.removeItem('anthony-restringido'); vista(true); } } catch {} } // al cambiar de idioma en «Acceso restringido» se conserva esa pantalla
+if (recuerda()) entra(false); else { pregunta(); const r = restMarca(); if (r) { if (r.split('|')[1] === location.pathname) vista(true); else restMarca(false); } } // «Acceso restringido» se conserva al cambiar de idioma o recargar
 mueve();
 }

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="c0dcb603fc">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='c0dcb603fc'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="293721f7f5">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='293721f7f5'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Anthony Vino Frizzante | Celebrate the everyday</title>
 <meta name="description" content="Dinner at home, a picnic or a toast. Discover the twelve flavors of Anthony, frizzante wine in bottles and cans, and find your favorite.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -982,7 +982,7 @@ previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: r
 $$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
   const aqui = document.documentElement.lang;
   g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
-  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l || l === aqui) return; try { if (!acceso.hidden && !$('#restringido').hidden) sessionStorage.setItem('anthony-restringido', '1'); } catch {} location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l || l === aqui) return; if (!acceso.hidden && !$('#restringido').hidden) restAbre(l, l); else location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 $$('[data-red]').forEach(b => b.onclick = () => { if (CONFIG.previsualizarDestinos) muestra(b.dataset.red, 'Profile coming soon', b); }); // redes sin dirección todavía (fuente/legal/empresa.json)
 
@@ -1019,7 +1019,12 @@ function entra(animado) {
   marcha();
 }
 $('#si').onclick = () => { recuerda(true); entra(true); $('#contenido').focus({ preventScroll: true }); };
-$('#no').onclick = () => { recuerda(false); vista(true); }; $('#corregir').onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); vista(false); }; // ya es el inicio: vuelve la pregunta
+const REST_K = 'anthony-restringido', restMarca = v => { try { if (v === undefined) return sessionStorage.getItem(REST_K); v ? sessionStorage.setItem(REST_K, v) : sessionStorage.removeItem(REST_K); } catch { return null; } };
+function restAbre(l, casa) { // abre «Acceso restringido» en el idioma l; casa es el idioma del inicio al que se regresa después
+  const ir = new URL($(`link[hreflang=${l}]`).dataset.ir, location.href); restMarca(casa + '|' + ir.pathname); location.href = ir.pathname + location.search + location.hash;
+}
+const restInicio = l => { const L = document.documentElement.lang, h = $('header .logo').href, aqui = h.includes('#') ? location.href.split(/[?#]/)[0] : h; return new URL((L === 'es' ? '' : '../') + (l === 'es' ? '' : l + '/') + 'index.html', aqui).href; };
+$('#no').onclick = () => { recuerda(false); if (document.documentElement.lang === 'en') { restMarca('en|' + location.pathname); vista(true); } else restAbre('en', document.documentElement.lang); }; /* esta pantalla siempre se abre primero en inglés */ $('#corregir').onclick = () => { const l = restMarca()?.split('|')[0] || document.documentElement.lang; restMarca(false); if (l !== document.documentElement.lang) return location.href = restInicio(l); scrollTo({ top: 0, behavior: 'instant' }); vista(false); }; // el inicio vuelve a preguntar la edad
 acceso.addEventListener('keydown', e => cicla(acceso, e));
 
 /* ───────── Panel de ensayo ───────── */
@@ -1333,7 +1338,7 @@ document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
 enlaza(); pinta(); mueve();
 addEventListener('DOMContentLoaded', () => { eligeVideo(); }); // los videos van al final del documento y no retrasan la primera imagen
-if (recuerda()) entra(false); else { pregunta(); try { if (sessionStorage.getItem('anthony-restringido')) { sessionStorage.removeItem('anthony-restringido'); vista(true); } } catch {} } // al cambiar de idioma en «Acceso restringido» se conserva esa pantalla
+if (recuerda()) entra(false); else { pregunta(); const r = restMarca(); if (r) { if (r.split('|')[1] === location.pathname) vista(true); else restMarca(false); } } // «Acceso restringido» se conserva al cambiar de idioma o recargar
 }
 </script>
 <script type="text/plain" id="r-video-horizontal" data-t="video/mp4" data-u="../medios/sitio/video-horizontal.mp4?v=71bd46"></script>
