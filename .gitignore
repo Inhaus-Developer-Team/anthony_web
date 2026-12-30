@@ -6,6 +6,7 @@ __pycache__/
 Assets/*.pdf
 Assets/Cat*/
 Assets/Video/
+Assets/Videos*/
 Assets/Tipografia/
 _Respaldo*/
 # Notas internas: el repositorio es público

@@ -4,6 +4,7 @@
  "productos": [
   {
    "id": "mora",
+   "videoCopa": "mora-copa",
    "slug": "mora",
    "nombre": "Mora",
    "titulo": ["Mora"],
@@ -52,6 +53,7 @@
   },
   {
    "id": "fresa",
+   "videoCopa": "fresa-copa",
    "slug": "fresa",
    "nombre": "Fresa",
    "titulo": ["Fresa"],
@@ -78,6 +80,7 @@
   },
   {
    "id": "frambuesa",
+   "videoCopa": "frambuesa-copa",
    "slug": "frambuesa",
    "nombre": "Frambuesa",
    "titulo": ["Frambuesa"],
@@ -104,6 +107,7 @@
   },
   {
    "id": "sangria",
+   "videoCopa": "sangria-copa",
    "slug": "sangria",
    "nombre": "Sangría",
    "titulo": ["Sangría"],
@@ -129,6 +133,7 @@
   },
   {
    "id": "durazno",
+   "videoCopa": "durazno-copa",
    "slug": "durazno",
    "nombre": "Durazno",
    "titulo": ["Durazno"],
@@ -153,6 +158,7 @@
   },
   {
    "id": "manzana",
+   "videoCopa": "manzana-copa",
    "slug": "manzana",
    "nombre": "Manzana",
    "titulo": ["Manzana"],
@@ -175,6 +181,7 @@
   },
   {
    "id": "blanco",
+   "videoCopa": "blanco-copa",
    "slug": "blanco",
    "nombre": "Blanco",
    "titulo": ["Blanco"],
@@ -198,6 +205,7 @@
   },
   {
    "id": "rose",
+   "videoCopa": "rose-copa",
    "slug": "rose",
    "nombre": "Rosé",
    "titulo": ["Rosé"],
@@ -223,6 +231,7 @@
   },
   {
    "id": "mango",
+   "videoCopa": "mango-copa",
    "slug": "mango",
    "nombre": "Mango",
    "titulo": ["Mango"],
