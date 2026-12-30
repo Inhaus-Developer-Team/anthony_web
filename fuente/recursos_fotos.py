@@ -35,6 +35,11 @@ def sociales(): # 1200 × 630, para WhatsApp y redes
     def u(n,a): k=max(1200/a.width,630/a.height);a=a.resize((round(a.width*k),round(a.height*k)),Z);x=(a.width-1200)//2;guarda(a.crop((x,0,x+1200,630)),n+".jpg",86,D)
     a=abre("botellas-mesa-tabla-quesos");u("inicio",a.crop((0,560,1281,1233)));u("nuestros-vinos",abre("latas-picnic-frutas").crop((0,225,1920,1233)));u("contacto",abre("amigas-brindis-sofa-terraza").crop((0,130,1920,1138)))
     u("nuestro-origen",Image.open(H+"/recursos-origen/vinedo-h.jpg").convert("RGB"))
+def carrusel(): # Nuestro origen, «Entre viñas de Emilia-Romaña»: las fotos numeradas de su carpeta, enteras para pantallas anchas (-h) y recortadas para las verticales (-v, c es el centro del recorte)
+    D=F+"carrusel nuestro origen/";S_=H+"/recursos-origen/"
+    for n,sale,c in (("1. emilia romagna","vinedos-colinas-emilia-romana-italia",.42),("2. viñedo","hileras-de-vides-vinedo-anthony-italia",.47),("3. recogiendo uvas","vendimia-a-mano-uva-negra-italia",.597),("4. uvas","racimos-de-uva-negra-en-la-vid",.42),("5. uvas en caja","uvas-recien-cosechadas-caja-de-madera",.52),("6. producto","anthony-mora-vino-frizzante-en-el-vinedo",.508)):
+        a=Image.open(D+n+".png").convert("RGB");w,h=a.size;v=round(h*9/16);x=round(w*c-v/2)
+        guarda(a.resize((2560,round(h*2560/w)),Z),sale+"-h.webp",80,S_);guarda(a.crop((x,0,x+v,h)),sale+"-v.webp",84,S_)
 if __name__=="__main__":
     random.seed(4)
     lago();foto("tres-botellas-tabla-picada","menu-vinos.jpg",(0,260,1281,1920),1000);foto("dj-amigas-copas-vertical","menu-inicio.jpg",None,1000);foto("amigas-conversando-copas-bar","menu-contacto.jpg",None,1000)
@@ -42,4 +47,4 @@ if __name__=="__main__":
     escena("picnic-lago-atardecer-amigas",(0,0,1920,1280),8,"escena-picnic.jpg",(214,120,90),.06,(240,222,200),1.05,1.1)
     escena("amigas-dj-musica-terraza",(0,0,1920,1281),3,"escena-brindis.jpg",(162,185,199),.42,(205,217,225),.55,1.02,(255,232,196))
     primer("botella-mora-750ml-mano",(410,700,710,940),"primer-sobremesa.webp",600,10);primer("latas-picnic-frutas",(40,560,400,960),"primer-picnic.webp",600,9);primer("amigas-brindis-sofa-terraza",(1660,190,1920,380),"primer-brindis.webp",700,9)
-    cierre();mesa();sociales()
+    cierre();mesa();sociales();carrusel()

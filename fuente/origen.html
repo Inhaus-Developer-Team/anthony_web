@@ -70,11 +70,11 @@ main .lin{width:max-content;padding-right:.06em}
 /* 04.03 Viñedo */
 #vinedo{position:relative;background:var(--calido)}
 .encabeza{padding:clamp(56px,10svh,120px) var(--m) clamp(26px,4.4svh,48px);display:grid;gap:18px}
-#t3{font-size:clamp(46px,min(16.4*var(--v),10.6svh),112px);line-height:.95}
+#t3{--tw:14.7;--td:8.6;font-size:clamp(38px,min(var(--tw)*var(--v),10.6svh),112px);line-height:.95}#t3:lang(en),#t3:lang(it){--tw:12.8;--td:7.8}
 .encabeza .lee{font-size:clamp(17px,2.3*var(--v),24px)}
 @media (min-width:900px) and (orientation:landscape){
-  .encabeza{grid-template-columns:1fr minmax(0,24em);align-items:end;column-gap:6vw}
-  #t3{font-size:min(8.6*var(--v),17svh)}
+  .encabeza{grid-template-columns:auto minmax(0,24em);justify-content:space-between;align-items:end;column-gap:6vw}
+  #t3{font-size:min(var(--td)*var(--v),17svh)}
   .encabeza .lee{padding-bottom:.6vw;font-size:clamp(18px,1.3*var(--v),28px)}
 }
 .visor{position:relative;height:88svh;overflow:hidden;background:#23251a;color:var(--blanco);touch-action:manipulation;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -156,7 +156,7 @@ main .lin{width:max-content;padding-right:.06em}
   #t7{font-size:min(7.5*var(--v),16.4svh)}#t7 .l3{display:block}#t7 .l2{display:none}
   .brinda .lee{margin:clamp(12px,3svh,34px) 0 8px;font-weight:400;font-size:clamp(17px,1.36*var(--v),30px)}
 }
-@media (orientation:portrait) and (min-width:700px){#t1,#t2,#t3,#t5,#t7{font-size:min(13.6*var(--v),11svh)}.retrato{--x:0}.autor{--fw:62vw;--fx:38vw;--fh:88vw;--ny:50vw;--n:17vw}.instante{width:44vw}}
+@media (orientation:portrait) and (min-width:700px){#t1,#t2,#t5,#t7{font-size:min(13.6*var(--v),11svh)}#t3{font-size:min(12.8*var(--v),11svh)}.retrato{--x:0}.autor{--fw:62vw;--fx:38vw;--fh:88vw;--ny:50vw;--n:17vw}.instante{width:44vw}}
 @media (orientation:landscape) and (max-height:559px){
   #t1,#t2,#t3,#t5{font-size:min(9*var(--v),60px)}#t7{font-size:min(7*var(--v),52px)}#t1 .t-m,#t2 .t-m{display:none}#t1 .t-d,#t2 .t-d{display:block}
   .portada{padding-top:72px}.portada .lee,.brinda .lee,#elaboracion .lee{font-size:16px}
@@ -240,7 +240,7 @@ main .lin{width:max-content;padding-right:.06em}
 
 <section id="vinedo" aria-labelledby="t3"><div class="fijo-v">
   <div class="encabeza">
-    <h2 id="t3"><span class="lin"><i>A la altura </i></span><span class="lin"><i>de las uvas</i></span></h2>
+    <h2 id="t3"><span class="lin"><i>Entre viñas de </i></span><span class="lin"><i>Emilia-Romaña</i></span></h2>
     <p class="lee">De lejos, se distinguen las hileras de vides. De cerca, la luz que pasa entre las hojas y el color de cada racimo. Te invitamos a recorrer nuestro viñedo en Italia.</p>
   </div>
   <div class="visor" id="visor" tabindex="0" role="group" aria-roledescription="galería" aria-label="Fotografías del viñedo">
@@ -302,11 +302,12 @@ const CONFIG = {
 };
 /* Galería: de lejos a cerca. `foco`: punto al que se acerca la cámara para pasar a la siguiente, en % (horizontal · vertical) */
 const GALERIA = [
-  { r: 'g1', alt: 'Hileras de vides hacia las colinas, con el sendero de hierba en el centro', foco: ['22% 38%', '14% 48%'] },
-  { r: 'g2', alt: 'Hojas de vid a contraluz bajo un cielo azul', foco: ['24% 78%', '22% 58%'] },
-  { r: 'g3', alt: 'Racimos de uva negra entre las hojas', foco: ['53% 42%', '66% 42%'] },
-  { r: 'g4', alt: 'Primer plano de uvas negras recién cortadas', foco: ['42% 40%', '50% 40%'] },
-  { r: 'g5', alt: 'Una mano levanta un racimo de una caja de madera llena de uvas', foco: ['56% 40%', '56% 40%'] }
+  { r: 'vinedos-colinas-emilia-romana-italia', alt: 'Viñedos y casas de campo en las colinas de Emilia-Romaña, Italia', foco: ['38% 54%', '30% 54%'] },
+  { r: 'hileras-de-vides-vinedo-anthony-italia', alt: 'Hileras de vides con uva negra en el viñedo de Anthony en Italia', foco: ['46% 62%', '42% 62%'] },
+  { r: 'vendimia-a-mano-uva-negra-italia', alt: 'Un hombre cosecha a mano racimos de uva negra en el viñedo', foco: ['48% 46%', '14% 46%'] },
+  { r: 'racimos-de-uva-negra-en-la-vid', alt: 'Racimos de uva negra madura entre las hojas de la vid', foco: ['40% 45%', '46% 45%'] },
+  { r: 'uvas-recien-cosechadas-caja-de-madera', alt: 'Una mano deja un racimo sobre una caja de madera llena de uvas recién cosechadas', foco: ['53% 32%', '50% 35%'] },
+  { r: 'anthony-mora-vino-frizzante-en-el-vinedo', alt: 'Botella de Anthony Mora, vino frizzante, sobre una mesa de madera en el viñedo', foco: ['51% 55%', '50% 55%'] }
 ];
 
 /* ───────── Recursos ───────── */

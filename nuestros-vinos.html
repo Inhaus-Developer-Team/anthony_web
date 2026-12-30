@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="76cbf385e9">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='76cbf385e9'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="c3fb6625a1">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='c3fb6625a1'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Nuestros vinos: 12 sabores en botella y lata | Anthony</title>
 <meta name="description" content="Mora, fresa, frambuesa, sangría, durazno, manzana, blanco, rosé, mango y más. Recorre los doce vinos de Anthony en botella, lata o Celebration.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -304,14 +304,14 @@ main{background:var(--calido);overflow-x:clip}
 #inicio{position:relative;z-index:3;min-height:100svh;overflow:visible;display:block;background:none;color:var(--tinta);isolation:auto;--piso:clamp(76px,12svh,190px)}
 #inicio::after{display:none}
 .luces{position:absolute;inset:0;overflow:hidden;background:#FBF6EC}
-.fila{display:flex;align-items:flex-end;gap:calc(.036*var(--H))}
-.familia,.franjas{position:absolute;right:calc(var(--m)*.8);bottom:var(--piso);height:var(--H);--H:min(69svh,46vw)}
+.fila{display:flex;align-items:flex-end}
+.familia,.franjas{position:absolute;right:0;bottom:var(--piso);height:var(--H);--H:min(69svh,46vw);--W:calc(.322*var(--H))} /* --W: ancho de cada franja, igual para todas; cada vino va centrado en la suya */
+.familia .f{margin:0 calc((var(--W) - var(--H)*var(--h)*var(--a))/2)}
 .f{position:relative;flex:none;height:calc(var(--H)*var(--h));aspect-ratio:var(--a)}
-.franjas .f{height:100%;width:calc(var(--H)*var(--h)*var(--a));aspect-ratio:auto}
-.franjas i{position:absolute;left:calc(-.0185*var(--H));right:calc(-.0185*var(--H));background:var(--luz)}
+.franjas .f{height:100%;width:var(--W);aspect-ratio:auto}
+.franjas i{position:absolute;left:0;right:-1px;background:var(--luz)}
 .franjas .pared{top:auto;bottom:calc(.035*var(--H));height:130svh;overflow:visible}.franjas .pared::after{display:none}
 .franjas .suelo{top:calc(100% - .035*var(--H) - 1px);height:calc(var(--piso) + .05*var(--H));transform-origin:50% 0;transform:skewX(34deg);background:var(--piso-c)}
-.franjas .f:last-child i{right:-70vw}
 .luces::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--piso) + .035*min(69svh,46vw));background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.1))}
 #t1{position:absolute;z-index:1;left:var(--m);right:0;top:clamp(84px,11.5svh,150px);font-size:min((100vw - 2*var(--m))/7.55,25svh);line-height:.94;white-space:nowrap;letter-spacing:-.01em}
 #t1 span{display:inline-block;overflow:hidden;padding:.08em 0 .06em;margin:-.08em 0 -.06em;vertical-align:top}#t1 i{display:block;font-style:normal}
@@ -324,10 +324,10 @@ main{background:var(--calido);overflow-x:clip}
 @media (orientation:landscape) and (min-aspect-ratio:19/10) and (min-height:560px){.f.solo-ancha{display:block}#inicio .apoyo{width:calc(100vw - 2*var(--m) - 1.95*min(69svh,46vw))}}
 @media (orientation:landscape) and (min-aspect-ratio:23/10) and (min-height:560px){.f.solo-pano{display:block}#inicio .apoyo{width:calc(100vw - 2*var(--m) - 2.3*min(69svh,46vw))}}
 @media (orientation:portrait){
-  #inicio{min-height:max(100svh,calc(var(--alto-t) + var(--HP) + var(--texto)));--HP:min(82vw,41svh);--texto:calc(var(--cuerpo)*7.6 + 92px);--alto-t:calc(84px + 1.62*var(--tf));--tf:min(19.6vw,13.5svh);--piso:var(--texto)}
-  .familia,.franjas{--H:var(--HP);right:auto;left:50%;transform:translateX(-50%)}
+  #inicio{min-height:max(100svh,calc(var(--alto-t) + var(--HP) + var(--texto)));--HP:min(79vw,41svh);--texto:calc(var(--cuerpo)*7.6 + 92px);--alto-t:calc(84px + 1.62*var(--tf));--tf:min(19.6vw,13.5svh);--piso:var(--texto)}
+  .familia,.franjas{--H:var(--HP);--W:25vw;right:auto;left:50%;transform:translateX(-50%)}
   .f[data-v=fresa]{display:none}
-  .franjas .f[data-v=lata] i{right:-70vw}.franjas .f[data-v=celebration] i{left:-70vw}
+  .franjas .f[data-v=celebration] .suelo{left:-70vw}
   .luces::after{height:calc(var(--piso) + .035*var(--HP))}
   #t1{top:calc(84px + env(safe-area-inset-top,0px));font-size:var(--tf);line-height:.9}#t1 span{display:block;width:max-content}
   #inicio .apoyo{width:auto;right:var(--m);bottom:auto;top:calc(100% - var(--texto) + 34px);max-width:min(26em,100% - 2*var(--m))}
@@ -720,8 +720,8 @@ const PRODUCTOS = [
 const RAIZ = '';
 const FILTROS = [['todos', 'Todos'], ['botellas', 'Botellas'], ['latas', 'Latas'], ['celebration', 'Celebration']];
 const MESA_FONDOS = { todos: 'mesa-todos', botellas: 'mesa-botellas', latas: 'mesa-latas', celebration: 'mesa-celebration' };
-/* Portada: qué vinos posan, a qué altura (fracción de la mora) y en qué pantallas */
-const PORTADA = [['mango', 'b-mango', .86, 'solo-pano'], ['celebration', 'b-celebration', .93], ['manzana', 'b-manzana', .88, 'solo-ancha'], ['durazno', 'b-durazno', .92], ['mora', 'b-mora', 1], ['lata', 'l-mora-light', .56], ['fresa', 'b-fresa', .95]];
+/* Portada: qué vinos posan, a qué altura (las botellas son todas de 750 ml y miden lo mismo; la lata es de 250 ml) y en qué pantallas */
+const PORTADA = [['mango', 'b-mango', .95, 'solo-pano'], ['celebration', 'b-celebration', .95], ['manzana', 'b-manzana', .95, 'solo-ancha'], ['durazno', 'b-durazno', .95], ['mora', 'b-mora', .95], ['lata', 'l-mora-light', .57], ['fresa', 'b-fresa', .95]];
 const FRISO = [['mora', 1], ['frambuesa', 0], ['fresa', 0], ['rose', 1], ['durazno', 1], ['mango', 0], ['blanco', 0], ['manzana', 1], ['celebration', 0]];
 
 /* ───────── Recursos ───────── */

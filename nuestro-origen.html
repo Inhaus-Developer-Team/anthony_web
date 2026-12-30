@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="89e33e8382">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='89e33e8382'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="5b614964dc">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='5b614964dc'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Nuestro origen: un viñedo en Italia | Anthony Frizzante</title>
 <meta name="description" content="Entra al viñedo de Anthony en Italia, acércate a las uvas y descubre qué hace frizzante a un vino y qué significa el dolce far niente.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -316,11 +316,11 @@ main .lin{width:max-content;padding-right:.06em}
 /* 04.03 Viñedo */
 #vinedo{position:relative;background:var(--calido)}
 .encabeza{padding:clamp(56px,10svh,120px) var(--m) clamp(26px,4.4svh,48px);display:grid;gap:18px}
-#t3{font-size:clamp(46px,min(16.4*var(--v),10.6svh),112px);line-height:.95}
+#t3{--tw:14.7;--td:8.6;font-size:clamp(38px,min(var(--tw)*var(--v),10.6svh),112px);line-height:.95}#t3:lang(en),#t3:lang(it){--tw:12.8;--td:7.8}
 .encabeza .lee{font-size:clamp(17px,2.3*var(--v),24px)}
 @media (min-width:900px) and (orientation:landscape){
-  .encabeza{grid-template-columns:1fr minmax(0,24em);align-items:end;column-gap:6vw}
-  #t3{font-size:min(8.6*var(--v),17svh)}
+  .encabeza{grid-template-columns:auto minmax(0,24em);justify-content:space-between;align-items:end;column-gap:6vw}
+  #t3{font-size:min(var(--td)*var(--v),17svh)}
   .encabeza .lee{padding-bottom:.6vw;font-size:clamp(18px,1.3*var(--v),28px)}
 }
 .visor{position:relative;height:88svh;overflow:hidden;background:#23251a;color:var(--blanco);touch-action:manipulation;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -402,7 +402,7 @@ main .lin{width:max-content;padding-right:.06em}
   #t7{font-size:min(7.5*var(--v),16.4svh)}#t7 .l3{display:block}#t7 .l2{display:none}
   .brinda .lee{margin:clamp(12px,3svh,34px) 0 8px;font-weight:400;font-size:clamp(17px,1.36*var(--v),30px)}
 }
-@media (orientation:portrait) and (min-width:700px){#t1,#t2,#t3,#t5,#t7{font-size:min(13.6*var(--v),11svh)}.retrato{--x:0}.autor{--fw:62vw;--fx:38vw;--fh:88vw;--ny:50vw;--n:17vw}.instante{width:44vw}}
+@media (orientation:portrait) and (min-width:700px){#t1,#t2,#t5,#t7{font-size:min(13.6*var(--v),11svh)}#t3{font-size:min(12.8*var(--v),11svh)}.retrato{--x:0}.autor{--fw:62vw;--fx:38vw;--fh:88vw;--ny:50vw;--n:17vw}.instante{width:44vw}}
 @media (orientation:landscape) and (max-height:559px){
   #t1,#t2,#t3,#t5{font-size:min(9*var(--v),60px)}#t7{font-size:min(7*var(--v),52px)}#t1 .t-m,#t2 .t-m{display:none}#t1 .t-d,#t2 .t-d{display:block}
   .portada{padding-top:72px}.portada .lee,.brinda .lee,#elaboracion .lee{font-size:16px}
@@ -516,7 +516,7 @@ main .lin{width:max-content;padding-right:.06em}
 
 <section id="vinedo" aria-labelledby="t3"><div class="fijo-v">
   <div class="encabeza">
-    <h2 id="t3"><span class="lin"><i>A la altura </i></span><span class="lin"><i>de las uvas</i></span></h2>
+    <h2 id="t3"><span class="lin"><i>Entre viñas de </i></span><span class="lin"><i>Emilia-Romaña</i></span></h2>
     <p class="lee">De lejos, se distinguen las hileras de vides. De cerca, la luz que pasa entre las hojas y el color de cada racimo. Te invitamos a recorrer nuestro viñedo en Italia.</p>
   </div>
   <div class="visor" id="visor" tabindex="0" role="group" aria-roledescription="galería" aria-label="Fotografías del viñedo">
@@ -615,16 +615,18 @@ main .lin{width:max-content;padding-right:.06em}
 <script type="text/plain" id="r-copa-t" data-t="image/jpeg" data-d="1400x1905" data-u="medios/sitio/copa-t.jpg?v=4e8332"></script>
 <script type="text/plain" id="r-copa-v" data-t="image/jpeg" data-d="1085x2356" data-u="medios/sitio/copa-v.jpg?v=2fd4ec"></script>
 <script type="text/plain" id="r-enologo" data-t="image/webp" data-d="1120x1680" data-u="medios/sitio/enologo.webp?v=ce90aa"></script>
-<script type="text/plain" id="r-g1-h" data-t="image/webp" data-d="1920x1080" data-u="medios/sitio/g1-h.webp?v=1d00e5"></script>
-<script type="text/plain" id="r-g1-v" data-t="image/webp" data-d="900x1600" data-u="medios/sitio/g1-v.webp?v=b5c5d2"></script>
-<script type="text/plain" id="r-g2-h" data-t="image/webp" data-d="1920x1080" data-u="medios/sitio/g2-h.webp?v=d9672a"></script>
-<script type="text/plain" id="r-g2-v" data-t="image/webp" data-d="900x1600" data-u="medios/sitio/g2-v.webp?v=131a70"></script>
-<script type="text/plain" id="r-g3-h" data-t="image/webp" data-d="1920x1080" data-u="medios/sitio/g3-h.webp?v=e28523"></script>
-<script type="text/plain" id="r-g3-v" data-t="image/webp" data-d="900x1600" data-u="medios/sitio/g3-v.webp?v=0c3b19"></script>
-<script type="text/plain" id="r-g4-h" data-t="image/webp" data-d="1920x1080" data-u="medios/sitio/g4-h.webp?v=f8f5a1"></script>
-<script type="text/plain" id="r-g4-v" data-t="image/webp" data-d="900x1600" data-u="medios/sitio/g4-v.webp?v=7e066e"></script>
-<script type="text/plain" id="r-g5-h" data-t="image/webp" data-d="1920x1080" data-u="medios/sitio/g5-h.webp?v=115922"></script>
-<script type="text/plain" id="r-g5-v" data-t="image/webp" data-d="900x1600" data-u="medios/sitio/g5-v.webp?v=d92866"></script>
+<script type="text/plain" id="r-vinedos-colinas-emilia-romana-italia-h" data-t="image/webp" data-d="2560x1090" data-u="medios/sitio/vinedos-colinas-emilia-romana-italia-h.webp?v=6cbcc5"></script>
+<script type="text/plain" id="r-vinedos-colinas-emilia-romana-italia-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/vinedos-colinas-emilia-romana-italia-v.webp?v=4cfdd4"></script>
+<script type="text/plain" id="r-hileras-de-vides-vinedo-anthony-italia-h" data-t="image/webp" data-d="2560x1090" data-u="medios/sitio/hileras-de-vides-vinedo-anthony-italia-h.webp?v=dbaf9e"></script>
+<script type="text/plain" id="r-hileras-de-vides-vinedo-anthony-italia-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/hileras-de-vides-vinedo-anthony-italia-v.webp?v=110569"></script>
+<script type="text/plain" id="r-vendimia-a-mano-uva-negra-italia-h" data-t="image/webp" data-d="2560x1090" data-u="medios/sitio/vendimia-a-mano-uva-negra-italia-h.webp?v=e62196"></script>
+<script type="text/plain" id="r-vendimia-a-mano-uva-negra-italia-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/vendimia-a-mano-uva-negra-italia-v.webp?v=802c64"></script>
+<script type="text/plain" id="r-racimos-de-uva-negra-en-la-vid-h" data-t="image/webp" data-d="2560x1090" data-u="medios/sitio/racimos-de-uva-negra-en-la-vid-h.webp?v=3cbcff"></script>
+<script type="text/plain" id="r-racimos-de-uva-negra-en-la-vid-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/racimos-de-uva-negra-en-la-vid-v.webp?v=b8714f"></script>
+<script type="text/plain" id="r-uvas-recien-cosechadas-caja-de-madera-h" data-t="image/webp" data-d="2560x1090" data-u="medios/sitio/uvas-recien-cosechadas-caja-de-madera-h.webp?v=78eb38"></script>
+<script type="text/plain" id="r-uvas-recien-cosechadas-caja-de-madera-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/uvas-recien-cosechadas-caja-de-madera-v.webp?v=485f1c"></script>
+<script type="text/plain" id="r-anthony-mora-vino-frizzante-en-el-vinedo-h" data-t="image/webp" data-d="2560x1090" data-u="medios/sitio/anthony-mora-vino-frizzante-en-el-vinedo-h.webp?v=4ce914"></script>
+<script type="text/plain" id="r-anthony-mora-vino-frizzante-en-el-vinedo-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/anthony-mora-vino-frizzante-en-el-vinedo-v.webp?v=85c6d4"></script>
 <script type="text/plain" id="r-sobremesa" data-t="image/webp" data-d="1200x1600" data-u="medios/sitio/sobremesa.webp?v=f157bc"></script>
 <script type="text/plain" id="r-vinedo-h" data-t="image/jpeg" data-d="1920x1080" data-u="medios/sitio/vinedo-h.jpg?v=ab4bb4"></script>
 <script type="text/plain" id="r-vinedo-v" data-t="image/jpeg" data-d="720x1280" data-u="medios/sitio/vinedo-v.jpg?v=3c97bc"></script>
@@ -663,11 +665,12 @@ const CONFIG = {
 };
 /* Galería: de lejos a cerca. `foco`: punto al que se acerca la cámara para pasar a la siguiente, en % (horizontal · vertical) */
 const GALERIA = [
-  { r: 'g1', alt: 'Hileras de vides hacia las colinas, con el sendero de hierba en el centro', foco: ['22% 38%', '14% 48%'] },
-  { r: 'g2', alt: 'Hojas de vid a contraluz bajo un cielo azul', foco: ['24% 78%', '22% 58%'] },
-  { r: 'g3', alt: 'Racimos de uva negra entre las hojas', foco: ['53% 42%', '66% 42%'] },
-  { r: 'g4', alt: 'Primer plano de uvas negras recién cortadas', foco: ['42% 40%', '50% 40%'] },
-  { r: 'g5', alt: 'Una mano levanta un racimo de una caja de madera llena de uvas', foco: ['56% 40%', '56% 40%'] }
+  { r: 'vinedos-colinas-emilia-romana-italia', alt: 'Viñedos y casas de campo en las colinas de Emilia-Romaña, Italia', foco: ['38% 54%', '30% 54%'] },
+  { r: 'hileras-de-vides-vinedo-anthony-italia', alt: 'Hileras de vides con uva negra en el viñedo de Anthony en Italia', foco: ['46% 62%', '42% 62%'] },
+  { r: 'vendimia-a-mano-uva-negra-italia', alt: 'Un hombre cosecha a mano racimos de uva negra en el viñedo', foco: ['48% 46%', '14% 46%'] },
+  { r: 'racimos-de-uva-negra-en-la-vid', alt: 'Racimos de uva negra madura entre las hojas de la vid', foco: ['40% 45%', '46% 45%'] },
+  { r: 'uvas-recien-cosechadas-caja-de-madera', alt: 'Una mano deja un racimo sobre una caja de madera llena de uvas recién cosechadas', foco: ['53% 32%', '50% 35%'] },
+  { r: 'anthony-mora-vino-frizzante-en-el-vinedo', alt: 'Botella de Anthony Mora, vino frizzante, sobre una mesa de madera en el viñedo', foco: ['51% 55%', '50% 55%'] }
 ];
 
 /* ───────── Recursos ───────── */
