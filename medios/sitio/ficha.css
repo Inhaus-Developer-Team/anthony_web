@@ -349,6 +349,9 @@ h1 span{padding:.09em .06em .05em 0;margin:-.09em 0 -.05em -.02em}
 .filmado{object-position:50% 100%}:is(.vino-d,.fondo-v):has(.filmado)::after{background:linear-gradient(90deg,color-mix(in srgb,var(--vino) 34%,transparent),transparent 66%)}
 @media (orientation:portrait){.filmado{object-position:35% 100%}}
 @media (orientation:portrait) and (min-width:700px){.filmado{object-position:22% 100%}}
+/* Celebration: en vertical se acerca al vino para que la superficie y el chorro no crucen el texto */
+.conjunto :is(.vino-d,.fondo-v):has(.filmado)::after{background:linear-gradient(90deg,color-mix(in srgb,var(--vino) 58%,transparent),transparent 70%)}
+@media (orientation:portrait){.conjunto .filmado{top:auto;bottom:-3%;height:138%;object-position:62% 100%}}
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 /* Botella y lata, rectas y apoyadas con su sombra dentro del mismo vino, sin franja de mesa: --dh es el alto de la botella, --sb la línea de apoyo y --mas lo que se pinta por debajo de la pantalla */
 .heroe,#copa{--dh:min(79svh,49vw,1300px);--sb:clamp(54px,10svh,150px);--mas:0px}.cine .heroe{--mas:var(--barra)}

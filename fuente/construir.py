@@ -157,19 +157,20 @@ for p in VINOS:
     duo="";liq=f'<img class="liquido" src="../medios/vinos/{p["id"]}-vino.webp" alt="" decoding="async" loading="lazy">';cop=ser="";liqv=liq;vc=p.get("videoCopa")
     if vc: # fondo en video de «En la copa»: medios/vinos/<nombre>.mp4 y su primer fotograma en .webp. Para volver al vino de siempre basta quitar «videoCopa» en productos.json
         liq=f'<img class="liquido filmado" src="../medios/vinos/{vc}.webp" alt="" decoding="async" loading="lazy">';liqv=f'<video class="liquido filmado" src="../medios/vinos/{vc}.mp4" poster="../medios/vinos/{vc}.webp" muted loop playsinline disablepictureinpicture preload="none"></video>'
-    if p["cata"]:
-        t=esc(p["cata"]["texto"])
-        for q in p["cata"]["claves"]: t=t.replace(q,f"<b>{q}</b>",1)
+    nota_=p["cata"] or p.get("copa") # «copa»: texto de esa sección cuando aún no hay nota de cata (Mora light)
+    if nota_:
+        t=esc(nota_["texto"])
+        for q in nota_["claves"]: t=t.replace(q,f"<b>{q}</b>",1)
         # las presentaciones que se ven juntas en las tarjetas, de pie sobre la misma mesa
         dz=[x for k_ in ("botella-750","botella-187-5","lata-250") for x in con if CLAVE(x)==k_]
-        duo='<div class="duo{}" aria-hidden="true">'+"".join(f'<span class="envase dz" data-d="{CLAVE(x)}" style="--a:{med(x["imagen"])[0]/med(x["imagen"])[1]:.4f};--h:{.62 if x["formato"]=="lata" else .58 if x["ml"]<750 else 1}">'+fig(x["imagen"],"",' loading="lazy"')+"</span>" for x in dz)+"</div>"
+        duo='<div class="duo{}" aria-hidden="true">'+"".join(f'<span class="envase dz" data-d="{CLAVE(x)}" style="--a:{med(x["imagen"])[0]/med(x["imagen"])[1]:.4f};--h:{(.62 if len(dz)>1 else .8) if x["formato"]=="lata" else .58 if x["ml"]<750 else 1}">'+fig(x["imagen"],"",' loading="lazy"')+"</span>" for x in dz)+"</div>"
         cop=f'<section id="copa" aria-labelledby="t3"><div class="fondo-v" aria-hidden="true">{liq}</div>{duo.format(" quieto")}<div class="nota"><h2 id="t3"><span class="lin"><i>En la copa</i></span></h2><p class="cata">{t}</p></div></section>\n'
     # Notas de cata y recomendación del catálogo, con el sello al cierre, y plano detalle del envase. Las presentaciones ya se eligen arriba: aquí no se repiten
     esp=p["categoria"]=="celebration";cat=p.get("catalogo");sv=p["servicio"]
     sello=f'<img class="sello" src="../medios/sitio/sello-{"espumante" if esp else "frizzante"}.svg" width="323" height="284" alt="{"Vino espumante" if esp else "Vino frizzante"}" loading="lazy" decoding="async">'
     alc=f'<p class="alc">Alc. {p["alcohol"]} % (vol.)</p>' if p["alcohol"] else ""
     rec=(cat["recomendacion"] if cat else [sv["texto"]]) if sv else []
-    tx=f'<h2 id="t4"><span class="lin"><i>{"Notas de cata" if cat else nom}</i></span></h2>'+alc+'<div class="notas">'+"".join(f"<p>{esc(q)}</p>" for q in (cat["notas"] if cat else [p["descripcion"]]))+'</div><div class="consumo">'
+    tx=f'<h2 id="t4"><span class="lin"><i>{"Notas de cata" if cat else nom}</i></span></h2>'+alc+'<div class="notas">'+"".join(f"<p>{esc(q)}</p>" for q in (cat["notas"] if cat else [] if p.get("copa") else [p["descripcion"]]))+'</div><div class="consumo">'
     if sv: tx+=f'<div><h3>Recomendación de consumo</h3><p class="grados{" larga" if len(sv["rango"])>4 else ""}">{sv["rango"]}<small>°C</small></p><div class="reco">'+"".join(f"<p>{esc(q)}</p>" for q in rec)+"</div></div>"
     tx+=sello+"</div>"
     pz=[next((x for x in con if CLAVE(x)==k_),None) for k_ in ("lata-250","botella-187-5","botella-750")];pz=[x for x in pz if x]
@@ -191,7 +192,7 @@ for p in VINOS:
     u=U;z=lee("fichas/ficha.html");tf=" y ".join(x for x in ("botella","lata") if any(y["formato"]==x for y in F_))
     ds={"titulo":f'Anthony {p["nombre"]} | Vino frizzante en {tf}',"descripcion":p["descripcion"]+" "+(f'{p["alcohol"]} % vol. ' if p["alcohol"] else "")+frase(p),"social":p["slug"],"alt":f'{txt(muestra(p))} de {tit}',"tipo":"ItemPage","nombre":tit,"miga":[("Nuestros vinos",u+"nuestros-vinos.html")]}
     if p["categoria"]=="celebration": ds["titulo"]=f'{tit} | Botellas de 187,5 y 750 ml'
-    for a,x in (("VERSION",VER),("ACCESO",acc),("CABECERA",cab.replace("<header>",'<header class="tinta">')),("PIE",pie),("NOMBRE",nom),("DESCRIPCION",esc(p["descripcion"])),("SLUG",p["slug"]),("TITULO_SEO",esc(ds["titulo"])),("SEO",seo.cabeza(u,f'vinos/{p["slug"]}.html',ds)),("IMAGEN",base["imagen"]),("FONDO",c["fondo"]),("LUZ",c["luz"]),("FUERTE",c["fuerte"]),("PRINCIPAL",c["principal"]),("VINO",c["vino"]),("SOBRE",c["sobreVino"]),("EM",str(em(p["titulo"]))),("LIN",str(len(p["titulo"]))),("CLASES",cl),("TITULO","".join(f"<span><i>{esc(l)} </i></span>" for l in p["titulo"])),("ENVASES",env),("FOTOS",fo),("LIQUIDO",liqv if p["cata"] else ""),("DUO",duo.format("")),("ALCOHOL",f'<p class="grad">{p["alcohol"]} % vol.</p>' if p["alcohol"] else ""),("SELECTOR",sel),("CONTACTO",f'../contacto.html?motivo=donde-encontrar&amp;producto={p["slug"]}&amp;formato={n0}'),("COPA",cop),("SERVIR",ser),("MOMENTO",mo),("RELACIONADOS",re_),("DATOS",json.dumps(datos,ensure_ascii=False).replace("<","\\u003c"))): z=z.replace("{{"+a+"}}",x)
+    for a,x in (("VERSION",VER),("ACCESO",acc),("CABECERA",cab.replace("<header>",'<header class="tinta">')),("PIE",pie),("NOMBRE",nom),("DESCRIPCION",esc(p["descripcion"])),("SLUG",p["slug"]),("TITULO_SEO",esc(ds["titulo"])),("SEO",seo.cabeza(u,f'vinos/{p["slug"]}.html',ds)),("IMAGEN",base["imagen"]),("FONDO",c["fondo"]),("LUZ",c["luz"]),("FUERTE",c["fuerte"]),("PRINCIPAL",c["principal"]),("VINO",c["vino"]),("SOBRE",c["sobreVino"]),("EM",str(em(p["titulo"]))),("LIN",str(len(p["titulo"]))),("CLASES",cl),("TITULO","".join(f"<span><i>{esc(l)} </i></span>" for l in p["titulo"])),("ENVASES",env),("FOTOS",fo),("LIQUIDO",liqv if nota_ else ""),("DUO",duo.format("")),("ALCOHOL",f'<p class="grad">{p["alcohol"]} % vol.</p>' if p["alcohol"] else ""),("SELECTOR",sel),("CONTACTO",f'../contacto.html?motivo=donde-encontrar&amp;producto={p["slug"]}&amp;formato={n0}'),("COPA",cop),("SERVIR",ser),("MOMENTO",mo),("RELACIONADOS",re_),("DATOS",json.dumps(datos,ensure_ascii=False).replace("<","\\u003c"))): z=z.replace("{{"+a+"}}",x)
     z=seo.enlaces(z,"../");assert "{{" not in z,re.findall(r"\{\{\w+",z);open(S+f'vinos/{p["slug"]}.html',"w",encoding="utf-8").write(z);social(p)
 print("vinos/",len(VINOS),"fichas")
 # vino.html?producto=mora&formato=lata-250 también funciona: lleva a la página del vino
@@ -200,12 +201,22 @@ seo.mapa(S,U,[x for x in seo.PAGINAS if not seo.PAGINAS[x].get('oculta')]+[f'vin
 # --- Inglés e italiano: las mismas páginas, con los textos de fuente/textos.txt
 import idiomas;idiomas.todas(S,U,list(seo.PAGINAS)+[f'vinos/{p["slug"]}.html' for p in VINOS],VINOS,em)
 # --- Versión: el servidor permite que el navegador reutilice 10 minutos la página guardada. Cada página lleva su huella y, al abrirse, pregunta si hay otra más nueva; si la hay, se renueva sola (una vez, y nunca si la persona ya está usando la página)
-import glob
+import glob,html
+PT=["¿Tienes 18 años o más?","Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad.","Sí, tengo 18 años o más","No, soy menor de 18"]
+PT={"es":PT,**{l:[idiomas.TEXTOS[l][x] for x in PT] for l in ("en","it")}}
+PREGUNTA=f'''<div id="pregunta" lang="en" data-textos="{html.escape(json.dumps(PT,ensure_ascii=False))}">
+      <h2 id="acceso-t">{PT["en"][0]}</h2>
+      <p class="lee" id="acceso-p">{PT["en"][1]}</p>
+      <button class="accion" id="si"><span>{PT["en"][2]}</span><svg aria-hidden="true"><use href="#f"/></svg></button>
+      <button class="accion" id="no"><span>{PT["en"][3]}</span></button>
+    </div>'''
 def sella():
     n=0
     for r in glob.glob(S+"*.html")+[x for d in ("vinos","en","it") for x in glob.glob(S+d+"/**/*.html",recursive=True)]:
         t=open(r,encoding="utf-8").read()
         if "location.replace(v ?" in t: continue # vino.html solo redirige
+        # la pregunta de edad sale en inglés en todas las páginas y lleva sus tres idiomas (ver pregPinta en plantilla.html)
+        t,k_=re.subn(r'<div id="pregunta">.*?</div>',lambda m:PREGUNTA,t,flags=re.S);assert k_==1,r
         h=hashlib.md5(t.encode("utf-8")).hexdigest()[:10];a='<meta charset="utf-8">';assert t.count(a)==1 and 'name="version"' not in t,r
         g=f'''{a}
 <meta name="version" content="{h}">

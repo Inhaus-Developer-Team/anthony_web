@@ -27,11 +27,13 @@
     {"imagen": "mora-foto-1", "alt": "Una mano sostiene una botella de Anthony Mora al aire libre", "foco": "46% 60%"},
     {"imagen": "mora-foto-2", "alt": "Una lata de Anthony Mora sobre un mantel de fibra natural", "foco": "50% 46%"}
    ],
-   "momento": {"titulo": ["Que se alargue", "la sobremesa"], "texto": "Los platos ya están vacíos, pero todavía queda mucho por contar.", "imagen": "momento-mora", "alt": "Dos amigas conversan en un sofá al aire libre con copas de vino", "lado": "abajo-izquierda", "foco": "50% 40%"},
+   "momento": {"titulo": ["Que se alargue", "la charla"], "texto": "Los platos ya están vacíos, pero todavía queda mucho por contar.", "imagen": "momento-mora", "alt": "Dos amigas conversan en un sofá al aire libre con copas de vino", "lado": "abajo-izquierda", "foco": "50% 40%"},
    "relacionados": ["fresa", "frambuesa", "mora-light"]
   },
   {
    "id": "mora-light",
+   "videoCopa": "mora-copa",
+   "copa": {"texto": "El sabor de la mora, en su versión baja en azúcar.", "claves": []},
    "slug": "mora-bajo-en-azucar",
    "nombre": "Mora light",
    "titulo": ["Mora", "light"],
@@ -279,6 +281,7 @@
   },
   {
    "id": "celebration",
+   "videoCopa": "celebration-copa",
    "slug": "celebration",
    "nombre": "Celebration",
    "titulo": ["Celebration"],

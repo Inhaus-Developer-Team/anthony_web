@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Anthony Vino Frizzante</title>
-<meta name="claude:search" content="Página de inicio de Anthony Vino Frizzante, un sitio editorial en español. Tras confirmar la mayoría de edad se recorre una sobremesa, una ventana al viñedo, tres momentos con botella, lata y Celebration que cambian con el desplazamiento, y un cierre a pantalla completa con dos caminos. Fotografía cálida, tinta azul y lavanda.">
+<meta name="claude:search" content="Página de inicio de Anthony Vino Frizzante, un sitio editorial en español. Tras confirmar la mayoría de edad se recorre una reunión entre amigos, una ventana al viñedo, tres momentos con botella, lata y Celebration que cambian con el desplazamiento, y un cierre a pantalla completa con dos caminos. Fotografía cálida, tinta azul y lavanda.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1B1A34">
 <style>
@@ -586,7 +586,7 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 <section id="origen" class="scene" aria-labelledby="t2">
     <div class="texto2" data-depth="4">
       <h2 id="t2">Entre las vides de Italia</h2>
-      <p class="lee">En Italia, donde está nuestro viñedo, la sobremesa se disfruta sin prisa. Ese mismo espíritu inspira el carácter fresco y frutal de Anthony.</p>
+      <p class="lee">En Italia, donde está nuestro viñedo, la mesa se disfruta sin prisa. Ese mismo espíritu inspira el carácter fresco y frutal de Anthony.</p>
       <a class="accion" data-destino="origen"><span>Conoce nuestro origen</span><svg aria-hidden="true"><use href="#f"/></svg></a>
     </div>
     <div class="ventana" id="ventana">
@@ -693,12 +693,12 @@ const CONFIG = {
   panelDeEnsayo: false        // true solo para pruebas internas
 };
 const MOMENTOS = [
-  { id: 'sobremesa', control: 'Sobremesa', fondo: 'amigas-conversando-copas-de-vino-terraza', alt: 'Dos amigas conversan en un sofá al aire libre con copas de vino', foco: ['46% 50%', '34% 50%'],
-    titulo: ['Quédate un', 'poco más'], texto: 'Desde la intensidad de la mora hasta la frescura de la manzana verde, descubre los sabores de Anthony Frizzante en botella.', accion: 'Ver botellas', destino: 'botellas' },
+  { id: 'sobremesa', control: 'Entre amigos', fondo: 'amigas-conversando-copas-de-vino-terraza', alt: 'Dos amigas conversan en un sofá al aire libre con copas de vino', foco: ['46% 50%', '34% 50%'],
+    titulo: ['Quédate un', 'poco más'], texto: 'Una tarde en la terraza, buena conversación y ninguna prisa por irse. Acompáñala con los sabores de Anthony Frizzante en botella.', accion: 'Ver botellas', destino: 'botellas' },
   { id: 'picnic', control: 'Picnic', fondo: 'amigas-picnic-lago-latas-anthony', alt: 'Tres amigas comparten un picnic junto a un lago con latas de Anthony', foco: ['45% 50%', '50% 50%'],
-    titulo: ['Un ratito', 'más'], texto: 'Anthony en lata. Elige tu sabor favorito, llévalo bien frío y busca un buen sitio para el picnic.', accion: 'Ver latas', destino: 'latas' },
+    titulo: ['Un ratito', 'más'], texto: 'Una manta junto al lago, algo rico para compartir y toda la tarde por delante. Lleva Anthony en lata, lista para cualquier plan.', accion: 'Ver latas', destino: 'latas' },
   { id: 'brindis', control: 'Brindis', fondo: 'amigas-brindis-copas-anthony-celebration', alt: 'Dos amigas brindan con copas de vino junto a botellas de Anthony Celebration', foco: ['92% 50%', '54% 50%'],
-    titulo: ['Quédate', 'a brindar'], texto: 'Anthony Celebration. Burbujas finas y un toque cítrico en dos presentaciones, 187,5 y 750\u00a0ml.', accion: 'Descubrir Celebration', destino: 'celebration' }
+    titulo: ['Quédate', 'a brindar'], texto: 'Un logro, un reencuentro o un día cualquiera que merece celebrarse. Levanta la copa con Anthony Celebration.', accion: 'Descubrir Celebration', destino: 'celebration' }
 ];
 /* Campos sustituibles: recurso, nombre visible y palabras que lo identifican en el nombre del archivo */
 const CAMPOS = [
@@ -887,7 +887,7 @@ previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: r
 $$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
   const aqui = document.documentElement.lang;
   g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
-  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l || l === aqui) return; if (!acceso.hidden && !$('#restringido').hidden) restAbre(l, l); else location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l) return; const enAcceso = g.parentElement === acceso; if (enAcceso) pregElige(l); if (enAcceso && !$('#pregunta').hidden) return pregPinta(false); if (l === aqui) return; if (enAcceso) restAbre(l, l); else location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 $$('[data-red]').forEach(b => b.onclick = () => { if (CONFIG.previsualizarDestinos) muestra(b.dataset.red, 'Perfil pendiente', b); }); // redes sin dirección todavía (fuente/legal/empresa.json)
 
@@ -912,7 +912,15 @@ function pregunta() {
   acceso.hidden = false; acceso.classList.remove('sale'); sitio.inert = true; menu.inert = true; document.body.classList.add('fijo'); dentro = false; marcha();
   vista(false);
 }
+/* La pregunta de edad se abre primero en inglés en todas las páginas. El selector la cambia ahí mismo; al confirmar, el sitio sigue en el idioma elegido o, si no se eligió, en el de la página */
+const PREG_K = 'anthony-idioma-pregunta', pregElige = l => { try { if (l) sessionStorage.setItem(PREG_K, l); return sessionStorage.getItem(PREG_K); } catch { return l || null; } };
+function pregPinta(no) {
+  const caja = $('#pregunta'), l = no ? document.documentElement.lang : pregElige() || 'en';
+  if (!no) { const t = JSON.parse(caja.dataset.textos)[l]; caja.lang = l; ['h2', '.lee', '#si span', '#no span'].forEach((q, i) => caja.querySelector(q).textContent = t[i]); }
+  acceso.querySelectorAll('.idiomas button').forEach(b => b.dataset.l === l ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
 function vista(no) {
+  pregPinta(no);
   $('#pregunta').hidden = no; $('#restringido').hidden = !no;
   acceso.setAttribute('aria-labelledby', no ? 'acceso-r' : 'acceso-t'); acceso.setAttribute('aria-describedby', no ? 'acceso-rp' : 'acceso-p');
   (no ? $('#corregir') : acceso.querySelector('.panel')).focus({ preventScroll: true });
@@ -923,13 +931,13 @@ function entra(animado) {
   if (animado && !quieto.matches) { acceso.classList.add('sale'); setTimeout(() => acceso.hidden = true, 800); } else acceso.hidden = true;
   marcha();
 }
-$('#si').onclick = () => { recuerda(true); entra(true); $('#contenido').focus({ preventScroll: true }); };
+$('#si').onclick = () => { recuerda(true); const l = pregElige(); if (l && l !== document.documentElement.lang) return location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; entra(true); $('#contenido').focus({ preventScroll: true }); };
 const REST_K = 'anthony-restringido', restMarca = v => { try { if (v === undefined) return sessionStorage.getItem(REST_K); v ? sessionStorage.setItem(REST_K, v) : sessionStorage.removeItem(REST_K); } catch { return null; } };
 function restAbre(l, casa) { // abre «Acceso restringido» en el idioma l; casa es el idioma del inicio al que se regresa después
   const ir = new URL($(`link[hreflang=${l}]`).dataset.ir, location.href); restMarca(casa + '|' + ir.pathname); location.href = ir.pathname + location.search + location.hash;
 }
 const restInicio = l => { const L = document.documentElement.lang, h = $('header .logo').href, aqui = h.includes('#') ? location.href.split(/[?#]/)[0] : h; return new URL((L === 'es' ? '' : '../') + (l === 'es' ? '' : l + '/') + 'index.html', aqui).href; };
-$('#no').onclick = () => { recuerda(false); if (document.documentElement.lang === 'en') { restMarca('en|' + location.pathname); vista(true); } else restAbre('en', document.documentElement.lang); }; /* esta pantalla siempre se abre primero en inglés */ $('#corregir').onclick = () => { const l = restMarca()?.split('|')[0] || document.documentElement.lang; restMarca(false); if (l !== document.documentElement.lang) return location.href = restInicio(l); scrollTo({ top: 0, behavior: 'instant' }); vista(false); }; // el inicio vuelve a preguntar la edad
+$('#no').onclick = () => { recuerda(false); const L = document.documentElement.lang, l = pregElige() || 'en', casa = pregElige() || L; if (l === L) { restMarca(casa + '|' + location.pathname); vista(true); } else restAbre(l, casa); }; /* esta pantalla también se abre primero en inglés */ $('#corregir').onclick = () => { const l = restMarca()?.split('|')[0] || document.documentElement.lang; restMarca(false); if (l !== document.documentElement.lang) return location.href = restInicio(l); scrollTo({ top: 0, behavior: 'instant' }); vista(false); }; // el inicio vuelve a preguntar la edad
 acceso.addEventListener('keydown', e => cicla(acceso, e));
 
 /* ───────── Panel de ensayo ───────── */

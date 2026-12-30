@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="d55f081121">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='d55f081121'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="5dc6ddf092">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='5dc6ddf092'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Informativa sui cookie | Anthony Vino Frizzante</title>
 <meta name="description" content="Cosa salva il tuo browser quando visiti il sito di Anthony, a cosa serve e come puoi cancellarlo.">
 <meta name="robots" content="noindex,follow">
@@ -291,11 +291,11 @@ header.tinta{color:var(--tinta)}header.tinta .azul{opacity:1}header.tinta .blanc
   <img class="toast" data-r="acceso-lago" alt="">
   <div class="panel" tabindex="-1">
     <span class="logo"><img data-r="logo-blanco" alt="Anthony Vino Frizzante"></span>
-    <div id="pregunta">
-      <h2 id="acceso-t">Hai 18 anni o più?</h2>
-      <p class="lee" id="acceso-p">Questo sito è riservato ai maggiorenni. Bevi responsabilmente.</p>
-      <button class="accion" id="si"><span>Sì, ho 18 anni o più</span><svg aria-hidden="true"><use href="#f"/></svg></button>
-      <button class="accion" id="no"><span>No, ho meno di 18 anni</span></button>
+    <div id="pregunta" lang="en" data-textos="{&quot;es&quot;: [&quot;¿Tienes 18 años o más?&quot;, &quot;Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad.&quot;, &quot;Sí, tengo 18 años o más&quot;, &quot;No, soy menor de 18&quot;], &quot;en&quot;: [&quot;Are you 18 or older?&quot;, &quot;This site is intended for adults of legal drinking age. Please enjoy responsibly.&quot;, &quot;Yes, I’m 18 or older&quot;, &quot;No, I’m under 18&quot;], &quot;it&quot;: [&quot;Hai 18 anni o più?&quot;, &quot;Questo sito è riservato ai maggiorenni. Bevi responsabilmente.&quot;, &quot;Sì, ho 18 anni o più&quot;, &quot;No, ho meno di 18 anni&quot;]}">
+      <h2 id="acceso-t">Are you 18 or older?</h2>
+      <p class="lee" id="acceso-p">This site is intended for adults of legal drinking age. Please enjoy responsibly.</p>
+      <button class="accion" id="si"><span>Yes, I’m 18 or older</span><svg aria-hidden="true"><use href="#f"/></svg></button>
+      <button class="accion" id="no"><span>No, I’m under 18</span></button>
     </div>
     <div id="restringido" hidden>
       <h2 id="acceso-r">Accesso riservato</h2>
@@ -424,7 +424,7 @@ previa.addEventListener('close', () => { if (!regreso) return; scrollTo({ top: r
 $$('.idiomas').forEach(g => { // las otras versiones de esta misma página vienen en la cabecera del documento, en data-ir
   const aqui = document.documentElement.lang;
   g.innerHTML = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano']].map(([l, n]) => `<button type="button" data-l="${l}" lang="${l}" aria-label="${n}"${l === aqui ? ' aria-current="true"' : ''}>${l.toUpperCase()}</button>`).join('');
-  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l || l === aqui) return; if (!acceso.hidden && !$('#restringido').hidden) restAbre(l, l); else location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
+  g.onclick = e => { const l = e.target.closest('button')?.dataset.l; if (!l) return; const enAcceso = g.parentElement === acceso; if (enAcceso) pregElige(l); if (enAcceso && !$('#pregunta').hidden) return pregPinta(false); if (l === aqui) return; if (enAcceso) restAbre(l, l); else location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; };
 });
 { const zona = [...cab.querySelectorAll('.logo,.idiomas,.abre')], rg = document.createRange(); let id = 0; // con la cabecera transparente, busca si algún texto de la página queda debajo del logo o de los botones
   const cruce = () => { id = 0; if (cab.matches('.claro,.sube')) return cab.classList.remove('cruza'); const h = cab.offsetHeight, z = zona.map(e => e.getBoundingClientRect());
@@ -452,7 +452,15 @@ menu.addEventListener('mouseover', cambia); menu.addEventListener('focusin', cam
 const acceso = $('#acceso'), CLAVE = 'anthony-mayor-de-edad', portada = $('#inicio');
 const recuerda = v => { try { if (v === undefined) return sessionStorage.getItem(CLAVE); v ? sessionStorage.setItem(CLAVE, '1') : sessionStorage.removeItem(CLAVE); } catch { return null; } };
 function pregunta() { acceso.hidden = false; sitio.inert = true; menu.inert = true; document.body.classList.add('fijo'); vista(false); }
+/* La pregunta de edad se abre primero en inglés en todas las páginas. El selector la cambia ahí mismo; al confirmar, el sitio sigue en el idioma elegido o, si no se eligió, en el de la página */
+const PREG_K = 'anthony-idioma-pregunta', pregElige = l => { try { if (l) sessionStorage.setItem(PREG_K, l); return sessionStorage.getItem(PREG_K); } catch { return l || null; } };
+function pregPinta(no) {
+  const caja = $('#pregunta'), l = no ? document.documentElement.lang : pregElige() || 'en';
+  if (!no) { const t = JSON.parse(caja.dataset.textos)[l]; caja.lang = l; ['h2', '.lee', '#si span', '#no span'].forEach((q, i) => caja.querySelector(q).textContent = t[i]); }
+  acceso.querySelectorAll('.idiomas button').forEach(b => b.dataset.l === l ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
 function vista(no) {
+  pregPinta(no);
   $('#pregunta').hidden = no; $('#restringido').hidden = !no;
   acceso.setAttribute('aria-labelledby', no ? 'acceso-r' : 'acceso-t'); acceso.setAttribute('aria-describedby', no ? 'acceso-rp' : 'acceso-p');
   (no ? $('#corregir') : acceso.querySelector('.panel')).focus({ preventScroll: true });
@@ -461,13 +469,13 @@ function entra(animado) {
   sitio.inert = false; document.body.classList.remove('fijo'); if (!quieto.matches && scrollY < 40) { portada.classList.add('entra'); setTimeout(() => portada.classList.remove('entra'), 2200); }
   if (animado && !quieto.matches) { acceso.classList.add('sale'); setTimeout(() => acceso.hidden = true, 800); } else acceso.hidden = true;
 }
-$('#si').onclick = () => { recuerda(true); entra(true); $('#contenido').focus({ preventScroll: true }); };
+$('#si').onclick = () => { recuerda(true); const l = pregElige(); if (l && l !== document.documentElement.lang) return location.href = $(`link[hreflang=${l}]`).dataset.ir + location.search + location.hash; entra(true); $('#contenido').focus({ preventScroll: true }); };
 const REST_K = 'anthony-restringido', restMarca = v => { try { if (v === undefined) return sessionStorage.getItem(REST_K); v ? sessionStorage.setItem(REST_K, v) : sessionStorage.removeItem(REST_K); } catch { return null; } };
 function restAbre(l, casa) { // abre «Acceso restringido» en el idioma l; casa es el idioma del inicio al que se regresa después
   const ir = new URL($(`link[hreflang=${l}]`).dataset.ir, location.href); restMarca(casa + '|' + ir.pathname); location.href = ir.pathname + location.search + location.hash;
 }
 const restInicio = l => { const L = document.documentElement.lang, h = $('header .logo').href, aqui = h.includes('#') ? location.href.split(/[?#]/)[0] : h; return new URL((L === 'es' ? '' : '../') + (l === 'es' ? '' : l + '/') + 'index.html', aqui).href; };
-$('#no').onclick = () => { recuerda(false); if (document.documentElement.lang === 'en') { restMarca('en|' + location.pathname); vista(true); } else restAbre('en', document.documentElement.lang); }; /* esta pantalla siempre se abre primero en inglés */ $('#corregir').onclick = () => { const l = restMarca()?.split('|')[0] || document.documentElement.lang; restMarca(false); location.href = restInicio(l); }; // el inicio vuelve a preguntar la edad
+$('#no').onclick = () => { recuerda(false); const L = document.documentElement.lang, l = pregElige() || 'en', casa = pregElige() || L; if (l === L) { restMarca(casa + '|' + location.pathname); vista(true); } else restAbre(l, casa); }; /* esta pantalla también se abre primero en inglés */ $('#corregir').onclick = () => { const l = restMarca()?.split('|')[0] || document.documentElement.lang; restMarca(false); location.href = restInicio(l); }; // el inicio vuelve a preguntar la edad
 acceso.addEventListener('keydown', e => cicla(acceso, e));
 
 

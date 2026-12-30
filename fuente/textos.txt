@@ -55,7 +55,7 @@ Viñedo de Anthony en Italia || Anthony’s vineyard in Italy || Il vigneto di A
 Ir a un momento || Go to a moment || Vai a un momento
 La cena terminó, pero la conversación apenas empieza. Quédate un rato más. || Dinner is over, but the conversation is just getting started. Stay a little longer. || La cena è finita, ma la conversazione è appena cominciata. Resta ancora un po’.
 Entre las vides de Italia || Among the vines of Italy || Tra le viti d’Italia
-En Italia, donde está nuestro viñedo, la sobremesa se disfruta sin prisa. Ese mismo espíritu inspira el carácter fresco y frutal de Anthony. || In Italy, home to our vineyard, no one rushes to leave the table after a meal. That same spirit inspires Anthony’s fresh, fruity character. || In Italia, dove si trova il nostro vigneto, dopo mangiato si resta a tavola senza fretta. È lo stesso spirito che ispira il carattere fresco e fruttato di Anthony.
+En Italia, donde está nuestro viñedo, la mesa se disfruta sin prisa. Ese mismo espíritu inspira el carácter fresco y frutal de Anthony. || In Italy, home to our vineyard, no one rushes to leave the table after a meal. That same spirit inspires Anthony’s fresh, fruity character. || In Italia, dove si trova il nostro vigneto, dopo mangiato si resta a tavola senza fretta. È lo stesso spirito che ispira il carattere fresco e fruttato di Anthony.
 Conoce nuestro origen || Discover our origin || Scopri le nostre origini
 ¿Qué plan || What’s on || Che si fa
 tienes hoy? || today? || oggi?
@@ -69,23 +69,23 @@ Explorar vinos || Explore wines || Esplora i vini
 Encuentra tu Anthony || Find your Anthony || Trova il tuo Anthony
 ¿Ya tienes un favorito? Escríbenos y te ayudaremos a encontrarlo en tu ciudad. || Already have a favorite? Write to us and we’ll help you find it in your city. || Hai già un preferito? Scrivici e ti aiuteremo a trovarlo nella tua città.
 Contáctanos || Contact us || Contattaci
-Sobremesa || At the table || A tavola
+Entre amigos || With friends || Tra amici
 Picnic || Picnic || Picnic
 Brindis || A toast || Brindisi
 Quédate un || Stay a || Resta ancora
 poco más || little longer || un po’
-Desde la intensidad de la mora hasta la frescura de la manzana verde, descubre los sabores de Anthony Frizzante en botella. || From the intensity of blackberry to the freshness of green apple, discover the flavors of Anthony Frizzante in a bottle. || Dall’intensità della mora alla freschezza della mela verde, scopri i gusti di Anthony Frizzante in bottiglia.
+Una tarde en la terraza, buena conversación y ninguna prisa por irse. Acompáñala con los sabores de Anthony Frizzante en botella. || An afternoon on the terrace, good conversation and no rush to leave. Pair it with the flavors of Anthony Frizzante in a bottle. || Un pomeriggio in terrazza, una bella conversazione e nessuna fretta di andare via. Accompagnalo con i gusti di Anthony Frizzante in bottiglia.
 Ver botellas || View bottles || Vedi le bottiglie
 al aire libre || outdoors || all’aperto
 Un ratito || A little || Ancora
 más || while longer || un attimo
 Tres amigas comparten un picnic junto a un lago con latas de Anthony || Three friends share a lakeside picnic with cans of Anthony || Tre amiche fanno un picnic in riva a un lago con lattine di Anthony
-Anthony en lata. Elige tu sabor favorito, llévalo bien frío y busca un buen sitio para el picnic. || Anthony in a can. Choose your favorite flavor, bring it well chilled and find a good spot for your picnic. || Anthony in lattina. Scegli il tuo gusto preferito, portalo ben freddo e cerca un bel posto per il picnic.
+Una manta junto al lago, algo rico para compartir y toda la tarde por delante. Lleva Anthony en lata, lista para cualquier plan. || A blanket by the lake, something good to share and the whole afternoon ahead. Bring Anthony in a can, ready for any plan. || Una coperta in riva al lago, qualcosa di buono da condividere e tutto il pomeriggio davanti. Porta Anthony in lattina, pronto per ogni occasione.
 Ver latas || View cans || Vedi le lattine
 Quédate || Stay for || Resta
 a brindar || a toast || a brindare
 Dos amigas brindan con copas de vino junto a botellas de Anthony Celebration || Two friends toast with glasses of wine next to bottles of Anthony Celebration || Due amiche brindano con calici di vino accanto a bottiglie di Anthony Celebration
-Anthony Celebration. Burbujas finas y un toque cítrico en dos presentaciones, 187,5 y 750 ml. || Anthony Celebration. Fine bubbles and a hint of citrus in two sizes, 187.5 and 750 ml. || Anthony Celebration. Bollicine fini e un tocco agrumato in due formati, 187,5 e 750 ml.
+Un logro, un reencuentro o un día cualquiera que merece celebrarse. Levanta la copa con Anthony Celebration. || A milestone, a reunion or an ordinary day worth celebrating. Raise your glass with Anthony Celebration. || Un traguardo, un ritrovo o un giorno qualunque che merita di essere festeggiato. Alza il calice con Anthony Celebration.
 Descubrir Celebration || Discover Celebration || Scopri Celebration
 
 ## Nuestros vinos
@@ -286,7 +286,7 @@ Una mano sostiene una botella de Anthony Mora al aire libre || A hand holds a bo
 Una lata de Anthony Mora sobre un mantel de fibra natural || A can of Anthony Mora on a natural fiber placemat || Una lattina di Anthony Mora su una tovaglia in fibra naturale
 Dos amigas conversan en un sofá al aire libre con copas de vino || Two friends chat on an outdoor sofa with glasses of wine || Due amiche chiacchierano su un divano all’aperto con calici di vino
 Que se alargue || Let dinner || Che la serata
-la sobremesa || linger on || si allunghi
+la charla || linger on || si allunghi
 Los platos ya están vacíos, pero todavía queda mucho por contar. || The plates are empty, but there’s still so much to talk about. || I piatti sono ormai vuoti, ma c’è ancora tanto da raccontare.
 
 ## Mora light

@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="6884c2588d">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='6884c2588d'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="0a979819da">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='0a979819da'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Anthony Mora light | Vino frizzante en lata</title>
 <meta name="description" content="El sabor de la mora, en su versión baja en azúcar. 5 % vol. En lata de 250 ml.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#D0E5EE">
 <link rel="preload" as="image" href="../medios/vinos/mora-light-lata-250.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/ttf" href="../medios/sitio/MontecatiniPro-NormaleLight.ttf" crossorigin>
-<link rel="stylesheet" href="../medios/sitio/ficha.css?v=9f579081">
+<link rel="stylesheet" href="../medios/sitio/ficha.css?v=ac3c8190">
 <style>:root{--fondo:#D0E5EE;--luz:#E7F3F7;--fuerte:#B7D9E6;--acento:#25799C;--vino:#3A0A1E;--sobre:#FFFFFF;--em:2.459;--lin:2}html{background:#D0E5EE}</style>
 <script>try{if(sessionStorage.getItem('anthony-vuelo')==='mora-bajo-en-azucar')document.documentElement.classList.add('llega');sessionStorage.removeItem('anthony-vuelo')}catch(e){}</script>
 </head>
@@ -32,11 +32,11 @@
   <img class="toast" data-r="acceso-lago" alt="">
   <div class="panel" tabindex="-1">
     <span class="logo"><img data-r="logo-blanco" alt="Anthony Vino Frizzante"></span>
-    <div id="pregunta">
-      <h2 id="acceso-t">¿Tienes 18 años o más?</h2>
-      <p class="lee" id="acceso-p">Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad.</p>
-      <button class="accion" id="si"><span>Sí, tengo 18 años o más</span><svg aria-hidden="true"><use href="#f"/></svg></button>
-      <button class="accion" id="no"><span>No, soy menor de 18</span></button>
+    <div id="pregunta" lang="en" data-textos="{&quot;es&quot;: [&quot;¿Tienes 18 años o más?&quot;, &quot;Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad.&quot;, &quot;Sí, tengo 18 años o más&quot;, &quot;No, soy menor de 18&quot;], &quot;en&quot;: [&quot;Are you 18 or older?&quot;, &quot;This site is intended for adults of legal drinking age. Please enjoy responsibly.&quot;, &quot;Yes, I’m 18 or older&quot;, &quot;No, I’m under 18&quot;], &quot;it&quot;: [&quot;Hai 18 anni o più?&quot;, &quot;Questo sito è riservato ai maggiorenni. Bevi responsabilmente.&quot;, &quot;Sì, ho 18 anni o più&quot;, &quot;No, ho meno di 18 anni&quot;]}">
+      <h2 id="acceso-t">Are you 18 or older?</h2>
+      <p class="lee" id="acceso-p">This site is intended for adults of legal drinking age. Please enjoy responsibly.</p>
+      <button class="accion" id="si"><span>Yes, I’m 18 or older</span><svg aria-hidden="true"><use href="#f"/></svg></button>
+      <button class="accion" id="no"><span>No, I’m under 18</span></button>
     </div>
     <div id="restringido" hidden>
       <h2 id="acceso-r">Acceso restringido</h2>
@@ -72,16 +72,17 @@
     <div class="producto" id="producto"><div class="puesto"><div class="cursor"><span class="envase" data-f="lata-250" style="--a:0.3600"><img src="../medios/vinos/mora-light-lata-250.webp" width="540" height="1500" alt="Lata 250 ml de Anthony Mora light" decoding="async" fetchpriority="high"></span></div></div></div>
 <figure class="toma" data-alt="Detalle de la etiqueta" data-b="0" data-c="0"><img src="../medios/vinos/mora-light-etiqueta.webp" width="610" height="914" alt="Detalle de la etiqueta de Anthony Mora light" decoding="async" loading="lazy"></figure>
 <div class="mando" role="group" aria-label="Galería"><button aria-label="Foto anterior"><svg class="izq" aria-hidden="true"><use href="#f"/></svg></button><span aria-hidden="true">01 / 02</span><button aria-label="Foto siguiente"><svg aria-hidden="true"><use href="#f"/></svg></button></div><p class="oculto" id="voz" role="status"></p>  </div>
-  <div class="vino-d" id="disco" aria-hidden="true"></div>
-  
+  <div class="vino-d" id="disco" aria-hidden="true"><video class="liquido filmado" src="../medios/vinos/mora-copa.mp4" poster="../medios/vinos/mora-copa.webp" muted loop playsinline disablepictureinpicture preload="none"></video></div>
+  <div class="duo" aria-hidden="true"><span class="envase dz" data-d="lata-250" style="--a:0.3600;--h:0.8"><img src="../medios/vinos/mora-light-lata-250.webp" width="540" height="1500" alt="" decoding="async" loading="lazy"></span></div>
   <div class="dato-h">
     <p class="lee">El sabor de la mora, en su versión baja en azúcar.</p>
     <p class="grad">5 % vol.</p>
     <div class="formato"><h2>Presentación</h2><p class="unica"><small>Lata </small><b>250<em> ml</em></b></p></div>
   </div>
 </section>
+<section id="copa" aria-labelledby="t3"><div class="fondo-v" aria-hidden="true"><img class="liquido filmado" src="../medios/vinos/mora-copa.webp" alt="" decoding="async" loading="lazy"></div><div class="duo quieto" aria-hidden="true"><span class="envase dz" data-d="lata-250" style="--a:0.3600;--h:0.8"><img src="../medios/vinos/mora-light-lata-250.webp" width="540" height="1500" alt="" decoding="async" loading="lazy"></span></div><div class="nota"><h2 id="t3"><span class="lin"><i>En la copa</i></span></h2><p class="cata">El sabor de la mora, en su versión baja en azúcar.</p></div></section>
 </div>
-<div class="reposo"><section id="servir" aria-labelledby="t4"><div class="frio"><h2 id="t4"><span class="lin"><i>Mora light</i></span></h2><p class="alc">Alc. 5 % (vol.)</p><div class="notas"><p>El sabor de la mora, en su versión baja en azúcar.</p></div><div class="consumo"><div><h3>Recomendación de consumo</h3><p class="grados">8–10<small>°C</small></p><div class="reco"><p>Sírvelo bien frío, entre 8 y 10 °C.</p></div></div><img class="sello" src="../medios/sitio/sello-frizzante.svg" width="323" height="284" alt="Vino frizzante" loading="lazy" decoding="async"></div></div><div class="detalle uno"><span class="pz pz-l" style="--a:0.3600"><img src="../medios/vinos/mora-light-lata-250-d.webp" width="648" height="1800" alt="Plano detalle de Anthony Mora light en lata de 250 ml" decoding="async" loading="lazy"></span></div></section>
+<div class="reposo"><section id="servir" aria-labelledby="t4"><div class="frio"><h2 id="t4"><span class="lin"><i>Mora light</i></span></h2><p class="alc">Alc. 5 % (vol.)</p><div class="notas"></div><div class="consumo"><div><h3>Recomendación de consumo</h3><p class="grados">8–10<small>°C</small></p><div class="reco"><p>Sírvelo bien frío, entre 8 y 10 °C.</p></div></div><img class="sello" src="../medios/sitio/sello-frizzante.svg" width="323" height="284" alt="Vino frizzante" loading="lazy" decoding="async"></div></div><div class="detalle uno"><span class="pz pz-l" style="--a:0.3600"><img src="../medios/vinos/mora-light-lata-250-d.webp" width="648" height="1800" alt="Plano detalle de Anthony Mora light en lata de 250 ml" decoding="async" loading="lazy"></span></div></section>
 </div><section id="momento" data-l="abajo-izquierda" style="--foco:50% 50%;--em3:5.628" aria-labelledby="t6"><div class="escena"><picture><source media="(orientation:portrait)" srcset="../medios/vinos/momento-mora-light-v.webp"><img src="../medios/vinos/momento-mora-light.webp" width="1920" height="1280" alt="Un grupo de amigas pasa la tarde en una terraza abierta al jardín" loading="lazy" decoding="async"></picture></div><div class="verso"><h2>Un momento para cada vino</h2><h3 id="t6"><span class="lin"><i>Una tarde </i></span><span class="lin"><i>en la terraza </i></span></h3><p class="lee">Dos sillas al sol, algo para picar y tiempo para ponerse al día.</p></div></section>
 
 <section id="otros" aria-labelledby="t5">
@@ -126,6 +127,6 @@
 
 <script type="application/json" id="datos">{"p": {"slug": "mora-bajo-en-azucar", "nombre": "Mora light", "color": {"principal": "#25799C", "fondo": "#D0E5EE", "luz": "#E7F3F7", "fuerte": "#B7D9E6", "contraste": "#1B1A34", "vino": "#3A0A1E", "sobreVino": "#FFFFFF"}, "conjunto": false, "inicial": "lata-250", "formatos": [{"clave": "lata-250", "texto": "Lata 250 ml", "usa": "lata-250"}]}, "otros": [{"slug": "mora", "titulo": ["Mora"], "em": 2.459, "color": {"principal": "#7A62B5", "fondo": "#DACDEF", "luz": "#EBE3F8", "fuerte": "#CAB8E8", "contraste": "#1B1A34", "vino": "#3A0A1E", "sobreVino": "#FFFFFF"}, "imagenes": {"botella-750": "mora-botella-750", "botella-1500": "mora-botella-1500", "lata-250": "mora-lata-250"}, "inicial": "botella-750", "conjunto": false, "sola": false}, {"slug": "fresa", "titulo": ["Fresa"], "em": 2.369, "color": {"principal": "#B82A41", "fondo": "#F6C8CB", "luz": "#FCDFDF", "fuerte": "#F1AFB5", "contraste": "#1B1A34", "vino": "#5A0610", "sobreVino": "#FFFFFF"}, "imagenes": {"botella-750": "fresa-botella-750", "botella-1500": "fresa-botella-1500", "lata-250": "fresa-lata-250"}, "inicial": "botella-750", "conjunto": false, "sola": false}, {"slug": "frambuesa", "titulo": ["Frambuesa"], "em": 4.533, "color": {"principal": "#93476D", "fondo": "#E5C9D9", "luz": "#F2DFE9", "fuerte": "#D8AFC5", "contraste": "#1B1A34", "vino": "#3D0618", "sobreVino": "#FFFFFF"}, "imagenes": {"botella-750": "frambuesa-botella-750", "botella-1500": "frambuesa-botella-1500", "lata-250": "frambuesa-lata-250"}, "inicial": "botella-750", "conjunto": false, "sola": false}]}</script>
 <script src="../medios/sitio/gsap.min.js"></script><script src="../medios/sitio/ScrollTrigger.min.js"></script>
-<script src="../medios/sitio/ficha.js?v=9f579081"></script>
+<script src="../medios/sitio/ficha.js?v=ac3c8190"></script>
 </body>
 </html>
