@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="ef477fef77">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='ef477fef77'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="053b61fd31">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='053b61fd31'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Nuestro origen: un viñedo en Italia | Anthony Frizzante</title>
 <meta name="description" content="Entra al viñedo de Anthony en Italia, acércate a las uvas y descubre qué hace frizzante a un vino y qué significa el dolce far niente.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -345,9 +345,9 @@ main .lin{width:max-content;padding-right:.06em}
 /* 04.04 Enólogo: el nombre cruza el borde de la fotografía y cambia de tinta a blanco. --fx/--fy/--fw/--fh: foto · --nx/--ny: nombre */
 #enologo{position:relative;background:var(--calido);padding:clamp(64px,11svh,150px) 0 clamp(72px,13svh,170px)}
 .autor{position:relative;--fw:74vw;--fh:112vw;--fx:26vw;--fy:0px;--nx:var(--m);--ny:66vw;--n:clamp(54px,19.6vw,150px)}
-.retrato{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);overflow:hidden;background:#3c4527}
+.retrato{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);overflow:hidden;background:#0c0c0e}
 .retrato img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:62% 50%}
-.retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(var(--sombra),.5) 62%,rgba(var(--sombra),.42) 84%,rgba(var(--sombra),.2))}
+.retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(0,0,0,.34) 64%)}
 .nombre{font:300 var(--n)/.95 var(--titulares);letter-spacing:-.005em;white-space:nowrap}
 #t4{position:absolute;left:var(--nx);top:var(--ny);margin:0}
 .nombre.b{position:absolute;z-index:1;left:calc(var(--nx) - var(--fx));top:calc(var(--ny) - var(--fy));color:var(--blanco)}
@@ -356,9 +356,8 @@ main .lin{width:max-content;padding-right:.06em}
 .cargo{font-weight:500;font-size:clamp(17px,1.36*var(--v),28px)}
 .resena .lee{margin-top:8px;font-size:clamp(18px,2.4*var(--v),24px)}
 @media (min-width:900px) and (orientation:landscape){
-  .autor{--n:min(12.4*var(--v),25svh);--fx:calc(var(--m) + var(--col) + var(--gut));--fw:calc(5*var(--col) + 4*var(--gut));--fh:min(50vw,104svh);--nx:calc(var(--m) + 4.1*(var(--col) + var(--gut)));--ny:calc(var(--fh)*.3);--sangria:.52em;height:var(--fh)}
-  .retrato::after{background:linear-gradient(180deg,transparent 20%,rgba(var(--sombra),.46) 40%,rgba(var(--sombra),.46) 72%,transparent)}
-  .resena{position:absolute;left:calc(var(--m) + 6*(var(--col) + var(--gut)));top:calc(var(--ny) + var(--n)*2.18);padding:0;width:calc(5*var(--col) + 4*var(--gut))}
+  .autor{--n:min(11*var(--v),23svh);--fx:calc(var(--m) + var(--col) + var(--gut));--fw:calc(5*var(--col) + 4*var(--gut));--fh:min(50vw,104svh);--nx:calc(var(--m) + 4.1*(var(--col) + var(--gut)));--ny:calc(var(--fh)*.41);--sangria:.52em;height:var(--fh)}
+  .resena{position:absolute;left:calc(var(--m) + 6*(var(--col) + var(--gut)));top:calc(var(--ny) + var(--n)*2.12);padding:0;width:calc(5*var(--col) + 4*var(--gut))}
   .resena .lee{font-size:clamp(19px,1.6*var(--v),36px);max-width:22em}
 }
 
@@ -408,7 +407,7 @@ main .lin{width:max-content;padding-right:.06em}
   .portada{padding-top:72px}.portada .lee,.brinda .lee,#elaboracion .lee{font-size:16px}
   .pagina{min-height:0;padding-top:64px}.credo{font-size:18px;max-width:min(26em,56vw)}.instante{position:absolute;right:0;top:0;bottom:0;width:30vw;height:auto;margin:0;aspect-ratio:auto}#esencia{position:relative}
   .visor{height:100svh}.dentro{padding-top:70px}
-  #enologo{padding:40px 0}.autor{--n:min(74px,10vw);--fx:var(--m);--fw:34vw;--fh:max(270px,74svh);--nx:25vw;--ny:18%;--sangria:.5em;height:var(--fh)}.nombre.b{top:18%}.resena{position:absolute;left:calc(var(--m) + 38vw);top:calc(18% + var(--n)*2.15);padding:0 var(--m) 0 0}.resena .lee{font-size:16px}
+  #enologo{padding:40px 0}.autor{--n:min(62px,8vw);--fx:var(--m);--fw:34vw;--fh:max(270px,74svh);--nx:25vw;--ny:calc(var(--fh)*.44);--sangria:.5em;height:calc(var(--fh) + 56px)}.resena{position:absolute;left:calc(var(--m) + 38vw);top:calc(var(--ny) + var(--n)*2.05);padding:0 var(--m) 0 0}.resena .lee{font-size:16px}
   .brinda{padding-top:56px}
 }
 
@@ -627,6 +626,7 @@ main .lin{width:max-content;padding-right:.06em}
 <script type="text/plain" id="r-uvas-recien-cosechadas-caja-de-madera-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/uvas-recien-cosechadas-caja-de-madera-v.webp?v=485f1c"></script>
 <script type="text/plain" id="r-anthony-mora-vino-frizzante-en-el-vinedo-h" data-t="image/webp" data-d="2560x1090" data-u="medios/sitio/anthony-mora-vino-frizzante-en-el-vinedo-h.webp?v=4ce914"></script>
 <script type="text/plain" id="r-anthony-mora-vino-frizzante-en-el-vinedo-v" data-t="image/webp" data-d="747x1328" data-u="medios/sitio/anthony-mora-vino-frizzante-en-el-vinedo-v.webp?v=85c6d4"></script>
+<script type="text/plain" id="r-antonio-maccieri-enologo-italiano" data-t="image/webp" data-d="1600x2274" data-u="medios/sitio/antonio-maccieri-enologo-italiano.webp?v=be7f6f"></script>
 <script type="text/plain" id="r-sobremesa" data-t="image/webp" data-d="1200x1600" data-u="medios/sitio/sobremesa.webp?v=f157bc"></script>
 <script type="text/plain" id="r-vinedo-h" data-t="image/jpeg" data-d="1920x1080" data-u="medios/sitio/vinedo-h.jpg?v=ab4bb4"></script>
 <script type="text/plain" id="r-vinedo-v" data-t="image/jpeg" data-d="720x1280" data-u="medios/sitio/vinedo-v.jpg?v=3c97bc"></script>
@@ -657,8 +657,8 @@ const CONFIG = {
   },
   previsualizarDestinos: true, // false en producción
   /* Reseña del enólogo: nombre, participación y texto.
-     Cuando llegue el retrato real: guárdalo como recursos-origen/enologo.webp (vertical 2:3) y pon aquí esRetrato: true y su texto alternativo. */
-  enologo: { recurso: 'enologo', esRetrato: false, alt: 'Racimos de uva negra entre las hojas de una vid' },
+     El retrato sale de Assets/Antonio Maccieri; para cambiarlo, guarda otro (vertical 2:3) en recursos-origen y pon aquí su nombre y su texto alternativo. */
+  enologo: { recurso: 'antonio-maccieri-enologo-italiano', esRetrato: true, alt: 'Retrato de Antonio Maccieri, enólogo italiano, con traje oscuro y los brazos cruzados' },
   /* Reconocimientos: la sección no existe mientras la lista esté vacía. Añadir solo distinciones oficiales y documentadas:
      { vino, reconocimiento, entidad, ano, imagen: 'nombre-del-recurso', enlace: 'https://…' } */
   reconocimientos: []

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="24a6be9918">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='24a6be9918'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="f2271d18db">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='f2271d18db'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Anthony Vino Frizzante | Celebrate the everyday</title>
 <meta name="description" content="Dinner at home, a picnic or a toast. Discover the twelve flavors of Anthony, frizzante wine in bottles and cans, and find your favorite.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -214,7 +214,7 @@ header.cruza.cruza.cruza .idiomas,header.claro .idiomas,header.tinta .idiomas,#m
 .momento .accion svg{color:var(--acento)}
 /* Selector editorial: una línea fina y un trazo que se desliza sobre ella */
 .ir{display:none;position:relative;gap:clamp(24px,2.6vw,52px);border-bottom:1px solid rgba(27,26,52,.24)}
-.ir button{position:relative;min-height:52px;min-width:44px;font:400 clamp(20px,1.65*var(--v),30px)/1 var(--titulares);font-variant-ligatures:none;color:var(--tinta)}
+.ir button{position:relative;min-height:52px;min-width:44px;font:400 clamp(17px,1.65*var(--v),30px)/1 var(--titulares);font-variant-ligatures:none;white-space:nowrap;color:var(--tinta)}
 .ir button span{opacity:.62;transition:opacity .25s ease-out,transform .16s ease-out!important}.ir [aria-current] span{opacity:1}
 @media (hover:hover) and (pointer:fine){.ir button:hover span{opacity:1}}
 .ir .raya{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--acento)}
@@ -420,8 +420,8 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 .movil .escenario .cuadro{isolation:isolate}
 .movil .escenario .fondo{height:108%;top:-4%}
 .movil .momento,.movil .momento .texto{padding:0}
-.movil .ir{display:flex;gap:clamp(24px,7vw,56px);flex:none;margin-bottom:clamp(12px,2.2svh,28px)}
-.movil .ir button{min-height:48px;font-size:clamp(20px,5.4*var(--v),34px)}
+.movil .ir{display:flex;gap:clamp(18px,5.8vw,56px);flex:none;margin-bottom:clamp(12px,2.2svh,28px)}
+.movil .ir button{min-height:48px;font-size:clamp(14px,4.4*var(--v),34px)}
 .movil .pila{--t:clamp(38px,min(12.2vw,7.4svh),104px)}
 .movil .texto h3{font-size:var(--t);height:calc(var(--t)*2.12)}
 .movil .momento .lee{margin:clamp(8px,1.4svh,18px) 0 2px;line-height:1.48;font-size:clamp(16px,2.4*var(--v),24px)}
@@ -773,9 +773,9 @@ const CONFIG = {
 const MOMENTOS = [
   { id: 'sobremesa', control: 'With friends', fondo: 'amigas-conversando-copas-de-vino-terraza', alt: 'Two friends chat on an outdoor sofa with glasses of wine', foco: ['46% 50%', '34% 50%'],
     titulo: ['Stay a', 'little longer'], texto: 'An afternoon on the terrace, good conversation and no rush to leave. Pair it with the flavors of Anthony Frizzante in a bottle.', accion: 'View bottles', destino: 'botellas' },
-  { id: 'picnic', control: 'Picnic', fondo: 'amigas-picnic-lago-latas-anthony', alt: 'Three friends share a lakeside picnic with cans of Anthony', foco: ['45% 50%', '50% 50%'],
+  { id: 'picnic', control: 'At a picnic', fondo: 'amigas-picnic-lago-latas-anthony', alt: 'Three friends share a lakeside picnic with cans of Anthony', foco: ['45% 50%', '50% 50%'],
     titulo: ['A little', 'while longer'], texto: 'A blanket by the lake, something good to share and the whole afternoon ahead. Bring Anthony in a can, ready for any plan.', accion: 'View cans', destino: 'latas' },
-  { id: 'brindis', control: 'A toast', fondo: 'amigas-brindis-copas-anthony-celebration', alt: 'Two friends toast with glasses of wine next to bottles of Anthony Celebration', foco: ['92% 50%', '54% 50%'],
+  { id: 'brindis', control: 'To celebrate', fondo: 'amigas-brindis-copas-anthony-celebration', alt: 'Two friends toast with glasses of wine next to bottles of Anthony Celebration', foco: ['92% 50%', '54% 50%'],
     titulo: ['Stay for', 'a toast'], texto: 'A milestone, a reunion or an ordinary day worth celebrating. Raise your glass with Anthony Celebration.', accion: 'Discover Celebration', destino: 'celebration' }
 ];
 /* Campos sustituibles: recurso, nombre visible y palabras que lo identifican en el nombre del archivo */
