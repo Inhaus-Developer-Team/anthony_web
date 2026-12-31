@@ -92,7 +92,7 @@ function mueve() {
 const pide = () => { if (!cuadro) cuadro = requestAnimationFrame(mueve); };
 addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide);
 
-if (recuerda()) entra(false); else { pregunta(); const r = restMarca(); if (r) { if (r.split('|')[1] === location.pathname) vista(true); else restMarca(false); } } // «Acceso restringido» se conserva al cambiar de idioma o recargar
+{ const r = restMarca(); if (!recuerda() && r && r.split('|')[1] === location.pathname) { pregunta(); vista(true); } else entra(false); } // los documentos legales se pueden leer sin responder la edad: la pregunta los enlaza
 mueve();
 }
 </script>

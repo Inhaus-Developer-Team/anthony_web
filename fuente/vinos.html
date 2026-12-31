@@ -534,7 +534,7 @@ function pregunta() { acceso.hidden = false; sitio.inert = true; menu.inert = tr
 const PREG_K = 'anthony-idioma-pregunta', pregElige = l => { try { if (l) sessionStorage.setItem(PREG_K, l); return sessionStorage.getItem(PREG_K); } catch { return l || null; } };
 function pregPinta(no) {
   const caja = $('#pregunta'), l = no ? document.documentElement.lang : pregElige() || 'en';
-  if (!no) { const t = JSON.parse(caja.dataset.textos)[l]; caja.lang = l; ['h2', '.lee', '#si span', '#no span'].forEach((q, i) => caja.querySelector(q).textContent = t[i]); }
+  if (!no) { const t = JSON.parse(caja.dataset.textos)[l]; caja.lang = l; ['h2', '#si span', '#no span', '.lee'].forEach((q, i) => caja.querySelector(q).innerHTML = t[i]); }
   acceso.querySelectorAll('.idiomas button').forEach(b => b.dataset.l === l ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
 }
 function vista(no) {

@@ -202,13 +202,19 @@ seo.mapa(S,U,[x for x in seo.PAGINAS if not seo.PAGINAS[x].get('oculta')]+[f'vin
 import idiomas;idiomas.todas(S,U,list(seo.PAGINAS)+[f'vinos/{p["slug"]}.html' for p in VINOS],VINOS,em)
 # --- Versión: el servidor permite que el navegador reutilice 10 minutos la página guardada. Cada página lleva su huella y, al abrirse, pregunta si hay otra más nueva; si la hay, se renueva sola (una vez, y nunca si la persona ya está usando la página)
 import glob,html
-PT=["¿Tienes 18 años o más?","Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad.","Sí, tengo 18 años o más","No, soy menor de 18"]
-PT={"es":PT,**{l:[idiomas.TEXTOS[l][x] for x in PT] for l in ("en","it")}}
-PREGUNTA=f'''<div id="pregunta" lang="en" data-textos="{html.escape(json.dumps(PT,ensure_ascii=False))}">
-      <h2 id="acceso-t">{PT["en"][0]}</h2>
-      <p class="lee" id="acceso-p">{PT["en"][1]}</p>
-      <button class="accion" id="si"><span>{PT["en"][2]}</span><svg aria-hidden="true"><use href="#f"/></svg></button>
-      <button class="accion" id="no"><span>{PT["en"][3]}</span></button>
+PT=json.load(open(H+"/pregunta.json",encoding="utf-8"))
+def pregunta(ruta): # los enlaces legales van al idioma en que se lee la pregunta
+    sube="../"*ruta.count("/");d={}
+    for l in ("es","en","it"):
+        x=PT[l];nota=x["nota"]
+        for m,f in (("t","terminos-y-condiciones.html"),("p","politica-de-privacidad.html")): nota=nota.replace(f"[{m}]",f'<a href="{sube}{idiomas.ruta_en(f,l)}">').replace(f"[/{m}]","</a>")
+        d[l]=[x["titulo"],x["si"],x["no"],nota]
+    e=d["en"]
+    return f'''<div id="pregunta" lang="en" data-textos="{html.escape(json.dumps(d,ensure_ascii=False))}">
+      <h2 id="acceso-t">{e[0]}</h2>
+      <button class="accion" id="si"><span>{e[1]}</span></button>
+      <button class="accion" id="no"><span>{e[2]}</span></button>
+      <p class="lee" id="acceso-p">{e[3]}</p>
     </div>'''
 def sella():
     n=0
@@ -216,7 +222,7 @@ def sella():
         t=open(r,encoding="utf-8").read()
         if "location.replace(v ?" in t: continue # vino.html solo redirige
         # la pregunta de edad sale en inglés en todas las páginas y lleva sus tres idiomas (ver pregPinta en plantilla.html)
-        t,k_=re.subn(r'<div id="pregunta">.*?</div>',lambda m:PREGUNTA,t,flags=re.S);assert k_==1,r
+        t,k_=re.subn(r'<div id="pregunta">.*?</div>',lambda m:pregunta(os.path.relpath(r,S).replace(os.sep,'/')),t,flags=re.S);assert k_==1,r
         h=hashlib.md5(t.encode("utf-8")).hexdigest()[:10];a='<meta charset="utf-8">';assert t.count(a)==1 and 'name="version"' not in t,r
         g=f'''{a}
 <meta name="version" content="{h}">

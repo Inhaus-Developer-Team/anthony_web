@@ -1,0 +1,21 @@
+{
+ "_": "Pregunta de entrada en sus tres idiomas. [t]…[/t] enlaza los términos y [p]…[/p] la privacidad.",
+ "en": {
+  "titulo": "Are you of legal drinking age?",
+  "si": "Yes",
+  "no": "No",
+  "nota": "You must be of legal drinking age in your country to enter this website. By entering, you agree to our [t]Terms and conditions[/t] and [p]Privacy policy[/p]."
+ },
+ "es": {
+  "titulo": "¿Tienes la edad legal para beber?",
+  "si": "Sí",
+  "no": "No",
+  "nota": "Para entrar a este sitio debes tener la edad legal para beber en tu país. Al entrar, aceptas los [t]Términos y condiciones[/t] y la [p]Política de privacidad[/p]."
+ },
+ "it": {
+  "titulo": "Hai l’età legale per bere?",
+  "si": "Sì",
+  "no": "No",
+  "nota": "Per entrare in questo sito devi avere l’età legale per bere nel tuo paese. Entrando, accetti i [t]Termini e condizioni[/t] e l’[p]Informativa sulla privacy[/p]."
+ }
+}

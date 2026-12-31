@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="705166a668">
-<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='705166a668'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
+<meta name="version" content="bec5c0e094">
+<script>/^http/.test(location.protocol)&&fetch(location.href,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const n=(t.match(/name="version" content="(\w+)"/)||[])[1];if(!n||n==='bec5c0e094'||performance.now()>6000)return;try{if(sessionStorage.getItem('version')===location.pathname+n)return;sessionStorage.setItem('version',location.pathname+n)}catch(e){return}location.reload()}).catch(()=>{})</script>
 <title>Our wines: 12 flavors in bottles and cans | Anthony</title>
 <meta name="description" content="Blackberry, strawberry, raspberry, sangria, peach, apple, white, rosé, mango and more. Browse Anthony’s twelve wines in bottles, cans or Celebration.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -193,6 +193,14 @@ footer .base{margin-top:clamp(26px,2.8vw,44px)}
 #acceso .accion:focus-visible{outline:2px solid var(--blanco);outline-offset:4px}
 @media (hover:hover) and (pointer:fine){#acceso #no:hover{background:rgba(255,255,255,.14)}#acceso :is(#si,#corregir):hover{background:#E9E2F4}#acceso .accion:hover svg{transform:translateX(7px)}}
 @media (max-width:699px){#acceso .accion{width:100%}}
+/* Pregunta: dos respuestas cortas del mismo tamaño y, debajo, las condiciones en letra pequeña */
+#acceso h2{text-wrap:balance}
+#acceso #pregunta{grid-template-columns:1fr 1fr;gap:12px;max-width:440px}#pregunta>:is(h2,.lee){grid-column:1/-1}
+#pregunta .accion{min-width:0;width:100%;margin:0!important;justify-content:center;font-size:clamp(18px,1.3*var(--v),24px)}
+@media (orientation:landscape){#acceso #pregunta{max-width:min(440px,35vw)}}
+#acceso #pregunta h2{margin-bottom:clamp(14px,2.6svh,26px)}
+#acceso #pregunta .lee{margin:clamp(8px,1.6svh,16px) 0 0;max-width:none;font-size:clamp(14px,1*var(--v),18px);line-height:1.5}
+#pregunta .lee a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}#pregunta .lee a:focus-visible{outline:2px solid var(--blanco);outline-offset:3px}
 @media (orientation:landscape) and (max-height:559px){#acceso .panel{padding-top:16px!important;padding-bottom:16px!important}#acceso .logo{width:120px;margin-bottom:14px}#acceso h2{font-size:34px;max-width:38vw}#acceso .lee{margin:8px 0 12px;font-size:16px;line-height:1.4}#acceso .accion{min-height:48px;min-width:min(100%,300px);width:auto}#acceso .accion+.accion{margin-top:2px}}
 @media (orientation:landscape){
   #acceso .toast{height:100%;object-position:35% 42%}
@@ -523,15 +531,15 @@ footer{position:relative}
   <img class="toast" data-r="acceso-lago" alt="">
   <div class="panel" tabindex="-1">
     <span class="logo"><img data-r="logo-blanco" alt="Anthony Vino Frizzante"></span>
-    <div id="pregunta" lang="en" data-textos="{&quot;es&quot;: [&quot;¿Tienes 18 años o más?&quot;, &quot;Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad.&quot;, &quot;Sí, tengo 18 años o más&quot;, &quot;No, soy menor de 18&quot;], &quot;en&quot;: [&quot;Are you 18 or older?&quot;, &quot;This site is intended for adults of legal drinking age. Please enjoy responsibly.&quot;, &quot;Yes, I’m 18 or older&quot;, &quot;No, I’m under 18&quot;], &quot;it&quot;: [&quot;Hai 18 anni o più?&quot;, &quot;Questo sito è riservato ai maggiorenni. Bevi responsabilmente.&quot;, &quot;Sì, ho 18 anni o più&quot;, &quot;No, ho meno di 18 anni&quot;]}">
-      <h2 id="acceso-t">Are you 18 or older?</h2>
-      <p class="lee" id="acceso-p">This site is intended for adults of legal drinking age. Please enjoy responsibly.</p>
-      <button class="accion" id="si"><span>Yes, I’m 18 or older</span><svg aria-hidden="true"><use href="#f"/></svg></button>
-      <button class="accion" id="no"><span>No, I’m under 18</span></button>
-    </div>
+    <div id="pregunta" lang="en" data-textos="{&quot;es&quot;: [&quot;¿Tienes la edad legal para beber?&quot;, &quot;Sí&quot;, &quot;No&quot;, &quot;Para entrar a este sitio debes tener la edad legal para beber en tu país. Al entrar, aceptas los &lt;a href=\&quot;../terminos-y-condiciones.html\&quot;&gt;Términos y condiciones&lt;/a&gt; y la &lt;a href=\&quot;../politica-de-privacidad.html\&quot;&gt;Política de privacidad&lt;/a&gt;.&quot;], &quot;en&quot;: [&quot;Are you of legal drinking age?&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;You must be of legal drinking age in your country to enter this website. By entering, you agree to our &lt;a href=\&quot;../en/terms-and-conditions.html\&quot;&gt;Terms and conditions&lt;/a&gt; and &lt;a href=\&quot;../en/privacy-policy.html\&quot;&gt;Privacy policy&lt;/a&gt;.&quot;], &quot;it&quot;: [&quot;Hai l’età legale per bere?&quot;, &quot;Sì&quot;, &quot;No&quot;, &quot;Per entrare in questo sito devi avere l’età legale per bere nel tuo paese. Entrando, accetti i &lt;a href=\&quot;../it/termini-e-condizioni.html\&quot;&gt;Termini e condizioni&lt;/a&gt; e l’&lt;a href=\&quot;../it/informativa-privacy.html\&quot;&gt;Informativa sulla privacy&lt;/a&gt;.&quot;]}">
+      <h2 id="acceso-t">Are you of legal drinking age?</h2>
+      <button class="accion" id="si"><span>Yes</span></button>
+      <button class="accion" id="no"><span>No</span></button>
+      <p class="lee" id="acceso-p">You must be of legal drinking age in your country to enter this website. By entering, you agree to our <a href="../en/terms-and-conditions.html">Terms and conditions</a> and <a href="../en/privacy-policy.html">Privacy policy</a>.</p>
+    </div><!-- la escribe construir.py con fuente/pregunta.json -->
     <div id="restringido" hidden>
       <h2 id="acceso-r">Restricted access</h2>
-      <p class="lee" id="acceso-rp">Anthony’s content is reserved for people aged 18 or older.</p>
+      <p class="lee" id="acceso-rp">Anthony’s content is reserved for people of legal drinking age in their country.</p>
       <button class="accion" id="corregir" style="justify-content:flex-start;gap:16px"><i style="display:flex;transform:scaleX(-1)"><svg aria-hidden="true"><use href="#f"/></svg></i><span>Back to home</span></button>
     </div>
   </div>
@@ -588,7 +596,7 @@ footer{position:relative}
     <div class="idiomas" role="group" aria-label="Language"></div>
   </div>
   <nav class="catalogo" aria-label="Wines"><div class="formatos"><p id="pie-f">Formats</p><ul aria-labelledby="pie-f"><li><a href="our-wines.html?formato=botellas#coleccion">Bottles</a></li><li><a href="our-wines.html?formato=latas#coleccion">Cans</a></li><li><a href="wines/celebration.html">Celebration</a></li></ul></div><div class="sabores"><p id="pie-s">Flavors</p><ul aria-labelledby="pie-s"><li><a href="wines/mora.html">Mora</a></li><li><a href="wines/mora-bajo-en-azucar.html">Mora light</a></li><li><a href="wines/fresa.html">Fresa</a></li><li><a href="wines/frambuesa.html">Frambuesa</a></li><li><a href="wines/sangria.html">Sangría</a></li><li><a href="wines/durazno.html">Durazno</a></li><li><a href="wines/manzana.html">Manzana</a></li><li><a href="wines/blanco.html">Blanco</a></li><li><a href="wines/rose.html">Rosé</a></li><li><a href="wines/mango.html">Mango</a></li><li><a href="wines/fruit-punch.html">Fruit Punch</a></li></ul></div></nav>
-  <div class="base"><p>Enjoy responsibly. For adults aged 18 and over only.</p><p>© Anthony. All rights reserved.</p></div>
+  <div class="base"><p>Enjoy responsibly. Only for people of legal drinking age.</p><p>© Anthony. All rights reserved.</p></div>
 </footer>
 </div>
 
@@ -959,7 +967,7 @@ function pregunta() { acceso.hidden = false; sitio.inert = true; menu.inert = tr
 const PREG_K = 'anthony-idioma-pregunta', pregElige = l => { try { if (l) sessionStorage.setItem(PREG_K, l); return sessionStorage.getItem(PREG_K); } catch { return l || null; } };
 function pregPinta(no) {
   const caja = $('#pregunta'), l = no ? document.documentElement.lang : pregElige() || 'en';
-  if (!no) { const t = JSON.parse(caja.dataset.textos)[l]; caja.lang = l; ['h2', '.lee', '#si span', '#no span'].forEach((q, i) => caja.querySelector(q).textContent = t[i]); }
+  if (!no) { const t = JSON.parse(caja.dataset.textos)[l]; caja.lang = l; ['h2', '#si span', '#no span', '.lee'].forEach((q, i) => caja.querySelector(q).innerHTML = t[i]); }
   acceso.querySelectorAll('.idiomas button').forEach(b => b.dataset.l === l ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
 }
 function vista(no) {

@@ -12,15 +12,11 @@ Anthony en Facebook || Anthony on Facebook || Anthony su Facebook
 Pie de página || Footer || Piè di pagina
 Vinos || Wines || Vini
 Menú || Menu || Menu
-¿Tienes 18 años o más? || Are you 18 or older? || Hai 18 anni o più?
-Este sitio está dirigido a personas mayores de edad. Disfruta con responsabilidad. || This site is intended for adults of legal drinking age. Please enjoy responsibly. || Questo sito è riservato ai maggiorenni. Bevi responsabilmente.
-Sí, tengo 18 años o más || Yes, I’m 18 or older || Sì, ho 18 anni o più
-No, soy menor de 18 || No, I’m under 18 || No, ho meno di 18 anni
 Acceso restringido || Restricted access || Accesso riservato
-El contenido de Anthony está reservado para personas de 18 años o más. || Anthony’s content is reserved for people aged 18 or older. || I contenuti di Anthony sono riservati a chi ha 18 anni o più.
+El contenido de Anthony está reservado para personas con la edad legal para beber en su país. || Anthony’s content is reserved for people of legal drinking age in their country. || I contenuti di Anthony sono riservati a chi ha l’età legale per bere nel proprio paese.
 Regresar al inicio || Back to home || Torna alla home
 Ir al contenido || Skip to content || Vai al contenuto
-Inicio || Home || Home
+Inicio || Home || Inizio
 Nuestros vinos || Our wines || I nostri vini
 Nuestro origen || Our origin || Le nostre origini
 Contacto || Contact || Contatti
@@ -33,7 +29,7 @@ Botellas || Bottles || Bottiglie
 Latas || Cans || Lattine
 Sabores || Flavors || Gusti
 Celebra lo cotidiano. || Celebrate the everyday. || Celebra ogni giorno.
-Disfruta con responsabilidad. Solo para mayores de 18 años. || Enjoy responsibly. For adults aged 18 and over only. || Bevi responsabilmente. Solo per maggiori di 18 anni.
+Disfruta con responsabilidad. Solo para personas con la edad legal para beber. || Enjoy responsibly. Only for people of legal drinking age. || Bevi responsabilmente. Solo per chi ha l’età legale per bere.
 © Anthony. Todos los derechos reservados. || © Anthony. All rights reserved. || © Anthony. Tutti i diritti riservati.
 Cerrar || Close || Chiudi
 Volver al mismo punto || Back to where you were || Torna al punto di prima
