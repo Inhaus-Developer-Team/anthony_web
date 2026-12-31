@@ -117,17 +117,17 @@ main .lin{width:max-content;padding-right:.06em}
 
 /* 04.05 Elaboración */
 #final{position:relative}
-#elaboracion{position:relative;min-height:100svh;color:var(--tinta);background:#b9a56b;isolation:isolate;overflow:hidden}
+#elaboracion{position:relative;min-height:100svh;color:var(--tinta);background:#b9b888;isolation:isolate;overflow:hidden}
 #elaboracion .toma,#burbujas{z-index:-1}
 #burbujas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#elaboracion .velo{z-index:-1;background:linear-gradient(180deg,rgba(236,214,176,.5),rgba(236,214,176,.26) 46%,transparent 58%),radial-gradient(120% 46% at 50% 100%,rgba(222,214,126,.82),rgba(222,214,126,.5) 55%,transparent)}
+#elaboracion .velo{z-index:-1;background:linear-gradient(180deg,rgba(240,240,208,.56),rgba(240,240,208,.34) 42%,transparent 62%),radial-gradient(130% 50% at 50% 100%,rgba(226,226,178,.8),rgba(226,226,178,.5) 55%,transparent)}
 .dentro{min-height:100svh;padding:max(88px,12svh) var(--m) calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 #t5{font-size:clamp(50px,min(17.6*var(--v),11.6svh),120px);line-height:.93}
 #elaboracion .lee{font-size:clamp(17px,2.4*var(--v),24px);line-height:1.5;font-weight:500}
 #elaboracion .pausa{margin:4px 0 -8px}
 @media (max-width:899px) and (max-height:500px) and (orientation:landscape){#elaboracion .lee{font-size:16px;max-width:44em}.dentro{gap:16px}}
 @media (min-width:900px) and (orientation:landscape){
-  #elaboracion .velo{background:linear-gradient(90deg,rgba(236,214,176,.52),rgba(236,214,176,.3) 34%,transparent 58%),radial-gradient(60% 60% at 100% 100%,rgba(222,214,126,.7),transparent)}
+  #elaboracion .velo{background:linear-gradient(90deg,rgba(240,240,208,.6),rgba(240,240,208,.4) 36%,transparent 62%),radial-gradient(62% 66% at 100% 100%,rgba(230,230,184,.82),rgba(230,230,184,.45) 55%,transparent)}
   .dentro{display:grid;grid-template-columns:1fr minmax(0,max(22em,min(32vw,34em)));align-items:end;column-gap:5vw;padding-top:max(92px,12svh);padding-bottom:max(30px,6.4svh)}
   #t5{align-self:center;font-size:min(10.2*var(--v),21svh)}#t5 .lin:nth-child(2){margin-left:.5em}
   #elaboracion .lee{font-size:clamp(18px,1.42*var(--v),32px)}
@@ -415,9 +415,9 @@ visor.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); situa(actual, false); } }, { rootMargin: '1200px 0px' }).observe(visor);
 $('#lugar').textContent = `01 / ${dos(N)}`; $$('#flechas button')[0].setAttribute('aria-disabled', N < 2 || true); pinta(0);
 
-/* ───────── Burbujas: nacen en hilos finos, suben, crecen y se suman a la espuma de la toma real ───────── */
+/* ───────── Burbujas: el video ya trae las suyas; aquí solo nacen las que despierta el cursor o el dedo ───────── */
 const gas = (() => {
-  const c = $('#burbujas'), x = c.getContext('2d'), L = $('#elaboracion'); let W = 0, H = 0, D = 1, B = [], hilos = [], corre = 0, t0 = 0, dentro = false, prisa = 0, zonas = []; const dedo = { x: -999, y: -999, f: 0 };
+  const c = $('#burbujas'), x = c.getContext('2d'), L = $('#elaboracion'); let W = 0, H = 0, D = 1, B = [], corre = 0, t0 = 0, dentro = false, prisa = 0, zonas = []; const dedo = { x: -999, y: -999, f: 0 };
   const sello = [0, 1].map(lejos => { // una burbuja real es casi transparente: borde oscuro fino, luz arriba y reflejo invertido abajo
     const s = document.createElement('canvas'), R = 48; s.width = s.height = R * 2; const g = s.getContext('2d'); g.translate(R, R); if (lejos) g.filter = 'blur(2.4px)'; const r = R - 7;
     let q = g.createRadialGradient(0, 0, r * .52, 0, 0, r); q.addColorStop(0, 'rgba(250,244,190,.05)'); q.addColorStop(.72, 'rgba(120,112,30,.16)'); q.addColorStop(.92, 'rgba(70,72,14,.62)'); q.addColorStop(1, 'rgba(60,58,12,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
@@ -427,16 +427,14 @@ const gas = (() => {
   const az = (a, b) => a + Math.random() * (b - a);
   function mide() {
     const r = c.getBoundingClientRect(); W = c.clientWidth; H = c.clientHeight; if (!W) return; D = Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 1.75); c.width = W * D; c.height = H * D;
-    const n = W < 700 ? 4 : 7; hilos = Array.from({ length: n }, (_, i) => ({ x: (i + az(.2, .8)) / n * W, t: az(0, 1), cada: az(.4, .85), z: az(.55, 1) }));
     zonas = $$('#t5 .lin>i,#elaboracion .lee').map(e => { const b = e.getBoundingClientRect(); return [b.left - r.left, b.top - r.top, b.right - r.left, b.bottom - r.top]; });
   }
   const linea = X => { // altura real de la espuma en la toma, según el recorte
-    const v = vertical.matches, iw = v ? 720 : 1920, ih = v ? 1280 : 1080, k = Math.max(W / iw, H / ih); return (H - ih * k) / 2 + ih * k * (v ? .592 : .462) + Math.sin(X * .021) * 5; };
+    const v = vertical.matches, iw = v ? 720 : 1920, ih = 1080, k = Math.max(W / iw, H / ih); return (H - ih * k) / 2 + ih * k * .12 + Math.sin(X * .021) * 5; };
   const nace = (X, Y, z = az(.45, 1), r = 0) => { if (B.length > (W < 700 ? 38 : 84)) return; const R = r || (W < 700 ? az(3, 8) : az(4, 14)) * (.5 + z * .7); B.push({ x: X, y: Y, r: R * .55, R, z, v: az(38, 62) * (.55 + z * .75), f: az(0, 6.3), w: az(1.6, 3.4), a: 0, fin: az(-10, 26), vx: 0, m: 0 }); };
   function pinta(t) {
     corre = 0; if (!dentro || detenido || document.hidden) { t0 = 0; return; } const d = Math.min(.05, t0 ? (t - t0) / 1000 : .016); t0 = t; prisa *= .94; dedo.f *= .95;
     x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
-    hilos.forEach(h => { h.t -= d * (1 + prisa); if (h.t < 0) { h.t = h.cada * az(.7, 1.5); nace(h.x + az(-2, 2), H + 8, h.z, W < 700 ? az(2.4, 5.5) : az(3, 8)); } }); if (Math.random() < d * (W < 700 ? 1.3 : 2.6)) nace(az(0, W), H + 12);
     B = B.filter(b => {
       const tope = linea(b.x) + b.fin, sube = b.v * (1 + (b.r / b.R) * .7) * (1 + prisa * .35); b.f += d * b.w; b.r += (b.R - b.r) * d * .5;
       const dx = b.x - dedo.x, dy = b.y - dedo.y, q = Math.hypot(dx, dy); if (q < 130 && dedo.f > .02) b.vx += dx / (q + 8) * (1 - q / 130) * dedo.f * 26; b.vx *= .93;
